@@ -1,0 +1,51 @@
+name: Something does not work
+description: Tell us what happened and we will look at it.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Everybody can read what you write here. **Do not paste private texts, passwords, keys or data of other people**, and look at your pictures before adding them. If it is a security problem, use [the private form](https://github.com/RA7ssssseslitrr/larla/security/advisories/new) instead.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: And what did you expect? The words of the message that you saw help a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it too?
+      description: The steps, one by one. An invented text is enough.
+      placeholder: |
+        1. I opened…
+        2. I pressed…
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of the program
+      description: It is in Settings.
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: System
+      options:
+        - Windows 11
+        - Windows 10
+        - macOS with an Apple chip
+        - macOS with an Intel chip
+        - Linux, .deb
+        - Linux, .rpm
+        - Built from the source
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: For example, the AI program that you connected or whether it happened with a shared library.

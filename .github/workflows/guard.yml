@@ -1,0 +1,39 @@
+# Says when a proposal changes `.github`, where the checks are: then the green mark of the others says nothing. GitHub
+# takes this file from the main branch, so a proposal cannot change it. For the same reason it must never bring or run
+# anything of the proposal: it only asks which files it changes.
+name: Guard
+
+on:
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
+
+permissions: {}
+
+concurrency:
+  group: guard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  guard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FILES: repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files
+      COUNT: ${{ github.event.pull_request.changed_files }}
+    steps:
+      # The names are never written here: a name can hold orders for this same page.
+      - name: Look for changes in the checks
+        run: |
+          if [ "$COUNT" -gt 3000 ]; then
+            echo "::error::It changes more files than GitHub can list: decline it."
+            exit 1
+          fi
+          found=$(gh api --paginate "$FILES?per_page=100" --jq '
+            .[] | .filename, .previous_filename // empty
+            | ascii_downcase | select(. == ".github" or startswith(".github/")) | "x"')
+          if [ -n "$found" ]; then
+            echo "::error::It changes .github, so it can change its own checks. Read every line of it, or decline it."
+            exit 1
+          fi

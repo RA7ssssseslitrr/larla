@@ -1,0 +1,32 @@
+/* src/screens/quick.rs: the small window that opens over any program. */
+
+/* The window has no frame, and not every desktop gives it a shadow: over a white page nobody would see where it ends. */
+.quick { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100dvh; border: 1px solid var(--line); }
+.quick-list { overflow-y: auto; }
+.quick-option { min-height: 3.1rem; }
+.quick-text { flex: 1; min-width: 0; display: grid; }
+.quick-text .palette-title { font-weight: 500; }
+.quick-description { color: var(--muted); font-size: var(--t-small); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.quick-fill { grid-row: 1 / 3; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--s3); min-height: 0; padding: var(--s3) 1rem; }
+.quick-head { display: flex; align-items: center; gap: var(--s2); min-width: 0; }
+.quick-head h1 { flex: 1; min-width: 0; font-size: 0.9375rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.quick-gaps { overflow-y: auto; margin-inline: -0.25rem; padding-inline: 0.25rem; }
+.quick-gaps .gaps-form { padding: 0; border: 0; background: none; }
+
+.quick-foot { grid-row: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.1rem; min-height: 2.5rem; padding: 0.4rem 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--t-small); }
+.quick-hint { display: inline-flex; align-items: center; gap: 0.4rem; }
+.quick-do { border-radius: 3px; color: var(--text); }
+.quick-careful + .quick-do { color: var(--accent-text); font-weight: 500; }
+.quick-do:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.quick-careful { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--mood); font-weight: 500; overflow-wrap: anywhere; }
+.quick-careful .icon { flex: none; width: 1.0625rem; height: 1.0625rem; }
+.quick-option .item-mark { height: auto; }
+.quick-side { display: grid; flex: none; gap: 0.1rem; justify-items: end; max-width: 45%; }
+.quick-marks { display: flex; align-items: center; gap: 0.6rem; min-height: 1.25rem; }
+.quick-side .palette-detail { max-width: 100%; }
+.quick-marks > * { flex: none; }
+.quick-library { display: inline-flex; align-items: center; gap: 0.4rem; }
+.quick-library .library-dot { flex: none; width: 0.5rem; height: 0.5rem; }
+.quick-library-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.quick-done { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--good); font-weight: 500; }

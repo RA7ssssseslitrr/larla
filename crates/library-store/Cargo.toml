@@ -1,0 +1,29 @@
+[package]
+name = "library-store"
+description = "Libraries on the disk, with their versions, kept in Git: saving, updating and repairing."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+# As the rest of the workspace, but `deny` instead of `forbid`: `git.rs` has the only `unsafe` block of the program, to
+# set some global options of libgit2 (timeouts, whose folders it opens, and not reading the Git settings of the
+# computer).
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+unimplemented = "warn"
+
+[dependencies]
+library-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+sha2.workspace = true
+git2.workspace = true
+tempfile.workspace = true

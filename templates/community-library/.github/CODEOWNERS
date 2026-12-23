@@ -1,0 +1,8 @@
+# Who has to approve each change. Take the # out of the lines and write the GitHub names of the people who look after
+# the library. The rules of the main branch have to ask for the approval of a code owner, or this only asks for a look.
+
+# Everything:
+# *           @first-person @second-person
+
+# How the library itself is looked after, with the checks: only who you trust most.
+# /.github/   @first-person

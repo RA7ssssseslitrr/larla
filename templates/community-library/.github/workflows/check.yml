@@ -1,0 +1,66 @@
+# Checks each proposal. What it reads was written by strangers, so this workflow has no secrets and cannot write
+# anything: the most that a bad proposal gets is a wrong result here, which a person sees before accepting. GitHub takes
+# this file from the proposal itself: guard.yml says when one changes it.
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches-ignore: ["dependabot/**"]
+
+permissions: {}
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  library:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      # The exact version of the checker: the 40 letters and digits of a commit of Larla. The name of a branch
+      # could change without anybody noticing here.
+      CHECKER: ""
+      RUSTUP_TOOLCHAIN: 1.97.1
+    steps:
+      # Before bringing the proposal: Cargo and rustup obey the files of the folder where they run.
+      - name: Install the checker
+        run: |
+          if ! [[ $CHECKER =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Write in CHECKER, in .github/workflows/check.yml, the commit of Larla to use."
+            exit 1
+          fi
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update
+          cargo install --locked --git https://github.com/RA7ssssseslitrr/larla --rev "$CHECKER" library-cli
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: library
+          persist-credentials: false
+          # The proposal joined to the main branch, and that branch: what is needed to know what changes.
+          fetch-depth: 2
+
+      # A proposal can bring a .gitattributes with which Git writes here something else than what was saved, for example
+      # without the hidden letters. The program reads what was saved, so that is what has to be checked.
+      - name: Take the files as they were saved
+        run: |
+          mkdir -p library/.git/info
+          echo '* -text -ident -filter !eol !working-tree-encoding' > library/.git/info/attributes
+          git -C library checkout-index --all --prefix="$RUNNER_TEMP/library/"
+
+      - name: Check what the proposal changes
+        if: github.event_name == 'pull_request'
+        run: |
+          git -C library diff --name-only --no-renames -z HEAD^1 HEAD > "$RUNNER_TEMP/changed"
+          cd "$RUNNER_TEMP/library"
+          library-cli check . --community --changed "$RUNNER_TEMP/changed" \
+            --format github --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Check the whole library
+        if: github.event_name != 'pull_request'
+        run: |
+          cd "$RUNNER_TEMP/library"
+          library-cli check . --community --format github --summary "$GITHUB_STEP_SUMMARY"

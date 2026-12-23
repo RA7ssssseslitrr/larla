@@ -1,0 +1,41 @@
+/* src/screens/ai_programs.rs and src/screens/item_sheets/install.rs */
+
+.ai-line { padding: var(--s3) var(--s4); }
+.ai-line + .ai-line, .group-box > .program + .program, .installed-item + .installed-item { border-top: 1px solid var(--line); }
+.ai-library { display: flex; align-items: center; gap: var(--s3); min-height: calc(var(--control) + 0.75rem); padding-block: var(--s2); }
+.ai-library .library-dot { flex: none; }
+.ai-library .switch-row { flex: 1; min-width: 0; }
+.ai-library .hint:empty { display: none; }
+
+.program { display: grid; gap: var(--s2); padding: var(--s3) var(--s4); }
+.program-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); }
+.program-line .row-title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); font-weight: 500; }
+.program .notice { min-width: 0; }
+
+/* A text that is copied as it is: never cut, it scrolls. */
+.snippet { display: grid; justify-items: start; gap: var(--s2); min-width: 0; }
+.snippet pre { width: 100%; margin: 0; max-height: 16rem; padding: var(--s3); border: 1px solid var(--line); border-radius: var(--r-s); background: var(--hover); font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.5; overflow: auto; user-select: text; -webkit-user-select: text; }
+
+.installed { display: grid; gap: var(--s4); }
+.installed:focus { outline: none; }
+.installed-head h2 { font-size: var(--t-head); }
+.installed-head p { color: var(--muted); }
+.installed-item .row { min-height: calc(var(--control) + 1.25rem); }
+.installed-item .text-link { font-weight: 500; }
+/* In the colour of the hints it looks like one that cannot be pressed. */
+.installed-item .row-end > .btn { color: var(--text); }
+.installed-item .is-newer { color: var(--warn); }
+.installed-item .notice { margin: 0 var(--s4) var(--s3); }
+.nothing-installed { display: grid; justify-items: start; gap: var(--s2); padding: var(--s4); }
+
+/* One of several, in a line. */
+.radio { position: relative; }
+.radio input { position: absolute; width: 1.125rem; height: 1.125rem; margin: 0; opacity: 0; }
+.radio-mark { flex: none; display: grid; place-items: center; width: 1.125rem; height: 1.125rem; border: 1px solid var(--field-line); border-radius: 50%; background: var(--surface); }
+.radio input:checked + .radio-mark { border-color: var(--accent); background: var(--accent); }
+.radio input:checked + .radio-mark::after { content: ""; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--on-accent); }
+.radio input:focus-visible + .radio-mark { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.radio:has(input):hover { background: var(--hover); }
+.install-choices { display: grid; gap: var(--s4); }
+.install-place { display: grid; gap: var(--s1); font-size: var(--t-small); }
+.install-there { flex: 1 1 10rem; align-self: center; }

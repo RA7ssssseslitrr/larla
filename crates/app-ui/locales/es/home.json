@@ -1,0 +1,86 @@
+{
+  "question": "¿Qué quieres hacer?",
+  "question_placeholder": "Dilo con tus palabras",
+  "examples": "Por ejemplo",
+  "example_1": "contestar a un cliente enfadado",
+  "example_2": "resumir una reunión",
+  "example_3": "planificar las comidas de la semana",
+  "see_results": {
+    "one": "Ver el resultado",
+    "other": "Ver los {n} resultados"
+  },
+  "recent": "Lo último que usaste",
+  "categories": "Por temas",
+  "new_items": "Novedades",
+  "notices_some": {
+    "one": "{n} aviso",
+    "other": "{n} avisos"
+  },
+  "got_it": "Entendido",
+  "got_it_named": "Entendido: {title}",
+  "got_it_all": "Todo entendido",
+  "notices_more": {
+    "one": "Ver {n} más",
+    "other": "Ver {n} más"
+  },
+  "half": "A medias",
+  "half_throw": "Descartar «{title}»",
+  "collections_failed": "No se han podido leer. Reintentar",
+  "panel_with_notices": "Mostrar el panel lateral. {notices}",
+  "notice": {
+    "settings_damaged": "No se han podido leer tus ajustes",
+    "settings_damaged_text": "Puede que algunos estén otra vez como al principio. Tus textos están bien.",
+    "settings_damaged_offline": "Puede que algunos estén otra vez como al principio. Tus textos están bien. Por precaución, trabajas sin conexión hasta que lo cambies.",
+    "settings_damaged_go": "Revisar Privacidad",
+    "list_damaged": "La lista de tus bibliotecas estaba dañada",
+    "list_damaged_text": "La hemos rehecho. Míralas por si falta alguna: el programa no ha borrado nada.",
+    "list_found": {
+      "one": "Faltaba {n} biblioteca en tu lista",
+      "other": "Faltaban {n} bibliotecas en tu lista"
+    },
+    "list_found_text": {
+      "one": "Ya está de vuelta, con todos sus textos.",
+      "other": "Ya están de vuelta, con todos sus textos."
+    },
+    "list_go": "Ver mis bibliotecas",
+    "repaired": "Hemos reparado «{library}»",
+    "repaired_text": "Sus textos están bien. Puede que falten algunas versiones antiguas, o que haya vuelto algo que borraste hace poco.",
+    "repaired_kept": "Lo que estaba dañado está guardado en su carpeta, dentro de «{folder}».",
+    "library_go": "Ver la biblioteca",
+    "closed": "No se puede abrir «{library}»",
+    "closed_text": "El programa no ha borrado nada, y lo intentará otra vez la próxima vez que se abra.",
+    "emptied": "La carpeta de «{library}» estaba vacía",
+    "emptied_text": "Hemos empezado una nueva. Si tienes una copia de seguridad, con ella puedes recuperar tus textos.",
+    "emptied_go": "Recuperar una copia",
+    "beside": {
+      "one": "Hemos guardado aparte {n} archivo de «{library}»",
+      "other": "Hemos guardado aparte {n} archivos de «{library}»"
+    },
+    "beside_text": {
+      "one": "Se cambió con otro programa y ese cambio no se ha podido juntar. No se ha perdido: ábrelo y copia lo que necesites.",
+      "other": "Se cambiaron con otro programa y esos cambios no se han podido juntar. No se han perdido: ábrelos y copia lo que necesites."
+    },
+    "beside_files": {
+      "one": "Ver su nombre",
+      "other": "Ver sus nombres"
+    },
+    "broken": "«{title}» se ha cambiado con otro programa y no se entiende",
+    "broken_text": "Aquí sigue como la última vez que se entendía. Su archivo es {file}. Casi siempre falla algo en las primeras líneas, como un título con dos puntos y sin comillas, o hay que guardarlo como UTF-8.",
+    "folder_go": "Abrir la carpeta",
+    "session": "Tu sesión sigue guardada en este ordenador",
+    "session_text": "Has cerrado la sesión y el programa ya no la usa, pero el sistema no ha dejado borrarla. Lo intentaremos cada vez que se abra. Para anularla ya, quita su permiso en GitHub.",
+    "page": "La página de «{library}» no está al día",
+    "page_text": "En internet aún aparece su nombre o su descripción de antes: alguien escribió ahí a mano, y eso no lo tocamos. Si quieres, cámbialo tú.",
+    "page_go": "Abrir su página",
+    "about": "GitHub aún enseña la descripción antigua de «{library}»",
+    "about_text": "Solo puede cambiarla quien lleva la biblioteca, en su página de GitHub. En el programa ya está la nueva.",
+    "keys": "{keys} no abre la ventana rápida",
+    "keys_text": "Casi siempre es porque otro programa usa las mismas teclas."
+  },
+  "tip_quick": "Pulsa {keys} en cualquier programa para buscar aquí, copiar y seguir con lo tuyo.",
+  "tip_quick_by_hand": "Para buscar aquí desde cualquier programa, crea en los ajustes de tu sistema un atajo de teclado con la orden «{command}».",
+  "tip_blanks": "Cuando un texto tenga huecos, escribe directamente en ellos. Lo que copies ya llevará tus palabras.",
+  "tip_version": "¿Casi te gusta? Haz tu versión: el original se queda como estaba.",
+  "tip_look": "Colores, letra, fondo y lo que enseña esta página: todo se cambia en Ajustes.",
+  "tip_private": "Tu biblioteca vive en este ordenador. Nadie la ve si tú no la compartes."
+}

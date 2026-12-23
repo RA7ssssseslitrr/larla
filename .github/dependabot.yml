@@ -1,0 +1,32 @@
+version: 2
+
+# One proposal a week for each group. The wait lets others find a version that was published with bad intentions; the
+# ones that fix a known problem do not wait.
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+    open-pull-requests-limit: 5
+    groups:
+      # What goes in each commit of the program has to be tried by a person: big changes come one by one.
+      small:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      # Only in the root does it look for this folder by itself.
+      - /templates/community-library/.github/workflows
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]

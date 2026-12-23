@@ -1,0 +1,35 @@
+/* src/screens/versions.rs: the list of versions and, beside it, the one that is open. */
+
+.versions { display: grid; grid-template-columns: 17rem minmax(0, 1fr); height: 100%; min-width: 0; border-top: 1px solid var(--line); }
+.versions-side { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-inline-end: 1px solid var(--line); background: var(--panel); }
+.versions-head { display: grid; justify-items: start; gap: var(--s1); padding: var(--s3) var(--s4); }
+.versions-back { margin-inline-start: -0.55rem; }
+.versions-head h1 { font-size: 1.25rem; font-weight: 700; }
+.versions-of { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; max-width: 100%; overflow: hidden; border-radius: 3px; color: var(--muted); overflow-wrap: anywhere; }
+.versions-of:hover { color: var(--text); }
+.versions-lang { min-height: 1.75rem; margin-inline-start: -0.55rem; }
+
+.versions-list { display: grid; align-content: start; gap: 1px; min-height: 0; padding: 0 0.6rem var(--s4); overflow-y: auto; }
+.version { display: flex; gap: 0.6rem; width: 100%; padding: var(--s2) 0.55rem; border-radius: var(--r-s); }
+.version:hover { background: var(--hover); }
+.version[aria-current="true"] { background: var(--accent-soft); }
+.version:focus-visible { outline-offset: -2px; }
+.version > .icon { width: 1rem; height: 1.3rem; color: var(--muted); }
+.version[aria-current="true"] > .icon { color: var(--accent-text); }
+.version-text { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.version-when { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.5rem; font-weight: 500; }
+.version-why, .version-who { color: var(--muted); font-size: var(--t-small); }
+.version[aria-current="true"] :is(.version-why, .version-who) { color: var(--text); }
+
+.versions-main { position: relative; min-width: 0; overflow-y: auto; background: var(--raised); }
+.versions-main > .notice { margin: var(--s5) 2rem; }
+.version-open { display: grid; gap: var(--s4); max-width: 52rem; margin-inline: auto; padding: var(--s5) 2rem 3rem; }
+.version-open > * { min-width: 0; }
+.version-open-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
+.version-open-title { display: grid; gap: 0.1rem; min-width: 0; }
+.version-open-title h2 { font-size: 1.1875rem; font-weight: 700; }
+.version-open > .segmented { justify-self: start; }
+.version-whole { display: grid; gap: var(--s2); min-width: 0; }
+.version-whole > * { min-width: 0; }
+.version-whole h3 { font-size: 1.1875rem; font-weight: 700; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+.version-whole .letter { margin-top: var(--s2); }

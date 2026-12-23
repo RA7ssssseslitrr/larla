@@ -1,0 +1,268 @@
+name: Checks
+
+on:
+  pull_request:
+  # Every branch, so that nothing here depends on what the main one is called. The ones of Dependabot are proposals.
+  push:
+    branches-ignore: ["dependabot/**"]
+  # A release runs the same checks before building anything.
+  workflow_call:
+
+permissions: {}
+
+concurrency:
+  # A new version of a proposal makes the checks of the old one useless. In a branch every commit keeps its own: with a
+  # shared name, GitHub also cancels the one that waits its turn.
+  group: checks-${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_INCREMENTAL: 0
+  CARGO_TERM_COLOR: always
+  # Raised by hand, here, in release.yml and in templates/community-library/.github/workflows/check.yml: a new Clippy can
+  # find new things in old code.
+  RUSTUP_TOOLCHAIN: 1.97.1
+
+jobs:
+  format:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component rustfmt --no-self-update
+      - run: cargo fmt --all --check
+
+  native:
+    name: native (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        shell: bash
+        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component clippy --no-self-update
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref_name == github.event.repository.default_branch }}
+      - run: cargo clippy --locked --workspace --exclude app-ui --exclude app-desktop --all-targets -- -D warnings
+      - run: cargo test --locked --workspace --exclude app-ui --exclude app-desktop
+
+  interface:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        run: >-
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component clippy
+          --target wasm32-unknown-unknown --no-self-update
+      # The second one has to be the version of `wasm-bindgen` in Cargo.toml.
+      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+        with:
+          tool: trunk@0.22.3,wasm-bindgen@0.2.130
+          fallback: none
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref_name == github.event.repository.default_branch }}
+      - run: cargo clippy --locked -p app-ui --target wasm32-unknown-unknown -- -D warnings
+      # The demo and the bridge are never in a release, so nothing else here compiles them.
+      - run: cargo clippy --locked -p app-ui --target wasm32-unknown-unknown --features demo,dev-bridge -- -D warnings
+      - run: cargo test --locked -p app-ui
+      - run: trunk build --release --locked
+        working-directory: crates/app-ui
+
+  desktop:
+    name: desktop (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install what the window needs
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends \
+            libayatana-appindicator3-dev libdbus-1-dev librsvg2-dev libwebkit2gtk-4.1-dev libxdo-dev
+      - name: Install Rust
+        shell: bash
+        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component clippy --no-self-update
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref_name == github.event.repository.default_branch }}
+      - run: cargo clippy --locked -p app-desktop --all-targets --features updates -- -D warnings
+      - run: cargo test --locked -p app-desktop
+
+  # The real program, with its real windows, driven from outside. It needs many things of the computer (a screen, a window
+  # manager, a webview that can be driven), and any of them can fail without the program being wrong. So it warns and
+  # does not stop anything, not even a release: `all checks` does not wait for it.
+  window:
+    name: window (only warns)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install what the window and its test need
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends \
+            libayatana-appindicator3-dev libdbus-1-dev librsvg2-dev libwebkit2gtk-4.1-dev libxdo-dev \
+            dbus-daemon imagemagick openbox stalonetray webkit2gtk-driver xauth xclip xdotool xvfb
+      - name: Install Rust
+        run: >-
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --target wasm32-unknown-unknown
+          --no-self-update
+      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+        with:
+          tool: trunk@0.22.3,wasm-bindgen@0.2.130
+          fallback: none
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref_name == github.event.repository.default_branch }}
+      - run: trunk build --locked
+        working-directory: crates/app-ui
+      - run: cargo build --locked -p app-desktop
+      - name: Drive the program
+        # Its own limit: a step that takes too long fails, which only warns, but GitHub cancels a job, and a release
+        # would stop there.
+        timeout-minutes: 10
+        run: >-
+          xvfb-run --auto-servernum --server-args "-screen 0 1280x860x24" dbus-run-session --
+          node crates/app-desktop/tests/windows.mjs target/debug/app-desktop "$RUNNER_TEMP/pictures"
+      - name: Keep the pictures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: window-pictures
+          path: ${{ runner.temp }}/pictures
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Say that it failed
+        if: failure()
+        run: echo "::warning::The test of the real window did not pass. Nothing stops for it, but look at why before publishing."
+
+  dependencies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+        with:
+          tool: cargo-deny@0.22.3
+          fallback: none
+      - run: cargo deny --locked --all-features check
+
+  secrets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      VERSION: 8.30.1
+      SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # A key that was in an old commit is as public as one in the last.
+          fetch-depth: 0
+      - name: Install gitleaks
+        run: |
+          curl --fail --silent --show-error --location --output "$RUNNER_TEMP/gitleaks.tar.gz" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "$SHA256  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum --check
+          mkdir "$RUNNER_TEMP/gitleaks"
+          tar --extract --gzip --file "$RUNNER_TEMP/gitleaks.tar.gz" --directory "$RUNNER_TEMP/gitleaks" gitleaks
+      - run: '"$RUNNER_TEMP/gitleaks/gitleaks" git --redact --no-banner --verbose .'
+
+  library:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref_name == github.event.repository.default_branch }}
+      - run: >-
+          cargo run --locked -p library-cli --
+          check library --community --format github --summary "$GITHUB_STEP_SUMMARY"
+
+  workflows:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      VERSION: 1.7.12
+      SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+        with:
+          tool: zizmor@1.33.1
+          fallback: none
+      - name: Install actionlint
+        run: |
+          curl --fail --silent --show-error --location --output "$RUNNER_TEMP/actionlint.tar.gz" \
+            "https://github.com/rhysd/actionlint/releases/download/v${VERSION}/actionlint_${VERSION}_linux_amd64.tar.gz"
+          echo "$SHA256  $RUNNER_TEMP/actionlint.tar.gz" | sha256sum --check
+          mkdir "$RUNNER_TEMP/actionlint"
+          tar --extract --gzip --file "$RUNNER_TEMP/actionlint.tar.gz" --directory "$RUNNER_TEMP/actionlint" actionlint
+      - run: '"$RUNNER_TEMP/actionlint/actionlint" -color .github/workflows/*.yml templates/*/.github/workflows/*.yml'
+      - run: zizmor --offline .github templates
+      - run: .github/scripts/test.sh
+
+  # The only name that the rules of the branch have to ask for.
+  all:
+    name: all checks
+    if: always()
+    needs: [format, native, interface, desktop, dependencies, secrets, library, workflows]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    env:
+      RESULTS: ${{ join(needs.*.result, ' ') }}
+    steps:
+      - run: |
+          for result in $RESULTS; do
+            [ "$result" = success ] || { echo "A check did not pass: $RESULTS"; exit 1; }
+          done

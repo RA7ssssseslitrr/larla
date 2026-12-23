@@ -1,0 +1,86 @@
+{
+  "question": "What do you want to do?",
+  "question_placeholder": "Write it in your own words",
+  "examples": "For example",
+  "example_1": "answer an angry customer",
+  "example_2": "summarize a meeting",
+  "example_3": "plan the week’s meals",
+  "see_results": {
+    "one": "See the result",
+    "other": "See the {n} results"
+  },
+  "recent": "Used recently",
+  "categories": "By topic",
+  "new_items": "What’s new",
+  "notices_some": {
+    "one": "{n} notice",
+    "other": "{n} notices"
+  },
+  "got_it": "Got it",
+  "got_it_named": "Got it: {title}",
+  "got_it_all": "Clear all",
+  "notices_more": {
+    "one": "See {n} more",
+    "other": "See {n} more"
+  },
+  "half": "Half written",
+  "half_throw": "Discard “{title}”",
+  "collections_failed": "Could not be read. Try again",
+  "panel_with_notices": "Show the side panel. {notices}",
+  "notice": {
+    "settings_damaged": "Your settings could not be read",
+    "settings_damaged_text": "Some may have gone back to the original ones. Your texts are fine.",
+    "settings_damaged_offline": "Some may have gone back to the original ones. Your texts are fine. To be safe, you are working offline until you change it.",
+    "settings_damaged_go": "Check Privacy",
+    "list_damaged": "The list of your libraries was damaged",
+    "list_damaged_text": "We have rebuilt it. Have a look, in case one is missing: the program has not deleted anything.",
+    "list_found": {
+      "one": "{n} library was missing from your list",
+      "other": "{n} libraries were missing from your list"
+    },
+    "list_found_text": {
+      "one": "It is back, with all its texts.",
+      "other": "They are back, with all their texts."
+    },
+    "list_go": "See my libraries",
+    "repaired": "We have repaired “{library}”",
+    "repaired_text": "Its texts are fine. Some of their older versions may be missing, or something that you deleted not long ago may be back.",
+    "repaired_kept": "What was damaged is kept in its folder, inside “{folder}”.",
+    "library_go": "See the library",
+    "closed": "“{library}” cannot be opened",
+    "closed_text": "The program has not deleted anything, and it will try again the next time it starts.",
+    "emptied": "The folder of “{library}” was empty",
+    "emptied_text": "We have started a new one. If you have a backup, it will bring your texts back.",
+    "emptied_go": "Restore a backup",
+    "beside": {
+      "one": "We kept {n} file of “{library}” apart",
+      "other": "We kept {n} files of “{library}” apart"
+    },
+    "beside_text": {
+      "one": "It was changed with another program, and that change could not be joined. It is not lost: open it and copy what you need.",
+      "other": "They were changed with another program, and those changes could not be joined. They are not lost: open them and copy what you need."
+    },
+    "beside_files": {
+      "one": "See its name",
+      "other": "See their names"
+    },
+    "broken": "“{title}” was changed with another program and can’t be understood",
+    "broken_text": "Here it stays as it was the last time it could be. Its file is {file}. Almost always, something is wrong in the first lines, such as a title with a colon and no quotation marks, or it has to be saved as UTF-8.",
+    "folder_go": "Open the folder",
+    "session": "Your session is still kept on this computer",
+    "session_text": "You have signed out and the program no longer uses it, but the system did not let us erase it. We will try again each time the program starts. To cancel it now, take its permission away on GitHub.",
+    "page": "The page of “{library}” is out of date",
+    "page_text": "Its old name or description is still on the web: somebody wrote on that page by hand, and we leave that alone. If you like, change it there yourself.",
+    "page_go": "Open its page",
+    "about": "GitHub still shows the old description of “{library}”",
+    "about_text": "Only whoever looks after the library can change it, on its GitHub page. The program already has the new one.",
+    "keys": "{keys} does not open the quick window",
+    "keys_text": "It is almost always because another program uses the same keys."
+  },
+  "tip_quick": "Press {keys} in any program to search here, copy and carry on with what you were doing.",
+  "tip_quick_by_hand": "To search here from any program, make a keyboard shortcut in the settings of your system with the command “{command}”.",
+  "tip_blanks": "When a text has blanks, write directly in them. What you copy already has your words.",
+  "tip_version": "Do you almost like it? Make your own version: the original stays as it was.",
+  "tip_look": "Colors, letters, background and what this page shows: all of it can be changed in Settings.",
+  "tip_private": "Your library lives on this computer. Nobody sees it unless you share it."
+}

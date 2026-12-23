@@ -1,0 +1,113 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+# The interface compiles to WebAssembly and the desktop shell needs the system webview: build them on purpose.
+default-members = [
+  "crates/library-core",
+  "crates/library-store",
+  "crates/library-forge",
+  "crates/library-mcp",
+  "crates/library-cli",
+  "crates/app-shared",
+  "crates/app-service",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.94"
+license = "MIT"
+repository = "https://github.com/RA7ssssseslitrr/larla"
+# The program is an installer: none of its pieces goes to crates.io.
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+unimplemented = "warn"
+
+[workspace.dependencies]
+library-core = { path = "crates/library-core" }
+library-store = { path = "crates/library-store" }
+library-forge = { path = "crates/library-forge" }
+library-mcp = { path = "crates/library-mcp" }
+app-shared = { path = "crates/app-shared" }
+app-service = { path = "crates/app-service" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde-saphyr = "3.1"
+thiserror = "2"
+sha2 = "0.11"
+regex = "1"
+unicode-normalization = "0.1"
+unicode-segmentation = "1"
+similar = "3"
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+ammonia = "4"
+git2 = { version = "0.22", default-features = false, features = ["https", "vendored-libgit2", "vendored-openssl"] }
+ureq = { version = "3", features = ["json"] }
+url = "2"
+zeroize = "1"
+keyring = "4"
+age = "0.13"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+rmcp = { version = "3.17", features = ["server", "transport-io", "macros"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+clap = { version = "4", features = ["derive"] }
+tempfile = "3"
+dirs = "7"
+getrandom = "0.4"
+base64 = "0.23"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+toml_edit = "0.25"
+# Changes the settings of other programs without touching their comments or their order.
+jsonc-parser = { version = "0.34", features = ["cst", "serde_json"] }
+
+# Desktop. The plugins are only used from Rust: the page has no permission to call them.
+tauri = "2.13"
+tauri-build = "2.8"
+tauri-plugin-autostart = "2.7"
+tauri-plugin-clipboard-manager = "2.5"
+tauri-plugin-dialog = "2.9"
+tauri-plugin-global-shortcut = "2.4"
+tauri-plugin-opener = "2.7"
+tauri-plugin-single-instance = "2.5"
+tauri-plugin-updater = "2.14"
+tauri-plugin-window-state = "2.5"
+trash = "5.4"
+sys-locale = "0.3"
+# Linux: whether the desktop has a place for the icon beside the clock.
+x11rb = "0.13"
+zbus = "5"
+
+# The bridge of development.
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "query", "tokio"] }
+
+# Interface (WebAssembly). `wasm-bindgen` must match the version of the `wasm-bindgen` tool that Trunk runs.
+leptos = { version = "0.8", default-features = false, features = ["csr"] }
+wasm-bindgen = "=0.2.130"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = "0.3"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 1
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
+# The interface: small matters more than fast.
+[profile.release.package.app-ui]
+opt-level = "s"
+# Cargo forgets the one above when a package has its own profile, and the names of the functions are 15 MB.
+strip = "symbols"

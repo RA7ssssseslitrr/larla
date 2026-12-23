@@ -1,0 +1,148 @@
+/* src/screens/libraries, library_page and account.rs */
+
+/* ── The list of libraries ───────────────────────────────────────────────────────────────────────────── */
+
+.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--s3); }
+.ways > li { display: grid; }
+.way { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; align-items: center; gap: var(--s1) 0.6rem; padding: var(--s3) var(--s4) var(--s4); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); transition: background-color var(--quick); }
+.way:hover { background: linear-gradient(var(--hover), var(--hover)), var(--surface); }
+.way:active { background: linear-gradient(var(--press), var(--press)), var(--surface); }
+.way-icon { color: var(--accent-text); }
+.way .row-sub { grid-column: 1 / -1; }
+.way-title { font-weight: 600; }
+
+.library-row { gap: var(--s2) 0.9rem; padding-block: var(--s3); }
+.library-row .library-dot { width: 0.875rem; height: 0.875rem; }
+.library-state { display: inline-flex; align-items: center; gap: 0.35rem; font-size: var(--t-small); }
+.library-row .library-state { color: var(--mood, var(--muted)); }
+.library-state .icon { width: 1rem; height: 1rem; }
+.row-end > .icon { width: 1rem; height: 1rem; }
+
+.invited .btn, .form-actions .btn { min-width: 5.5rem; }
+.row-below { flex-basis: 100%; min-width: 0; }
+
+/* ── Making one, and opening one with a link ─────────────────────────────────────────────────────────── */
+
+.link-found { display: grid; gap: var(--s3); }
+/* A message that is still empty takes no room, and is there for a screen reader to notice when it fills up. */
+.link-found:empty, .invite > [role="status"]:empty { position: absolute; }
+.found { display: flex; align-items: center; gap: 0.8rem; padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: var(--r-m); }
+.site { color: var(--text); font-weight: 600; overflow-wrap: anywhere; }
+/* As big as it takes to read it letter by letter. */
+.notice-text > .site-alone { font-family: var(--font-mono); font-size: 1rem; font-weight: 600; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+.found > .icon { width: 1.5rem; height: 1.5rem; color: var(--accent-text); }
+
+/* ── The program stops to ask ─────────────────────────────────────────────────────────────────────────── */
+
+.question { display: flex; align-items: flex-start; gap: var(--s4); padding: var(--s5); }
+.question-icon { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: var(--r-l); background: var(--warn-soft); color: var(--warn); }
+.question-icon .icon { width: 1.375rem; height: 1.375rem; }
+.question-body { flex: 1; min-width: 0; display: grid; gap: var(--s3); }
+.question h2 { font-size: var(--t-head); font-weight: 650; overflow-wrap: anywhere; text-wrap: balance; }
+.question h2:focus { outline: none; }
+.question-again { color: var(--warn); font-weight: 600; }
+.question-then { display: grid; gap: var(--s1); }
+.question-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin-top: var(--s1); }
+.question-offline { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+.question-others { display: grid; gap: var(--s2); margin-top: var(--s1); padding-top: var(--s4); border-top: 1px solid var(--line); font-size: var(--t-small); }
+.question-others li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s2); }
+.question-others .link-btn:disabled { color: var(--muted); text-decoration: none; }
+.deleted-head:focus { outline: none; }
+.deleted-head, .question h2 { scroll-margin-top: var(--s6); }
+
+/* ── Two or three options with their explanation ─────────────────────────────────────────────────────── */
+
+legend.field-label { padding: 0; }
+.option-card .icon { margin-top: 0.1rem; color: var(--muted); }
+.option-card .row-title { font-weight: 600; }
+.option-card:has(input:checked) .icon { color: var(--accent-text); }
+
+/* ── The page of a library ───────────────────────────────────────────────────────────────────────────── */
+
+.library-head { flex-wrap: nowrap; align-items: flex-start; justify-content: flex-start; gap: var(--s3) var(--s4); }
+.library-head .page-title { flex: 1 1 14rem; overflow-wrap: anywhere; }
+.library-head .page-actions { flex: none; margin-inline-start: auto; }
+.library-badge { display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; margin-top: 0.1rem; border-radius: var(--r-l); background: var(--dot); color: #ffffff; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
+.library-badge .icon { width: 1.5rem; height: 1.5rem; }
+.page-title .library-facts { font-size: var(--t-small); }
+.library-form { display: grid; gap: var(--s4); padding: var(--s5); }
+.form-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s2); }
+
+.about-library { padding-block: var(--s3); }
+.about-library .row-text { flex-basis: 16rem; }
+.row-switch { flex-wrap: nowrap; padding-block: var(--s3); }
+.row-switch .switch-row { flex: 1; min-width: 0; }
+.sync-row { padding-block: var(--s3); }
+.sync-row .row-icon.mood-warn { color: var(--mood); }
+.stopped { display: grid; gap: var(--s3); }
+
+/* Inside something, the arrow of what is folded is in line with the text around it. */
+:is(.row, .invite) .fold > summary { margin-inline-start: -0.4rem; }
+.page-column > .fold > .fold-body { gap: var(--s4); }
+
+.ignored { display: grid; justify-items: start; gap: var(--s1); width: 100%; font-size: var(--t-small); }
+.ignored h3 { font-size: inherit; font-weight: 600; }
+.ignored ul { display: grid; gap: 0.15rem; }
+.ignored-path { color: var(--muted); }
+.ignored-path { overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+
+.person .select { min-width: 9rem; }
+.waiting .avatar { border: 1px dashed var(--field-line); background: none; }
+.row-inside { padding-inline-start: 2.75rem; }
+.row-more { margin-inline-start: -0.55rem; }
+
+.invite { display: grid; gap: var(--s3); }
+.invite-line { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--s3); }
+.invite-line > .field { flex: 1 1 13rem; }
+.invite-line > .field:has(select) { flex: 0 1 11rem; }
+/* At the height of the fields, below their labels. */
+.invite-send { min-height: calc(var(--control) + 0.125rem); margin-top: calc(1.45em + 0.3rem); }
+
+/* ── Sharing it, and leaving it ──────────────────────────────────────────────────────────────────────── */
+
+.share-fields { display: grid; gap: var(--s4); min-width: 0; }
+.share-fields[inert] { opacity: 0.6; }
+.under-field { margin-top: calc(-1 * var(--s3)); font-size: var(--t-small); }
+.its-address { overflow-wrap: anywhere; }
+.btn-long { height: auto; padding-block: 0.35rem; white-space: normal; text-align: center; }
+.points { display: grid; gap: var(--s2); padding-inline-start: 1.1rem; list-style: disc; }
+.points li::marker { color: var(--muted); }
+
+/* What deserves a look before that. */
+.look-head, .sending { display: grid; gap: var(--s1); }
+.look-head:focus { outline: none; }
+.look-head h3 { font-weight: 650; }
+.to-look { display: grid; border: 1px solid var(--line); border-radius: var(--r-m); }
+.to-look li { display: grid; justify-items: start; gap: 0.15rem; min-width: 0; padding: var(--s3) var(--s4); overflow-wrap: anywhere; }
+.to-look li + li { border-top: 1px solid var(--line); }
+.to-look .blocked-what { color: var(--muted); font-size: var(--t-small); }
+
+/* The texts of an AI: each one with its decision beside it. */
+.ai-look { display: grid; gap: var(--s1); }
+.to-look > .ai-look-line { display: flex; align-items: center; gap: var(--s2) var(--s3); padding-block: var(--s2); }
+.ai-look-line > .icon { flex: none; width: 1.125rem; height: 1.125rem; color: var(--muted); }
+.ai-look-text { flex: 1; min-width: 0; display: grid; justify-items: start; }
+.ai-look-line > .check, .ai-look-read { flex: none; }
+.ai-look-read { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--good); font-size: var(--t-small); }
+.ai-look-read .icon { width: 1rem; height: 1rem; }
+.ai-look-more { margin-inline: -0.55rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s1) var(--s3); }
+.ai-look-more:empty { display: none; }
+.ai-look-change { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s2); font-size: var(--t-small); }
+
+/* What goes with a text that two people changed. */
+.goes-along { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s2); font-size: var(--t-small); }
+.goes-along h2 { font-size: inherit; font-weight: 600; }
+.goes-along ul { display: contents; }
+.goes-along li { padding: 0.05rem 0.5rem; border: 1px solid var(--line); border-radius: var(--r-s); overflow-wrap: anywhere; }
+.goes-along p { flex-basis: 100%; }
+.decision-failed:empty { display: none; }
+
+/* ── The account ─────────────────────────────────────────────────────────────────────────────────────── */
+
+.account-enter { display: grid; gap: var(--s4); }
+.account { padding-block: var(--s4); gap: var(--s3) 0.9rem; }
+.account .avatar { width: 2.75rem; height: 2.75rem; font-size: 1.125rem; }
+.account-name { font-size: var(--t-head); overflow-wrap: anywhere; }
+.ability .row-icon { color: var(--good); }
+.ability.off .row-icon, .ability.off .row-text { color: var(--muted); }
+.widen { display: grid; justify-items: start; gap: var(--s3); }

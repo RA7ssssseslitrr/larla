@@ -1,0 +1,23 @@
+{
+  "title": "Boas-vindas",
+  "start": "Começar",
+  "text": "Escolha seu idioma e a aparência de que mais gostar. Você vê na hora.",
+  "look_note": "Em Configurações há fundos, letras e muito mais.",
+  "skip": "Pular",
+  "step": "Passo {step} de {total}",
+  "example_title": "Escreva nas lacunas e copie",
+  "example_text": "Um bom pedido para uma IA, escrito uma vez e pronto para a próxima. Experimente este.",
+  "example": "Me ajude a responder a [quem escreveu para você]. A mensagem foi esta: [a mensagem]\n\nQuero dizer [o que você quer dizer]. Escreva a resposta em um tom gentil e claro, com menos de 120 palavras e sem prometer nada que eu não tenha dito.",
+  "example_how": "Clique em uma lacuna colorida e escreva.",
+  "example_copy": "Copiar",
+  "example_copied": "Copiado. Agora é só colar na IA que você usa.",
+  "already_title": "Você já tem alguma coisa?",
+  "already_text": "Traga agora ou quando quiser. Se não, comece: há textos prontos para usar. Por enquanto estão em inglês e espanhol, mas a sua IA pode responder em português.",
+  "already_note": "Tudo o que você guardar fica neste computador até você decidir compartilhar.",
+  "bring": "Meus prompts, em arquivos ou notas",
+  "bring_text": "Escolha os arquivos. Você vê tudo antes de salvar.",
+  "team": "A biblioteca da minha equipe",
+  "team_text": "Com o link ou o convite que enviaram para você.",
+  "restore": "Uma cópia de outro computador",
+  "restore_text": "Com a senha dela. Traz seus textos e suas configurações."
+}

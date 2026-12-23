@@ -1,0 +1,175 @@
+/* src/screens/editor and item_sheets/my_version.rs. At the left one writes on white paper; at the right, what the
+   program answers. When both do not fit, one at a time. */
+
+.editor { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); height: 100%; min-width: 0; container: editor / inline-size; }
+.editor-wait { padding: var(--s5) 2rem; }
+
+.editor-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); padding: var(--s3) 2rem; border-block: 1px solid var(--line); background: var(--panel); }
+.editor-head h1 { display: flex; align-items: center; gap: 0.5rem; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+.editor-head h1 .icon { color: var(--muted); }
+.editor-panes { margin-inline-start: auto; max-width: 100%; }
+
+/* `contents`: with room, the two sides are columns of the same grid as the head and the bar. */
+.editor-write, .editor-side { position: relative; grid-area: 2 / 1; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.editor-write { background: var(--surface); }
+.editor-form { display: grid; gap: var(--s5); max-width: 46rem; margin-inline: auto; padding: var(--s5) 2rem 3rem; }
+.editor-form > * { min-width: 0; }
+.editor-side { display: grid; align-content: start; gap: var(--s5); padding: var(--s5) 2rem 3rem; background: var(--raised); }
+.editor-side > * { width: 100%; max-width: 46rem; min-width: 0; margin-inline: auto; }
+
+.editor[data-pane="write"] .editor-side, .editor:not([data-pane="write"]) .editor-write { visibility: hidden; }
+.editor[data-pane="original"] .editor-part:not([data-side="original"]),
+.editor[data-pane="look"] .editor-part:not([data-side="look"]),
+.editor[data-pane="checks"] .editor-part:not([data-side="checks"]) { display: none; }
+
+@container editor (min-width: 58rem) {
+  .editor-panes { display: none; }
+  .editor-write { grid-area: 2 / 1; width: 56%; }
+  .editor-side { width: 44%; margin-inline-start: 56%; border-inline-start: 1px solid var(--line); }
+  .editor .editor-write.editor-write, .editor .editor-side.editor-side { visibility: visible; }
+  .editor .editor-side .editor-part.editor-part { display: grid; }
+}
+@container editor (max-width: 46rem) {
+  .editor-head, .editor-form, .editor-side { padding-inline: 1.25rem; }
+}
+
+/* ── The side where one writes ───────────────────────────────────────────────────────────────────────── */
+
+.editor-form [data-field="title"] .input { min-height: 2.75rem; font-size: 1.1875rem; font-weight: 600; }
+.editor-text { display: grid; gap: 0.3rem; }
+.editor-text-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s3); }
+.editor-text-head h2 { font-weight: 500; }
+.editor-tools { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.editor-tip { display: inline-flex; }
+/* How to write it is read before writing, and the box is tall. */
+.editor-text .field-help { order: -1; margin-bottom: 0.2rem; }
+.editor-text .grow > * { padding: 0.7rem 0.85rem; font-size: 0.9375rem; line-height: 1.65; }
+.editor-text .grow-copy { min-height: calc(var(--rows) * 1.65em + 1.4rem); max-height: none; }
+
+.add-blank { display: grid; gap: var(--s3); width: 20rem; max-width: 100%; padding: var(--s2); }
+.add-blank > p { text-wrap: pretty; }
+.add-blank-known { display: grid; gap: var(--s2); }
+.add-blank-end { display: flex; justify-content: flex-end; }
+
+.notice-actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s1); }
+
+.can-do { display: grid; gap: var(--s1); }
+.can-do .group-head { padding-inline: 0; }
+.can-do .group-head h2 { font-size: inherit; font-weight: 500; }
+.can-do-row { display: grid; gap: var(--s2); padding: 0.6rem var(--s4); }
+.can-do-row + .can-do-row { border-top: 1px solid var(--line); }
+.can-do-row.suggested { background: var(--accent-faint); }
+.can-do-what { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+.can-do-what > .check { flex: 1; }
+.can-do-what > .icon { width: 1rem; color: var(--muted); }
+.can-do-clue { display: flex; gap: 0.4rem; padding-inline-start: 1.7rem; color: var(--accent-text); font-size: var(--t-small); overflow-wrap: anywhere; }
+.can-do-clue .icon { width: 0.9375rem; height: 1.2rem; }
+.can-do-more { display: grid; gap: var(--s3); padding: 0 0 var(--s2) 1.7rem; }
+.has-error-text { color: var(--bad); }
+
+.editor-files { display: grid; gap: var(--s2); }
+.editor-files h2 { font-weight: 500; }
+.editor-files .support-files { border: 1px solid var(--line); border-radius: var(--r-m); overflow: hidden; }
+
+.more-details { border: 1px solid var(--line); border-radius: var(--r-m); }
+.more-details-head { display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: calc(var(--control) + 0.75rem); padding: var(--s2) var(--s3); border-radius: var(--r-m); }
+.more-details-head:hover { background: var(--hover); }
+.more-details-head .icon { width: 1rem; color: var(--muted); }
+.more-details-title { flex: none; font-weight: 500; }
+.more-details-said { min-width: 0; margin-inline-start: var(--s2); overflow: hidden; font-size: var(--t-small); font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
+.details-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: var(--s4); padding: var(--s2) var(--s4) var(--s4); }
+.details-fields > * { min-width: 0; }
+.details-fields > .whole { grid-column: 1 / -1; }
+
+/* ── The side that answers ───────────────────────────────────────────────────────────────────────────── */
+
+.editor-part { display: grid; align-content: start; gap: var(--s3); }
+.editor-part > * { min-width: 0; }
+.editor-part > h2 { font-size: 0.9375rem; }
+.editor-part > h2:focus { outline: none; }
+.editor-quiet { display: flex; gap: 0.5rem; color: var(--muted); text-wrap: pretty; }
+.editor-quiet .icon { width: 1rem; height: 1.3rem; color: var(--good); }
+.editor-places { display: grid; gap: 0.4rem; }
+.notice .editor-places .link-btn { color: inherit; text-decoration: underline; text-decoration-color: var(--mood); text-underline-offset: 0.2em; }
+.editor-community summary { width: fit-content; border-radius: 3px; color: var(--muted); }
+.editor-community summary:hover { color: var(--text); }
+.editor-community[open] summary { color: var(--text); }
+.editor-community > :is(.hint, .editor-places) { margin-top: var(--s2); padding-inline-start: 1.1rem; }
+
+.editor-look { display: grid; gap: var(--s2); min-width: 0; }
+.editor-look > * { min-width: 0; }
+.editor-look h3 { font-size: 1.1875rem; font-weight: 700; letter-spacing: -0.01em; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+.editor-look-for { color: var(--muted); overflow-wrap: anywhere; text-wrap: pretty; user-select: text; -webkit-user-select: text; }
+.editor-look .letter { margin-top: var(--s2); padding: 1.25rem 1.4rem; }
+.editor-look .help { margin-top: var(--s2); }
+.editor-look .help h4 { padding-bottom: var(--s1); }
+.editor-look-empty { padding: var(--s5) var(--s4); border: 1px dashed var(--field-line); border-radius: var(--r-m); color: var(--muted); text-align: center; text-wrap: pretty; }
+.editor-copy-original { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+.editor-copy-original .hint { flex: 1 1 10rem; }
+.editor-original-needs { display: grid; gap: var(--s1); padding-top: var(--s2); color: var(--muted); font-size: var(--t-small); }
+
+/* ── The bar that saves ──────────────────────────────────────────────────────────────────────────────── */
+
+.editor-foot { min-width: 0; background: var(--panel); }
+.editor-failure { display: grid; justify-items: start; gap: var(--s2); padding: var(--s3) 2rem 0; border-top: 1px solid var(--line); }
+.editor-failure + .copy-bar { border-top: 0; }
+.editor-amount { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--warn); }
+.editor-amount .icon { width: 1rem; }
+.editor-place strong { color: var(--text); font-weight: 500; }
+/* Where a text that is already saved is: a long name goes on below, and leaves its place to what is said beside it. */
+.editor-place > .muted:first-child { max-width: 16rem; text-align: end; text-wrap: balance; overflow-wrap: anywhere; }
+.editor-place .field { display: flex; align-items: center; gap: var(--s2); }
+.editor-place .field-label { color: var(--muted); font-weight: 400; white-space: nowrap; }
+.editor-place .field-help { display: none; }
+.editor-place .select { max-width: 13rem; }
+/* As wide as what is above it: the name of an organization can be long, and it would push the rest of the bar. */
+.editor-sees { width: 0; min-width: 100%; color: var(--muted); font-size: var(--t-small); text-align: end; text-wrap: balance; }
+.editor-bar .copy-status { min-width: min-content; overflow-wrap: break-word; }
+.editor-bar > :not(.copy-status, .editor-amount) { flex: none; }
+@container editor (max-width: 46rem) {
+  /* The library says it by itself: its label is only read aloud. */
+  .editor-place .field-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .editor-place .select { max-width: 10rem; }
+  .editor-bar { padding-inline: 1.25rem; font-size: var(--t-small); }
+  .editor-amount { text-align: start; }
+}
+@container editor (max-width: 34rem) {
+  .editor-bar { flex-wrap: wrap; }
+  .editor-bar .copy-status { flex: 1 1 100%; }
+  .editor-bar .copy-status:empty { display: none; }
+}
+/* It has the keyboard so that no button has it: there is nothing to press. */
+p[data-first]:focus { outline: none; }
+.dialog-actions .btn-discard, .dialog-actions .btn-start { margin-inline-end: auto; }
+.dialog-actions .btn-discard { color: var(--bad); }
+
+/* ── What do you want to write? ──────────────────────────────────────────────────────────────────────── */
+
+.kind-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+.kind-cards li:first-child { grid-column: 1 / -1; }
+.kind-card { display: flex; gap: 0.9rem; height: 100%; padding: var(--s4); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); box-shadow: var(--shadow-low); transition: border-color var(--quick); }
+.kind-card:hover { border-color: var(--accent); }
+.kind-card-icon { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: var(--r-s); background: var(--accent-soft); color: var(--accent-text); }
+.kind-card-text { display: grid; align-content: start; gap: 0.15rem; min-width: 0; }
+.kind-card-text strong { font-size: var(--t-head); font-weight: 600; }
+.kind-card-example { color: var(--muted); font-size: var(--t-small); text-wrap: pretty; }
+.kind-card-kept { justify-self: start; margin-top: 0.3rem; padding: 0.1rem 0.5rem; border-radius: var(--r-s); background: var(--warn-soft); color: var(--warn); font-size: var(--t-small); }
+
+/* ── «Make my version», copy and move ────────────────────────────────────────────────────────────────── */
+
+.my-version-of { font-size: var(--t-head); font-weight: 600; overflow-wrap: anywhere; }
+.my-version-facts { display: grid; gap: var(--s2); color: var(--muted); }
+.my-version-facts li { display: flex; gap: 0.55rem; }
+.my-version-facts .icon { width: 1rem; height: 1.3rem; }
+.places legend { padding-bottom: 0.3rem; font-weight: 500; }
+.place { position: relative; display: flex; align-items: center; gap: 0.7rem; padding: var(--s2) var(--s3); border: 1px solid var(--line); background: var(--surface); }
+.place + .place { border-top: 0; }
+.place:first-of-type { border-start-start-radius: var(--r-m); border-start-end-radius: var(--r-m); }
+.place:last-of-type { border-end-start-radius: var(--r-m); border-end-end-radius: var(--r-m); }
+.place input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
+.place-text { flex: 1; min-width: 0; display: grid; overflow-wrap: anywhere; }
+.place-mark { color: transparent; }
+.place:hover { background: linear-gradient(var(--hover), var(--hover)), var(--surface); }
+.place:has(input:checked) { background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--surface); }
+.place:has(input:checked) .place-mark { color: var(--accent-text); }
+.place:has(input:focus-visible) { outline: 2px solid var(--accent-text); outline-offset: -2px; }

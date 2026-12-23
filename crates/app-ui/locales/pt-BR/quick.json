@@ -1,0 +1,18 @@
+{
+  "placeholder": "Do que você precisa?",
+  "palette_placeholder": "Busque textos, páginas ou configurações",
+  "results": "Resultados",
+  "part_items": "Textos",
+  "part_places": "Ir para",
+  "words_deleted": "lixeira recuperar restaurar excluídos removidos",
+  "words_settings": "ajustes preferências opções",
+  "hint_copy": "Copiar",
+  "hint_copy_anyway": "Copiar mesmo assim",
+  "hint_fill": "Preencher",
+  "hint_open": "Abrir",
+  "serious": "Tem avisos importantes. Abra e leia antes de usar.",
+  "gaps": {
+    "one": "1 lacuna",
+    "other": "{n} lacunas"
+  }
+}

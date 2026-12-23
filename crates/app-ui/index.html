@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Larla</title>
+    <link rel="icon" href="data:," />
+    <!-- One file for each part, so that two people can work on two screens. None may have styles inside the HTML: the
+         content policy of the program does not allow them. -->
+    <link data-trunk rel="css" href="styles/tokens.css" />
+    <link data-trunk rel="css" href="styles/base.css" />
+    <link data-trunk rel="css" href="styles/ui.css" />
+    <link data-trunk rel="css" href="styles/shell.css" />
+    <link data-trunk rel="css" href="styles/backgrounds.css" />
+    <link data-trunk rel="css" href="styles/home.css" />
+    <link data-trunk rel="css" href="styles/browse.css" />
+    <link data-trunk rel="css" href="styles/detail.css" />
+    <link data-trunk rel="css" href="styles/parts.css" />
+    <link data-trunk rel="css" href="styles/palette.css" />
+    <link data-trunk rel="css" href="styles/quick.css" />
+    <link data-trunk rel="css" href="styles/editor.css" />
+    <link data-trunk rel="css" href="styles/import.css" />
+    <link data-trunk rel="css" href="styles/versions.css" />
+    <link data-trunk rel="css" href="styles/collections.css" />
+    <link data-trunk rel="css" href="styles/sharing.css" />
+    <link data-trunk rel="css" href="styles/proposals.css" />
+    <link data-trunk rel="css" href="styles/ai.css" />
+    <link data-trunk rel="css" href="styles/settings.css" />
+    <link data-trunk rel="css" href="styles/welcome.css" />
+    <link data-trunk rel="rust" data-bin="app-ui" data-wasm-opt="0" />
+    <link data-trunk rel="copy-file" href="boot.js" />
+    <!-- What is seen when the program inside the page breaks and can no longer say anything: `boot.js` opens it. -->
+    <template id="broken">
+      <dialog class="broken" role="alertdialog">
+        <div lang="en">
+          <h1>This window has stopped working</h1>
+          <p>Your texts are safe. Load it again to go on.</p>
+          <button type="button">Load again</button>
+        </div>
+        <div lang="es">
+          <h1>Esta ventana ha dejado de funcionar</h1>
+          <p>Tus textos están a salvo. Cárgala de nuevo para seguir.</p>
+          <button type="button">Cargar de nuevo</button>
+        </div>
+        <div lang="pt-BR">
+          <h1>Esta janela parou de funcionar</h1>
+          <p>Seus textos estão a salvo. Carregue-a de novo para continuar.</p>
+          <button type="button">Carregar de novo</button>
+        </div>
+        <div lang="ja">
+          <h1>このウインドウが動かなくなりました</h1>
+          <p>文章は無事です。読み込み直すと、また使えます。</p>
+          <button type="button">読み込み直す</button>
+        </div>
+      </dialog>
+    </template>
+    <script type="module" src="./boot.js"></script>
+  </head>
+  <body>
+  </body>
+</html>

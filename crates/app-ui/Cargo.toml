@@ -1,0 +1,84 @@
+[package]
+name = "app-ui"
+description = "The interface: Leptos compiled to WebAssembly. It only talks to the program through the orders of app-shared."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+# Screens without the program: a small library in memory. Never in a release.
+demo = []
+# Orders over HTTP to a program running on this computer (`?bridge=http://127.0.0.1:PORT`). Never in a release.
+dev-bridge = []
+
+[dependencies]
+app-shared.workspace = true
+library-core.workspace = true
+leptos.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+wasm-bindgen.workspace = true
+wasm-bindgen-futures.workspace = true
+js-sys.workspace = true
+
+[dependencies.web-sys]
+workspace = true
+features = [
+  "AddEventListenerOptions",
+  "Clipboard",
+  "ClipboardEvent",
+  "Crypto",
+  "CssStyleDeclaration",
+  "CustomEvent",
+  "DataTransfer",
+  "Document",
+  "DomRect",
+  "DomRectList",
+  "DomTokenList",
+  "Element",
+  "Event",
+  "EventTarget",
+  "FocusEvent",
+  "FocusOptions",
+  "Headers",
+  "History",
+  "HtmlAnchorElement",
+  "HtmlDialogElement",
+  "HtmlElement",
+  "HtmlInputElement",
+  "HtmlSelectElement",
+  "HtmlTextAreaElement",
+  "InputEvent",
+  "IntersectionObserver",
+  "IntersectionObserverEntry",
+  "IntersectionObserverInit",
+  "KeyboardEvent",
+  "Location",
+  "MediaQueryList",
+  "MouseEvent",
+  "MutationObserver",
+  "MutationObserverInit",
+  "Navigator",
+  "Node",
+  "NodeList",
+  "PointerEvent",
+  "PopStateEvent",
+  "Request",
+  "RequestInit",
+  "ResizeObserver",
+  "Response",
+  "ScrollBehavior",
+  "ScrollIntoViewOptions",
+  "ScrollLogicalPosition",
+  "Selection",
+  "Storage",
+  "Window",
+  "console",
+]

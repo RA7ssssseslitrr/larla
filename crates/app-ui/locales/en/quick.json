@@ -1,0 +1,18 @@
+{
+  "placeholder": "What do you need?",
+  "palette_placeholder": "Search for texts, pages or settings",
+  "results": "Results",
+  "part_items": "Texts",
+  "part_places": "Go to",
+  "words_deleted": "trash bin recover restore undelete removed",
+  "words_settings": "preferences options configuration",
+  "hint_copy": "Copy",
+  "hint_copy_anyway": "Copy anyway",
+  "hint_fill": "Fill in",
+  "hint_open": "Open",
+  "serious": "It has serious warnings. Open it and read them before using it.",
+  "gaps": {
+    "one": "1 blank",
+    "other": "{n} blanks"
+  }
+}

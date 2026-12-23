@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "quick",
+  "description": "The quick window. src/door.rs only lets it give the orders that read, copy or close.",
+  "windows": ["quick"],
+  "permissions": ["allow-order", "core:event:allow-listen"]
+}

@@ -1,0 +1,52 @@
+/* src/screens/import.rs */
+
+.import-address .link-btn { justify-self: start; }
+.import-looking { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.import-where { display: grid; gap: var(--s1); max-width: 24rem; }
+
+.import-ticks { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s1) var(--s4); }
+.import-search { padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line); }
+.import-end { padding: var(--s2) var(--s4); border-top: 1px solid var(--line); text-align: center; }
+
+/* One of the found: the box to tick, what it is, and under it what has to be known. */
+.found-row { padding: var(--s2) var(--s2) var(--s2) var(--s4); content-visibility: auto; contain-intrinsic-size: auto 3.5rem; }
+.found-row + .found-row { border-top: 1px solid var(--line); }
+.found-line { display: flex; align-items: center; gap: var(--s3); }
+.found-line .check { flex: 1; min-width: 0; padding-block: var(--s1); }
+.found-line .check-text { min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.found-line .hint { font-weight: 400; }
+.found-end { display: flex; align-items: center; gap: var(--s2); }
+.found-end .badge { white-space: nowrap; }
+.found-findings { display: grid; gap: var(--s1); padding: 0 var(--s2) var(--s2) 1.7rem; color: var(--warn); font-size: var(--t-small); }
+.found-row.dangerous .found-findings { color: var(--bad); }
+.found-findings .findings { gap: var(--s1); }
+
+.left-out { display: grid; gap: var(--s1); }
+.left-out li { color: var(--muted); font-family: var(--font-mono); font-size: 0.75rem; overflow-wrap: anywhere; }
+
+/* What is chosen and the button that brings it stay in sight however long the list is, stuck to the edge of the window:
+   the margin takes away the space that a page leaves at its end. */
+.import-bar {
+  position: sticky;
+  bottom: 0;
+  margin-bottom: -4rem;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s3) var(--s3) var(--s3) var(--s4);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: var(--r-l) var(--r-l) 0 0;
+  background: var(--raised);
+  box-shadow: var(--shadow-high);
+}
+.import-bar p { flex: 1 1 12rem; min-width: 0; overflow-wrap: anywhere; }
+.import-after { display: flex; flex-wrap: wrap; gap: var(--s2); }
+
+.look-about { color: var(--muted); font-size: var(--t-small); overflow-wrap: anywhere; }
+.look-text { padding: var(--s4); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); }
+
+/* src/screens/item_sheets/export.rs, and wherever the place of a file is told. */
+.path { font-family: var(--font-mono); font-size: var(--t-small); overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }

@@ -1,0 +1,56 @@
+/* What is behind the panels. The built-in ones are only CSS and take their colours from the theme. */
+
+/* `.paper-…` draws the same in the small samples of the settings. */
+.wallpaper { position: fixed; inset: 0; z-index: -1; background-color: var(--ground); }
+[data-background="none"] .wallpaper { display: none; }
+
+:root { --paint-1: var(--accent-faint); --paint-2: var(--accent-soft); --paint-3: var(--accent-soft); }
+@supports (color: color-mix(in oklab, red, blue)) {
+  :root {
+    --paint-1: color-mix(in oklab, var(--accent) 16%, var(--ground));
+    --paint-2: color-mix(in oklab, var(--accent) 32%, var(--ground));
+    --paint-3: color-mix(in oklab, var(--accent) 52%, var(--ground));
+  }
+}
+
+[data-background="picture"] .wallpaper {
+  /* The blur eats the edges: the picture is a little bigger than the window. */
+  inset: calc(var(--picture-blur, 0px) * -2);
+  background: var(--picture, none) center / cover no-repeat;
+  filter: blur(var(--picture-blur, 0px));
+}
+
+[data-background="hills"] .wallpaper, .paper-hills {
+  background-image:
+    radial-gradient(75% 46% at 12% 108%, var(--paint-3) 99.6%, transparent),
+    radial-gradient(80% 58% at 92% 112%, var(--paint-2) 99.6%, transparent),
+    radial-gradient(90% 74% at 38% 118%, var(--paint-1) 99.6%, transparent);
+}
+
+[data-background="waves"] .wallpaper, .paper-waves {
+  --ring: transparent 0 26%, var(--paint-2) 26% 31%, var(--paint-1) 31% 46%, var(--paint-2) 46% 51%, var(--paint-1) 51% 66%,
+    var(--paint-2) 66% 71%, transparent 71%;
+  background-image: radial-gradient(circle at 50% 100%, var(--ring)), radial-gradient(circle at 0 50%, var(--ring)),
+    radial-gradient(circle at 100% 50%, var(--ring));
+  background-size: 96px 48px;
+}
+
+[data-background="letter"] .wallpaper, .paper-letter {
+  background-image: linear-gradient(90deg, transparent 5.5rem, var(--paint-3) 5.5rem calc(5.5rem + 2px), transparent 0),
+    repeating-linear-gradient(transparent 0 31px, var(--paint-2) 31px 32px);
+}
+
+[data-background="dots"] .wallpaper, .paper-dots {
+  background-image: radial-gradient(circle, var(--paint-2) 5px, transparent 5.5px), radial-gradient(circle, var(--paint-1) 5px, transparent 5.5px);
+  background-size: 44px 44px;
+  background-position: 0 0, 22px 22px;
+}
+
+[data-background="glow"] .wallpaper, .paper-glow {
+  background-image: radial-gradient(60% 70% at 15% 15%, var(--paint-2), transparent), radial-gradient(55% 65% at 90% 85%, var(--paint-3), transparent);
+}
+
+[data-background="facets"] .wallpaper, .paper-facets {
+  background-image: linear-gradient(118deg, var(--paint-1) 34%, transparent 34.1%), linear-gradient(62deg, transparent 58%, var(--paint-2) 58.1%),
+    linear-gradient(152deg, transparent 72%, var(--paint-3) 72.1%);
+}

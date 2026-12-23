@@ -1,0 +1,22 @@
+name: An idea
+description: Something that the program could do, or do better.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Everybody can read what you write here. Do not include private data. To propose a prompt, a skill or a guide, use the button of the program instead.
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you want to get done?
+      description: The need comes first. The way to solve it can come later.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you do it today?
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you change?

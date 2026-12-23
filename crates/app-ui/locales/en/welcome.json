@@ -1,0 +1,23 @@
+{
+  "title": "Welcome",
+  "start": "Start",
+  "text": "Choose your language and the look you like best. You will see it at once.",
+  "look_note": "There are backgrounds, typefaces and more in Settings.",
+  "skip": "Skip",
+  "step": "Step {step} of {total}",
+  "example_title": "Write in the blanks and copy",
+  "example_text": "A good request to an AI, written once and ready for next time. Try this one.",
+  "example": "Help me reply to [who wrote to you]. They wrote this: [their message]\n\nI want to tell them [what you want to say]. Write the reply in a kind and clear tone, in fewer than 120 words, without promising anything I have not said.",
+  "example_how": "Click a colored blank and write.",
+  "example_copy": "Copy",
+  "example_copied": "Copied. Now you would paste it into the AI you use.",
+  "already_title": "Do you already have something?",
+  "already_text": "Bring it now or whenever you like. If not, start: there are texts ready to use.",
+  "already_note": "Everything you keep stays on this computer until you decide to share it.",
+  "bring": "My prompts, in files or notes",
+  "bring_text": "Choose the files. You will see them before they are saved.",
+  "team": "The library of my team",
+  "team_text": "With the link or the invitation they sent you.",
+  "restore": "A backup from another computer",
+  "restore_text": "With its password. It brings your texts and your settings."
+}

@@ -1,0 +1,62 @@
+/* src/parts/diff.rs, blocked.rs and sign_in.rs */
+
+.diff { padding-block: var(--s2); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); overflow: hidden; }
+.diff-line { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); min-height: 1.6em; padding-inline-end: var(--s4); line-height: 1.6; }
+.diff-sign { color: var(--muted); text-align: center; user-select: none; -webkit-user-select: none; }
+.diff-text { white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+.diff-text mark { border-radius: 3px; background: var(--diff-strong); color: inherit; }
+.diff-added { --diff-strong: color-mix(in srgb, var(--good) 26%, transparent); background: var(--good-soft); box-shadow: inset 3px 0 var(--good); }
+.diff-added .diff-sign { color: var(--good); }
+.diff-removed { --diff-strong: color-mix(in srgb, var(--bad) 22%, transparent); background: var(--bad-soft); box-shadow: inset 3px 0 var(--bad); }
+.diff-removed .diff-sign { color: var(--bad); }
+.diff-names { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); font-size: var(--t-small); }
+.diff-names li { display: inline-flex; align-items: center; gap: 0.4rem; background: none; box-shadow: none; }
+.diff-names .diff-sign { width: 1.25rem; border-radius: 4px; background: var(--good-soft); font-weight: 600; line-height: 1.25rem; }
+.diff-names .diff-removed .diff-sign { background: var(--bad-soft); }
+.diff-folded { display: flex; justify-content: center; margin-block: var(--s1); }
+.diff-folded .btn { width: 100%; justify-content: center; border-block: 1px dashed var(--line); border-radius: 0; color: var(--muted); font-size: var(--t-small); font-weight: 400; }
+.diff-folded .btn:hover { color: var(--text); }
+.diff-folded .btn:focus-visible { outline-offset: -2px; }
+.diff > :first-child.diff-folded, .diff > :last-child.diff-folded { margin-block: calc(-1 * var(--s2)); }
+.diff > :first-child.diff-folded { margin-bottom: var(--s1); }
+.diff > :last-child.diff-folded { margin-top: var(--s1); }
+.diff > :first-child.diff-folded .btn { border-top: 0; }
+.diff > :last-child.diff-folded .btn { border-bottom: 0; }
+
+.blocked { display: grid; gap: var(--s3); width: 100%; margin: var(--s1) 0 0; padding: 0; list-style: none; }
+.blocked li { display: grid; justify-items: start; gap: var(--s1); padding-top: var(--s3); border-top: 1px solid var(--line); }
+.blocked-title { font-weight: 600; }
+.blocked-what { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s2); }
+
+.sign-in { display: grid; justify-items: start; gap: var(--s4); max-width: 34rem; }
+.sign-in > p { text-wrap: pretty; }
+.sign-in-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.sign-in-steps { display: grid; gap: var(--s4); width: 100%; margin: 0; padding-inline-start: 1.5rem; list-style: decimal; }
+.sign-in-steps li { padding-inline-start: var(--s1); }
+.sign-in-steps li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
+.sign-in-steps li > * + * { margin-top: var(--s2); }
+.sign-in-code { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+.sign-in-code output { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 600; letter-spacing: 0.12em; user-select: all; -webkit-user-select: all; }
+.sign-in-waiting { width: 100%; }
+/* Empty it takes no room, but it is there for the screen readers to notice what comes. */
+.sign-in > [role="alert"]:empty { position: absolute; }
+.sign-in > .notice, .sign-in > [role="alert"] { width: 100%; }
+
+.avatar { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent-text); font-size: var(--t-small); font-weight: 600; line-height: 1; }
+
+/* src/parts/fold.rs, and the lines of src/ui/list.rs that do something. */
+.fold { width: 100%; min-width: 0; }
+.fold > summary { display: inline-flex; align-items: center; gap: 0.35rem; width: fit-content; max-width: 100%; min-height: 1.75rem; padding: 0.15rem 0.35rem 0.15rem 0.1rem; border-radius: var(--r-s); color: var(--muted); list-style: none; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary:hover { color: var(--text); }
+.fold > summary > .icon { width: 1rem; height: 1rem; transition: rotate var(--quick); }
+.fold[open] > summary > .icon { rotate: 90deg; }
+.fold-body { display: grid; justify-items: start; gap: var(--s3); min-width: 0; padding: var(--s3) 0 var(--s1); }
+.fold-body > .group { width: 100%; }
+
+.row-button { width: 100%; }
+.row-button:disabled { opacity: 0.5; }
+.row-button:disabled:hover { background: none; }
+
+/* The title of a page that changes without changing of place takes the keyboard: it is not something to press. */
+.page-title h1:focus { outline: none; }

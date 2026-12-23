@@ -1,0 +1,124 @@
+# Search exam in Japanese: items as people would write them and what somebody would type to find each one.
+# It was written before the Japanese part of the search existed, so the search is not fitted to it.
+items:
+  - {slug: acta-reunion, title: 会議の議事録を作成する, description: 出席者、議題、決定事項、担当者と期限がわかる正式な議事録を作ります。, searches: [議事録の書き方, 会議の内容をまとめたい], tags: [会議, 仕事]}
+  - {slug: resumir-reunion, title: ミーティングを要約する, description: 録音の文字起こしやメモから、要点と次にやることを短くまとめます。, searches: [打ち合わせの要点], tags: [会議, 要約]}
+  - {slug: responder-cliente-enfadado, title: 怒っているお客様に返信する, description: 落ち着いた丁寧な文章で、解決策を示しながら苦情に答えます。, searches: [クレーム対応のメール, お客様からの苦情への返事], tags: [顧客対応, メール]}
+  - {slug: email-decir-no, title: 角を立てずにメールで断る, description: 関係を壊さずに、理由を添えて依頼を断る文面を書きます。, searches: [上手な断り方], tags: [メール, 仕事]}
+  - {slug: email-seguimiento, title: 催促のメールを書く, description: 返事が来ない相手に、失礼にならないようにもう一度連絡します。, searches: [返信が来ないときの連絡], tags: [メール]}
+  - {slug: disculpa-escrita, title: お詫びの文章を書く, description: 言い訳をせずに、何が悪かったかを認めて謝る文章を作ります。, searches: [謝罪メールの書き方], tags: [謝罪, 文章]}
+  - {slug: aviso-fuera-oficina, title: 不在時の自動返信を作る, description: 休暇中や出張中に自動で送られるメールの文面を用意します。, searches: [休みの間の自動応答], tags: [メール, 休暇]}
+  - {slug: carta-renuncia, title: 退職届を書く, description: 会社に出す退職の書類を、日付と理由の書き方も含めて準備します。, searches: [会社を辞めるときの手紙], tags: [退職, 仕事]}
+  - {slug: mejorar-curriculum, title: 履歴書をよくする, description: 応募する求人に合わせて、経験や成果をわかりやすく書き直します。, searches: [職務経歴書の添削], tags: [転職, 就職]}
+  - {slug: ensayar-entrevista, title: 就職面接の練習をする, description: 面接官の役になって質問し、答え方について助言します。, searches: [面接の受け答えを練習したい], tags: [面接, 転職]}
+  - {slug: negociar-aumento, title: 昇給の交渉を準備する, description: 上司に給料を上げてほしいと伝えるための根拠と話し方を整理します。, searches: [給与アップの頼み方], tags: [給料, 交渉]}
+  - {slug: decidir-prioridades, title: 何から始めるか決める, description: やることが多すぎるときに、緊急度と重要度で並べ替えます。, searches: [仕事の優先順位をつける], tags: [生産性, 計画]}
+  - {slug: planificar-semana, title: 一週間の仕事の計画を立てる, description: 予定と締め切りから、無理のない一週間のスケジュールを作ります。, searches: [週間スケジュールの作り方], tags: [計画, 予定]}
+  - {slug: preparar-presentacion, title: プレゼンテーションを準備する, description: 聞き手に合わせて構成とスライドの中身、話す順番を考えます。, searches: [スライド資料の構成], tags: [発表, 資料]}
+  - {slug: redactar-informe, title: 仕事の報告書を書く, description: データやメモから、結論が先に来る読みやすいレポートを書きます。, searches: [業務報告のまとめ方], tags: [報告書, 文章]}
+  - {slug: propuesta-comercial, title: 簡単な企画書を作る, description: お客様の課題、提案する内容、料金と進め方を一枚にまとめます。, searches: [見積もりと提案書], tags: [営業, 提案]}
+  - {slug: corregir-ortografia, title: 誤字脱字と文法を直す, description: 文章の意味を変えずに間違いを直し、どこを直したかを説明します。, searches: [文章の校正], tags: [校正, 文章]}
+  - {slug: acortar-texto, title: 大事な内容を残して文章を短くする, description: 指定した文字数に合わせて、要点だけを残します。, searches: [長い文章を縮める], tags: [文章, 要約]}
+  - {slug: cambiar-tono, title: 文章の雰囲気を変える, description: 同じ内容を、もっと丁寧に、親しみやすく、または堅く書き換えます。, searches: [敬語に直す, ビジネス向けの言い方にする], tags: [文章, 敬語]}
+  - {slug: resumir-documento-largo, title: 長い文書を要約する, description: 資料の大事な点と結論を、読まなくてもわかるように書き出します。, searches: [PDFの内容を短くまとめる], tags: [要約, 資料]}
+  - {slug: entender-texto-dificil, title: 難しい文章を理解する, description: 専門用語をやさしい言葉に言い換えて説明します。, searches: [契約書の意味がわからない], tags: [読解]}
+  - {slug: discurso-celebracion, title: お祝いのスピーチを準備する, description: 結婚式や送別会で話す、短くて心に残るあいさつを作ります。, searches: [友人の結婚式の挨拶], tags: [スピーチ, 結婚式]}
+  - {slug: mensaje-pesame, title: お悔やみの言葉を書く, description: 大切な人を亡くした方に送る、控えめで心のこもった文章です。, searches: [葬儀に行けないときの手紙], tags: [弔事, 手紙]}
+  - {slug: invitacion-evento, title: 招待状を書く, description: 日時、場所、持ち物がひと目でわかる案内を作ります。, searches: [パーティーの案内文], tags: [イベント, 案内]}
+  - {slug: organizar-cumpleanos, title: 誕生日会を計画する, description: 人数と予算に合わせて、飾り、料理、遊びと当日の流れを決めます。, searches: [子どもの誕生日パーティー], tags: [誕生日, 家族]}
+  - {slug: cuento-infantil, title: 子ども向けのお話を作る, description: 名前と好きなものを入れて、寝る前に読める短い物語を書きます。, searches: [寝かしつけの物語], tags: [子ども, 物語]}
+  - {slug: planificar-viaje, title: 旅行の日程を一日ごとに計画する, description: 行き先、日数、予算から、移動と見どころを無理なく並べます。, searches: [京都三日間の観光プラン], tags: [旅行, 計画]}
+  - {slug: recetas-con-lo-que-tengo, title: 冷蔵庫にあるもので料理する, description: 残っている食材を使って、すぐ作れる献立を提案します。, searches: [余り物のレシピ], tags: [料理, 節約]}
+  - {slug: menu-semanal-saludable, title: 一週間の健康的な献立, description: 栄養のバランスと買い物リストを考えた食事の計画です。, searches: [ダイエット中の食事], tags: [健康, 料理]}
+  - {slug: organizar-mudanza, title: 引っ越しの段取りを決める, description: 一か月前から当日まで、手続きと荷造りの順番を一覧にします。, searches: [引越しでやることリスト], tags: [引っ越し, 手続き]}
+  - {slug: ordenar-la-casa, title: 部屋の片付けと掃除の計画, description: 少しずつ進められるように、場所ごとに小さな作業に分けます。, searches: [散らかった部屋をきれいにする], tags: [掃除, 家事]}
+  - {slug: cuidar-plantas, title: 観葉植物の世話をする, description: 水やりの間隔、日当たり、葉が枯れる原因を教えます。, searches: [葉っぱが黄色くなった], tags: [植物, 趣味]}
+  - {slug: presupuesto-mensual, title: 毎月の予算を立てる, description: 収入と支出を整理して、貯金できる金額を計算します。, searches: [家計簿のつけ方], tags: [家計, お金]}
+  - {slug: plan-salir-de-deudas, title: 借金を返す計画を作る, description: 利息の高いものから順番に、いつ返し終わるかを見える化します。, searches: [カードローンの返済], tags: [借金, お金]}
+  - {slug: rutina-dormir-mejor, title: よく眠れるようになる習慣, description: 寝る前の過ごし方を見直して、寝つきをよくする方法を提案します。, searches: [夜中に目が覚める], tags: [睡眠, 健康]}
+  - {slug: estres-dia-a-dia, title: 毎日のストレスと付き合う, description: 疲れや不安を軽くするための、すぐにできる小さな工夫です。, searches: [仕事で疲れた], tags: [ストレス, 健康]}
+  - {slug: pausas-trabajo-sentado, title: 座り仕事の合間のストレッチ, description: 肩こりや腰痛を防ぐ、机のそばでできる短い運動です。, searches: [首と肩が痛い], tags: [運動, 健康]}
+  - {slug: preguntas-cita-medico, title: 病院で聞くことを準備する, description: 症状と気になる点を整理して、医者への質問を用意します。, searches: [診察の前のメモ], tags: [病院, 健康]}
+  - {slug: plan-estudio, title: 一週間の勉強計画, description: 試験の日から逆算して、科目ごとに学習時間を割り振ります。, searches: [受験勉強の進め方], tags: [勉強, 計画]}
+  - {slug: preparar-examen, title: 試験直前の詰め込み計画, description: 残り時間が少ないときに、出そうな所から順番に復習します。, searches: [テスト前日に間に合わせる], tags: [試験, 勉強]}
+  - {slug: fichas-memorizar, title: 暗記カードを作る, description: 覚えたい内容を、質問と答えの組に分けます。, searches: [単語帳の自動作成], tags: [暗記, 勉強]}
+  - {slug: idioma-conversar, title: 外国語で会話の練習をする, description: 相手役になって話し、間違いをやさしく直します。, searches: [英会話の練習相手], tags: [英語, 会話]}
+  - {slug: explicar-error, title: エラーメッセージの意味を知る, description: 画面に出た英語のメッセージを説明し、直し方を順番に示します。, searches: [プログラムが動かない], tags: [プログラミング, エラー]}
+  - {slug: revisar-codigo, title: コードをレビューする, description: バグ、読みにくい所、安全でない所を見つけて直し方を提案します。, searches: [ソースコードの確認], tags: [プログラミング]}
+  - {slug: consulta-sql, title: SQLのクエリを書く, description: 普通の言葉で説明したことを、データベースへの問い合わせに変えます。, searches: [売上をデータベースから取り出す], tags: [データベース]}
+  - {slug: primera-pagina-web, title: 初めてのホームページを作る, description: 文章と写真を入れるだけで公開できる、簡単なページを一緒に作ります。, searches: [お店のサイトを自分で作る], tags: [ウェブ]}
+  - {slug: formula-hoja-calculo, title: エクセルの関数を見つける, description: やりたい計算を説明すると、使う式と入れるセルを教えます。, searches: [VLOOKUPの使い方], tags: [エクセル, 表計算]}
+  - {slug: macros-hoja-calculo, title: 表計算の作業をマクロで自動化する, description: 毎回手でしている操作をボタン一つで終わらせます。, searches: [VBAで繰り返し作業], tags: [エクセル, 自動化]}
+  - {slug: ideas-publicaciones, title: お店の投稿のネタを考える, description: 商売の内容に合わせて、一か月分のSNSの話題を提案します。, searches: [インスタに何を載せるか], tags: [SNS, 集客]}
+  - {slug: descripcion-producto, title: 商品の説明文を書く, description: 特徴だけでなく、買う人にとっての良さが伝わる文章にします。, searches: [ネットショップの商品紹介], tags: [販売, 文章]}
+  - {slug: nombre-negocio, title: 会社や商品の名前を考える, description: 覚えやすく、意味の伝わる候補をいくつか出します。, searches: [店名のアイデア], tags: [ネーミング]}
+  - {slug: logo-sencillo, title: シンプルなロゴを作る, description: 画像生成AIに渡す、色と形の指示を書きます。, searches: [会社のマークのデザイン], tags: [ロゴ, デザイン]}
+  - {slug: restaurar-foto-antigua, title: 古い家族写真を修復する, description: 傷や色あせを直し、白黒の写真に色をつける指示です。, searches: [昔の写真をきれいにする], tags: [写真, 画像]}
+  - {slug: cambiar-fondo-foto, title: 写真の背景を変える, description: 人物や商品を切り抜いて、別の景色や無地の背景に置き換えます。, searches: [写り込みを消す], tags: [写真, 画像]}
+  - {slug: subtitulos-video, title: 動画に字幕をつける, description: 音声の内容を、読みやすい長さの字幕に分けます。, searches: [YouTubeのテロップ], tags: [動画, 字幕]}
+  - {slug: transcribir-audio-local, title: パソコンで音声を文字起こしする, description: 録音したファイルを、インターネットに送らずに文章にします。, searches: [インタビューの録音を文字にする], tags: [音声, ローカルAI]}
+  - {slug: ia-local-ollama-primeros-pasos, title: Ollamaを始める, description: 自分のパソコンでAIを無料で動かすための最初の手順です。, searches: [ネットなしでAIを使う], tags: [ローカルAI, インストール]}
+  - {slug: privacidad-datos-ia, title: AIに自分の情報を守らせる, description: 会話が学習に使われないようにする設定を、サービスごとに説明します。, searches: [入力した内容を学習させない], tags: [プライバシー, 設定]}
+  - {slug: memoria-ia, title: AIが覚えていることを管理する, description: 記憶を見る、消す、止める方法を説明します。, searches: [過去の会話を忘れさせる], tags: [記憶, 設定]}
+  - {slug: tutor-personal, title: どんな科目も教える家庭教師, description: 答えをすぐに言わずに、質問しながら理解を助けるアシスタントです。, searches: [数学を教えてほしい], tags: [勉強, アシスタント]}
+queries:
+  - {id: ja01, query: 会議の議事録を書きたい, expected: [acta-reunion]}
+  - {id: ja02, query: 打ち合わせの内容を短くまとめて, expected: [resumir-reunion, acta-reunion]}
+  - {id: ja03, query: お客さんが怒ってるんだけど何て返せばいい？, expected: [responder-cliente-enfadado]}
+  - {id: ja04, query: クレームの返信, expected: [responder-cliente-enfadado]}
+  - {id: ja05, query: 飲み会の誘いを断りたい, expected: [email-decir-no]}
+  - {id: ja06, query: 取引先から返事が来ないので催促したい, expected: [email-seguimiento]}
+  - {id: ja07, query: 納期に遅れたことを謝りたい, expected: [disculpa-escrita]}
+  - {id: ja08, query: 夏休みの自動返信メール, expected: [aviso-fuera-oficina]}
+  - {id: ja09, query: 会社を辞めたい 退職届の例, expected: [carta-renuncia]}
+  - {id: ja10, query: 履歴書を見直してほしい, expected: [mejorar-curriculum]}
+  - {id: ja11, query: 面接の練習, expected: [ensayar-entrevista]}
+  - {id: ja12, query: 上司に給料を上げてもらうにはどう話せばいいですか, expected: [negociar-aumento]}
+  - {id: ja13, query: やることが多すぎて何から手をつければいいかわからない, expected: [decidir-prioridades]}
+  - {id: ja14, query: 今週の予定を組んで, expected: [planificar-semana]}
+  - {id: ja15, query: プレゼン資料を作りたい, expected: [preparar-presentacion]}
+  - {id: ja16, query: 上司に出すレポート, expected: [redactar-informe]}
+  - {id: ja17, query: 新しい取引先に送る提案書, expected: [propuesta-comercial]}
+  - {id: ja18, query: この文章に間違いがないか見て, expected: [corregir-ortografia]}
+  - {id: ja19, query: 文章が長すぎるので４００字に縮めて, expected: [acortar-texto]}
+  - {id: ja20, query: もっと丁寧な言い方に直して, expected: [cambiar-tono]}
+  - {id: ja21, query: 長いPDFを読む時間がない、要点だけ知りたい, expected: [resumir-documento-largo]}
+  - {id: ja22, query: 役所の書類の言葉が難しくて理解できない, expected: [entender-texto-dificil]}
+  - {id: ja23, query: 友達の結婚式でスピーチを頼まれた, expected: [discurso-celebracion]}
+  - {id: ja24, query: 同僚のお父さんが亡くなった、何て書けばいい, expected: [mensaje-pesame]}
+  - {id: ja25, query: 娘の誕生日パーティーをしたい, expected: [organizar-cumpleanos]}
+  - {id: ja26, query: 子供が寝る前に読んであげる話, expected: [cuento-infantil]}
+  - {id: ja27, query: 北海道に四日間旅行する, expected: [planificar-viaje]}
+  - {id: ja28, query: 冷蔵庫の余り物で晩ごはん, expected: [recetas-con-lo-que-tengo]}
+  - {id: ja29, query: 健康にいい一週間のごはん, expected: [menu-semanal-saludable]}
+  - {id: ja30, query: 来月引っ越すんだけど何を準備すればいい, expected: [organizar-mudanza]}
+  - {id: ja31, query: 部屋が散らかっていて片付かない, expected: [ordenar-la-casa]}
+  - {id: ja32, query: 植物が枯れそう, expected: [cuidar-plantas]}
+  - {id: ja33, query: 毎月お金が残らないので家計を見直したい, expected: [presupuesto-mensual]}
+  - {id: ja34, query: 借金を早く返したい, expected: [plan-salir-de-deudas]}
+  - {id: ja35, query: 眠れない, expected: [rutina-dormir-mejor]}
+  - {id: ja36, query: 最近疲れがたまっていてつらい, expected: [estres-dia-a-dia]}
+  - {id: ja37, query: 肩こりに効く体操, expected: [pausas-trabajo-sentado]}
+  - {id: ja38, query: お医者さんに何を聞けばいいか, expected: [preguntas-cita-medico]}
+  - {id: ja39, query: 明日テストなのに何も勉強してない, expected: [preparar-examen]}
+  - {id: ja40, query: 英単語を覚えるカード, expected: [fichas-memorizar]}
+  - {id: ja41, query: 英語で話す練習がしたい, expected: [idioma-conversar]}
+  - {id: ja42, query: 赤いエラーが出て動かない, expected: [explicar-error]}
+  - {id: ja43, query: 書いたコードを確認してほしい, expected: [revisar-codigo]}
+  - {id: ja44, query: エクセルで合計を出す関数, expected: [formula-hoja-calculo]}
+  - {id: ja45, query: ｴｸｾﾙの作業を自動化したい, expected: [macros-hoja-calculo]}
+  - {id: ja46, query: インスタグラムに載せるネタがない, expected: [ideas-publicaciones]}
+  - {id: ja47, query: メルカリで売る商品の説明, expected: [descripcion-producto]}
+  - {id: ja48, query: カフェの名前を考えて, expected: [nombre-negocio]}
+  - {id: ja49, query: 会社のロゴ, expected: [logo-sencillo]}
+  - {id: ja50, query: おじいちゃんの古い白黒写真を直したい, expected: [restaurar-foto-antigua]}
+  - {id: ja51, query: 写真の後ろに写っている人を消したい, expected: [cambiar-fondo-foto]}
+  - {id: ja52, query: 動画の字幕, expected: [subtitulos-video]}
+  - {id: ja53, query: 録音したインタビューを文字起こし, expected: [transcribir-audio-local]}
+  - {id: ja54, query: インターネットにつながずにＡＩを使いたい, expected: [ia-local-ollama-primeros-pasos, transcribir-audio-local]}
+  - {id: ja55, query: ChatGPTに入力したことを学習されたくない, expected: [privacidad-datos-ia]}
+  - {id: ja56, query: AIに前の会話を忘れてほしい, expected: [memoria-ia]}
+  - {id: ja57, query: 算数を教えてくれる先生, expected: [tutor-personal]}
+  - {id: ja58, query: ホームページを作ってみたい, expected: [primera-pagina-web]}
+  - {id: ja59, query: 同窓会の案内状, expected: [invitacion-evento]}
+  - {id: ja60, query: 来月の試験までの勉強スケジュール, expected: [plan-estudio]}

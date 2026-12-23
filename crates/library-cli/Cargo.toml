@@ -1,0 +1,21 @@
+[package]
+name = "library-cli"
+description = "Checks a library folder from the command line: every file in its place, the format, the safety checks and what the community library asks for."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+library-core.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

@@ -1,0 +1,127 @@
+/* src/screens/browse.rs and the ways to show an item of src/parts/item.rs */
+
+.browse { height: 100%; min-width: 0; border-top: 1px solid var(--line); container: browse / inline-size; }
+.list-pane { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; height: 100%; background: var(--panel); }
+.browse > .detail-pane { display: none; }
+.browse > .divider { display: none; }
+.browse.has-item:not(.browse-split) > .list-pane { display: none; }
+.browse.has-item:not(.browse-split) > .detail-pane { display: block; height: 100%; }
+.browse-split { display: grid; grid-template-columns: minmax(0, 1fr); }
+.browse-split > * { min-height: 0; }
+
+/* With room for both, the list stays beside the item. Without it, one or the other: see `.close-item`. */
+@media (min-width: 58rem) {
+  .browse-split { grid-template-columns: var(--list) 0 minmax(0, 1fr); }
+  .browse-split > .detail-pane, .browse-split > .divider { display: block; }
+  .browse-split .close-item { display: none; }
+}
+@media (max-width: 57.99rem) {
+  .browse-split.has-item > .list-pane { display: none; }
+  .browse-split.has-item > .detail-pane { display: block; }
+}
+
+.list-head { display: grid; gap: var(--s2); padding: var(--s3) 0.75rem var(--s2) 1rem; border-bottom: 1px solid var(--line); }
+.list-title { display: flex; align-items: center; gap: var(--s2); min-width: 0; }
+.list-title h1 { flex: 1; min-width: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list-tools { display: flex; align-items: center; gap: 0.25rem; }
+.list-count { flex: 1; min-width: 0; color: var(--muted); font-size: var(--t-small); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.active-filters { padding-block: var(--s1); }
+.list-scroll { min-height: 0; overflow-y: auto; }
+.more { display: grid; place-items: center; padding: var(--s3); }
+
+.filters { display: grid; gap: var(--s4); width: min(24rem, calc(100vw - 3rem)); padding: var(--s3); }
+.filter-group legend { padding-bottom: var(--s2); font-weight: 600; }
+
+/* ── One item, in a line ─────────────────────────────────────────────────────────────────────────────── */
+
+.item-lines { padding: 0.4rem; }
+.item-line {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: var(--s2) 0.35rem var(--s2) 0.65rem;
+  border-radius: var(--r-s);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 3.5rem;
+}
+.item-line:hover { background: var(--hover); }
+.item-line.current { background: var(--accent-soft); }
+.item-icon { display: grid; flex: none; padding-top: 0.05rem; color: var(--muted); }
+.item-text { flex: 1; min-width: 0; display: grid; gap: 0.05rem; }
+.item-title { font-weight: 500; line-height: 1.35; }
+:is(.item-line, .cell-box) .item-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.item-description { color: var(--muted); font-size: var(--t-small); line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+.item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem 0.75rem; color: var(--muted); font-size: var(--t-small); }
+.item-library { display: inline-flex; align-items: center; gap: 0.4rem; min-width: 0; }
+.item-library .library-dot { width: 0.5rem; height: 0.5rem; }
+.item-mark { display: inline-grid; place-items: center; flex: none; width: 1.5rem; height: var(--control); color: var(--mood); }
+.item-mark .icon { width: 1.0625rem; height: 1.0625rem; }
+.item-marks { display: inline-flex; flex: none; }
+/* The same with its words. */
+.item-careful { display: flex; flex-wrap: wrap; gap: 0.1rem 0.75rem; }
+.item-said { display: inline-flex; align-items: flex-start; gap: 0.3rem; color: var(--mood); font-size: var(--t-small); line-height: 1.4; }
+.item-said .icon { flex: none; width: 0.9375rem; height: 0.9375rem; margin-top: 0.12rem; }
+/* Beside the title, on its first line and without making it taller. */
+.item-head { display: flex; align-items: flex-start; min-width: 0; }
+.item-head .item-mark { height: 1.35em; }
+/* The whole line opens the item, and the star stays on top of it. */
+.cover-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.cover-link:focus-visible { outline: none; }
+.cover-link:focus-visible::after { outline: 2px solid var(--accent-text); outline-offset: -2px; border-radius: var(--r-s); }
+.item-line :is(.favorite, .item-mark), .item-tile :is(.favorite, .item-mark) { position: relative; z-index: 1; }
+/* A star that is off only shows itself when it is about to be used. */
+.item-line .favorite[aria-pressed="false"] { opacity: 0; }
+.item-line:is(:hover, :focus-within) .favorite { opacity: 1; }
+@media (hover: none) { .item-line .favorite[aria-pressed="false"] { opacity: 1; } }
+
+/* ── In cards ────────────────────────────────────────────────────────────────────────────────────────── */
+
+.item-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--s3); padding: var(--s4); }
+.item-tile {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: var(--s1);
+  min-width: 0;
+  padding: var(--s3) var(--s4) var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  background: var(--surface);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 11rem;
+}
+.item-tile:hover { border-color: var(--field-line); }
+.item-tile-head { display: flex; align-items: center; min-height: var(--control); }
+.item-tile-head .item-icon { margin-inline-end: auto; padding: 0; color: var(--accent-text); }
+.item-tile .favorite { margin-inline-end: -0.4rem; }
+.item-tile .item-title { font-size: 0.9375rem; font-weight: 600; }
+.item-tile .item-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.item-tile .item-description { align-self: start; -webkit-line-clamp: 3; }
+.item-tile .item-meta { padding-top: var(--s2); }
+.item-tile .cover-link:focus-visible::after { border-radius: inherit; }
+
+/* ── In a table ──────────────────────────────────────────────────────────────────────────────────────── */
+
+.item-table-row { position: relative; }
+.item-table-row:hover { background: var(--hover); }
+.table .cell-title { min-width: 13rem; font-weight: 500; }
+.cell-box { display: flex; align-items: flex-start; gap: 0.6rem; }
+.item-table-row td { white-space: nowrap; }
+.item-table-row td:is(.cell-title, :nth-child(3)) { white-space: normal; }
+.item-table-row td:nth-child(3) { min-width: 8.5rem; }
+.item-table-row td:not(.cell-title) { color: var(--muted); }
+.cell-number { text-align: end; font-variant-numeric: tabular-nums; }
+.item-table-row :is(.favorite, .item-mark) { position: relative; z-index: 1; }
+.list-scroll .table-box { overflow: visible; min-width: min-content; }
+.list-scroll .table :is(th, td):first-child { padding-inline-start: 1rem; }
+/* The star says it by itself; its name is still there for whoever listens. */
+.list-scroll .table th:last-child { color: transparent; font-size: 0; }
+/* Without room, what matters least goes first: the level, the uses and the date. */
+@container browse (max-width: 58rem) {
+  .list-scroll .table :is(th, td):is(:nth-child(5), :nth-child(6)) { display: none; }
+}
+@container browse (max-width: 48rem) {
+  .list-scroll .table :is(th, td):nth-child(7) { display: none; }
+  .item-table-row td:nth-child(4) { white-space: normal; }
+}

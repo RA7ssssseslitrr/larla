@@ -1,0 +1,140 @@
+{
+  "cannot_start": "The program could not start",
+  "bad_request": "The program asked for something it cannot do. Close it and open it again.",
+  "not_allowed": "That cannot be done here.",
+  "not_found": "It is no longer there. Perhaps it was deleted or changed its name.",
+  "already_exists": "There is already one with that name. Choose another.",
+  "invalid": "Something is missing or is not right. Look over what you wrote.",
+  "secret_found": "There is a secret key in the text, so it has not left your computer. Remove it and try again.",
+  "changed_meanwhile": "Somebody changed it while you had it open. Open it again to see how it is now.",
+  "read_only_library": "This library can only be read. Make your version and change that one.",
+  "offline": "You are working offline, and this needs the internet. You can change it in Settings, Privacy.",
+  "no_connection": "There is no internet connection. Your changes are safe on this computer.",
+  "remote_failed": "The other site did not answer as expected. Try again in a while.",
+  "not_signed_in": "Sign in to your account to do this.",
+  "sign_in_again": "Your session has expired. Sign in again.",
+  "no_access": "Your account cannot get in there. Ask its owner to invite you.",
+  "rate_limited": "Too many tries in a row. Wait a few minutes.",
+  "bad_address": "That address does not work here. Copy it whole from your browser.",
+  "bad_library": "What is there is not a library that this program can read.",
+  "too_big": "It is too big for this program. Try with something smaller.",
+  "wrong_password": "The password is not right.",
+  "no_keychain": "Your system has nowhere safe to keep the session, so you will have to sign in each time you open the program.",
+  "disk_failed": "The disk did not let it be read or saved. Check that there is free space and that the folder is still there.",
+  "go_sign_in": "Sign in to your account",
+  "go_online": "Go back online",
+  "online_again": "The program uses the internet again",
+  "left_open": "Open the page to delete it",
+  "left_how": "There, press the bin beside the name that starts with “proposal”.",
+  "left_copy": "Copy the address",
+  "left_library": "Sharing the library was not finished, and it is not known whether it arrived. Open it in “Libraries” to try again.",
+  "unsupported": "This computer cannot do that.",
+  "internal": "Something went wrong inside the program. Try again.",
+  "folder": "Its folder was moved or deleted, it is damaged, or nothing can be written in it.",
+  "go_update": "Update {app}",
+  "offline_title": "You are working offline",
+  "field": {
+    "title": "Write a title, of up to 200 letters.",
+    "name": "Write a name, of up to 100 letters.",
+    "url": "Write a whole address, starting with https://",
+    "login": "Write the name of the account you want to invite.",
+    "token": "That key does not work. Copy it whole.",
+    "password": "Write a password. It needs 10 letters or more.",
+    "repo_name": "Use only letters, numbers and hyphens in the short name.",
+    "body": "The text is too long. Split it into two.",
+    "details": "The details take up too much. Shorten them or remove some.",
+    "country": "That country is not in the list. Choose one from it.",
+    "link": "Write the whole address, starting with https://",
+    "permissions": "Look over the permissions: one is repeated, or its explanation or its pages are not right.",
+    "description": "The description is too long. Leave it in 500 letters at most.",
+    "items": "A collection only takes texts from its own library, and 2000 at most. Remove the ones that do not fit.",
+    "entries": "Choose at least one text to bring.",
+    "role": "In a library kept in a personal account, everybody who is invited can change it. Invite them that way, or keep it in an organization.",
+    "repository": "Use only letters, numbers and hyphens in the short name.",
+    "organization": "That organization is not one of yours. Choose one from the list, or your account.",
+    "ai": "Your AIs can only write in a library that is only on this computer. Choose another one.",
+    "theme": "That is not a theme of this program. Choose a file that was saved from here.",
+    "picture": "That file cannot be opened as a picture. Try a photo in JPG or PNG.",
+    "shortcuts": {
+      "quick_window": "Those keys do not work here. Choose others."
+    }
+  },
+  "why": {
+    "not_allowed": {
+      "trust": "It is from a library that you have not said you trust. Open it, see what it has and say so there.",
+      "by_ai": "An AI wrote this text and nobody has looked at it yet. Open it, read it whole and say that it is right.",
+      "now_public": "This library was private and now anybody can see it, so nothing was sent. Update it and the program will ask you before going on.",
+      "now_organization": "Now the whole organization can see this library, and not only invited people, so nothing was sent. Update it and the program will ask you before going on.",
+      "another_library": "At that address there is now another library, not the one you knew, so nothing was sent. Update it and the program will ask you what to do.",
+      "site": "This library is on a site that the program does not know, so it did not connect. Go on only if you know whose it is.",
+      "no_proposals": "This library does not take proposals: whoever looks after it turned them off. Nothing was sent. You can export your text and send it to them yourself.",
+      "no_copies": "This organization does not let anyone send proposals to its private libraries. Nothing was sent. Ask whoever runs it to allow copies on GitHub, or to let you change the library.",
+      "other_files": "It also changes files that are not shown here, so it cannot be accepted from the program. Look at them in the browser and accept it there.",
+      "proposal": "It cannot be accepted from here: the library has changed since it was sent, or something is missing there. Open it in the browser to see what."
+    },
+    "no_access": {
+      "token": "That key does not have the permissions that are needed. Make another one, leaving the boxes as they come.",
+      "permission": "You signed in only to send proposals, and this also needs the permission to share. Add it in “Your account”.",
+      "organization": "That organization has not accepted this program yet. Ask whoever runs it to allow it, or use your own account.",
+      "public": "That place is private, and texts can only be brought from public ones. If it is a library that somebody shares with you, add it from Libraries.",
+      "library": "Either the address is wrong or nobody has invited you yet. Check it with whoever sent it to you.",
+      "shut": "You cannot open the shared one: either it was deleted, or you are not among the people who can see it now. Ask whoever runs it. What you have here stays.",
+      "elsewhere": "Either the address is wrong or it is not public. Outside GitHub, only libraries that anybody can see can be opened."
+    },
+    "already_exists": {
+      "repo_name": "There is already something with that name there. Choose another one.",
+      "url": "You already have this library.",
+      "proposal": "That library already has this text exactly as it is, so there is nothing to send.",
+      "shortcuts": {
+        "quick_window": "Another program already uses those keys. Choose others."
+      }
+    },
+    "not_found": {
+      "original": "The original is not in that library now. Add yours as a separate one.",
+      "login": "There is no account with that name. Check how it is written.",
+      "library": "The shared one is not on GitHub any more: most likely it was deleted. You still have all of it here. On the page of the library, in “More options”, you can keep it only on this computer, and then share it again.",
+      "invitation": "That invitation is no longer there: perhaps it was taken back. Ask for another one. If you had already accepted it, open the library with its link."
+    },
+    "changed_meanwhile": {
+      "config_file": "That AI program was changing its own settings at the same moment, so they were not touched. Try again.",
+      "sync": "Other people are sending changes right now. Try again in a minute.",
+      "text": "It changed while you were looking at it, so it was not installed. Read it again."
+    },
+    "bad_address": {
+      "link": "That link cannot be opened: its address is wrong or cannot be trusted."
+    },
+    "unsupported": {
+      "config_file": "The settings of that AI program could not be understood, so they were not touched. You can add the text by hand.",
+      "running": {
+        "open_at_login": "Your system did not let the program change whether it opens when the computer starts. It stays as it was.",
+        "keep_in_background": "Your system has no place for the icon, so the program closes with its window."
+      }
+    },
+    "secret_found": {
+      "message": "There is a secret key in the message, so nothing was sent. Delete it and send it again.",
+      "repo_name": "There is a secret key in the short name, so nothing was sent. Write another name.",
+      "file_name": "There is a secret key in the name of a file, so nothing left your computer. Change that name and try again."
+    },
+    "too_big": {
+      "message": "The message is too long. Shorten it and send it again.",
+      "library": "It is too big: a shared library can take up 200 MB at most. Nothing has changed here."
+    },
+    "remote_failed": {
+      "left_behind": "The proposal could not be sent completely, and a copy of your text may have stayed on GitHub, where others can see it. Open the page and delete it.",
+      "certificate": "The program could not check that the site is the real one, so it did not go in. It usually happens when the date or the time of this computer is wrong: correct it and try again."
+    },
+    "no_connection": {
+      "time": "The other site is too slow and it was stopped. Your changes are safe on this computer. Try again later.",
+      "certificate": "The program could not check that the site is the real one, so it did not go in. It usually happens when the date or the time of this computer is wrong: correct it and try again."
+    },
+    "disk_failed": {
+      "offline": "You are already offline, but it could not be saved: the next time you open the program it will connect again. Check that there is free space."
+    },
+    "internal": {
+      "offline": "You are already offline, but it could not be saved: the next time you open the program it will connect again. Turn it on again then."
+    },
+    "bad_library": {
+      "newer": "It was made with a newer version of this program. Update it and try again."
+    }
+  }
+}

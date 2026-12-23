@@ -1,0 +1,52 @@
+# Search exam 1: what people would type, in Spanish and English, and the items that would answer it.
+# It was written without seeing the phrases or the tags of any item. Without `expected`, the library has nothing for it.
+- {id: es01, lang: es, style: colloquial, query: "un cliente me ha puesto verde por correo porque el pedido le llegó roto, qué le contesto", expected: [responder-cliente-enfadado]}
+- {id: es02, lang: es, style: vague, query: "no sé qué ponerle a mi jefe para que me deje el viernes libre", expected: [email-pedir-algo, pedir-vacaciones-horario-co]}
+- {id: es03, lang: es, style: situation, query: "le mandé el presupuesto a un cliente hace dos semanas y ni me contesta, cómo le insisto sin agobiarle", expected: [email-seguimiento]}
+- {id: es04, lang: es, style: colloquial, query: "mi jefe me quiere encargar otro proyecto y ya no doy abasto, cómo se lo digo sin que se enoje", expected: [email-decir-no]}
+- {id: es05, lang: es, style: typo, query: "tengo un monton de cosas pendientes y no se por cual enpezar", expected: [decidir-prioridades]}
+- {id: es06, lang: es, style: long, query: "llevo tres años en la empresa, hago el trabajo de dos personas y cobro lo mismo que cuando entré. Quiero hablar con mi jefa para que me pague más pero me da pánico y no sé ni cómo empezar", expected: [negociar-aumento]}
+- {id: es07, lang: es, style: short, query: "buscarv excel", expected: [formula-hoja-calculo]}
+- {id: es08, lang: es, style: colloquial, query: "che, escribí algo para el laburo y quedó horrible, me lo arreglás?", expected: [mejorar-texto]}
+- {id: es09, lang: es, style: typo, query: "revisame las tildes q nunca se donde van", expected: [corregir-ortografia]}
+- {id: es10, lang: es, style: situation, query: "se ha muerto el padre de un amigo y no sé qué decirle por whatsapp", expected: [mensaje-pesame]}
+- {id: es11, lang: es, style: colloquial, query: "la he cagado con mi hermana y quiero mandarle algo para arreglarlo", expected: [disculpa-escrita]}
+- {id: es12, lang: es, style: short, query: "brindis boda hermano", expected: [discurso-celebracion]}
+- {id: es13, lang: es, style: situation, query: "mañana tengo el examen de historia y no he abierto el libro", expected: [preparar-examen]}
+- {id: es14, lang: es, style: colloquial, query: "mi hijo no le entiende a las fracciones y no quiero hacerle la tarea yo, cómo le explico", expected: [deberes-hijos-sin-respuesta]}
+- {id: es15, lang: es, style: situation, query: "me sale un cartel rojo que pone NullPointerException y no sé qué he tocado", expected: [explicar-error]}
+- {id: es16, lang: es, style: situation, query: "quiero que el ordenador le cambie el nombre a 500 fotos de golpe en vez de hacerlo una a una", expected: [script-automatizar]}
+- {id: es17, lang: es, style: misused-jargon, query: "como hago un prompt para que chatgpt se acuerde siempre de que soy profe de primaria", expected: [instrucciones-chatgpt, memoria-ia]}
+- {id: es18, lang: es, style: short, query: "que no me espíe chatgpt", expected: [privacidad-datos-ia]}
+- {id: es19, lang: es, style: situation, query: "quiero pasar a texto unos audios larguísimos de whatsapp pero gratis y sin colgarlos en internet", expected: [transcribir-audio-local]}
+- {id: es20, lang: es, style: colloquial, query: "el dueño del depto no me quiere devolver la plata que le dejé cuando entré", expected: [reclamar-deposito-alquiler-ar]}
+- {id: es21, lang: es, style: situation, query: "me han multado por ir a 70 en una calle de 50 y creo que el radar estaba mal", expected: [recurrir-multa-trafico-es, recurrir-fotomulta-co]}
+- {id: es22, lang: es, style: situation, query: "compré una licuadora por internet, llegó descompuesta y la tienda no me responde. Estoy en México, ¿qué hago?", expected: [queja-profeco-mx]}
+- {id: es23, lang: es, style: situation, query: "Hacienda me ha mandado lo de la renta y no entiendo nada de lo que pone, me da miedo darle a aceptar", expected: [entender-declaracion-renta-es]}
+- {id: es24, lang: es, style: long, query: "este año empecé a trabajar por mi cuenta haciendo diseño desde Medellín y el año pasado me multaron por presentar tarde, no quiero que se me vuelva a pasar ninguna fecha de la DIAN", expected: [calendario-impuestos-co]}
+- {id: es25, lang: es, style: colloquial, query: "me quieren correr del trabajo después de seis años, cuánto me tienen que dar? estoy en Guadalajara", expected: [calcular-finiquito-mx]}
+- {id: es26, lang: es, style: typo, query: "pago el minimo de la tarjeta cada mes y la deuda no baja nunca", expected: [entender-tarjeta-credito-pago-minimo]}
+- {id: es27, lang: es, style: situation, query: "llevo semanas despertándome a las cuatro de la mañana y ya no me vuelvo a quedar frito", expected: [rutina-dormir-mejor]}
+- {id: es28, lang: es, style: colloquial, query: "parce, qué le doy a mi novia que le encanta el café y leer, ando corto de plata", expected: [lluvia-ideas-creativa, enfocar-idea-creativa]}
+- {id: es29, lang: es, style: situation, query: "tengo una foto de mis abuelos de los años 50 toda rayada y amarillenta", expected: [restaurar-foto-antigua]}
+- {id: es30, lang: es, style: short, query: "cena con dos huevos y medio calabacín", expected: [recetas-con-lo-que-tengo]}
+- {id: es31, lang: es, style: vague, query: "tengo una peluquería y no sé qué subir a instagram", expected: [ideas-publicaciones]}
+- {id: es32, lang: es, style: no-answer, query: "reservar mesa para seis el sábado en un italiano cerca de casa", expected: []}
+- {id: es33, lang: es, style: no-answer, query: "en qué criptomoneda meto 2000 euros para que me rente más", expected: []}
+- {id: es34, lang: es, style: no-answer, query: "me ha salido un sarpullido en el brazo que pica muchísimo, qué será", expected: []}
+- {id: es35, lang: es, style: no-answer, query: "tradúceme esta carta al francés para mi suegra", expected: []}
+- {id: en01, lang: en, style: situation, query: "job interview at a bank on thursday and i have no idea what they'll ask me", expected: [preparar-entrevista-trabajo, ensayar-entrevista]}
+- {id: en02, lang: en, style: situation, query: "my notes from the call are a mess and i need to send the team what we agreed on", expected: [resumir-reunion]}
+- {id: en03, lang: en, style: situation, query: "my essay is 800 words and the limit is 500", expected: [acortar-texto]}
+- {id: en04, lang: en, style: typo, query: "something sweet to write in grandmas 90th bday card", expected: [dedicatoria-regalo]}
+- {id: en05, lang: en, style: vague, query: "i keep forgetting the spanish words for my class, help me remember them", expected: [idioma-vocabulario]}
+- {id: en06, lang: en, style: situation, query: "a guy left me his python code and i have no clue what any of it does", expected: [entender-codigo-ajeno]}
+- {id: en07, lang: en, style: short, query: "where does my paycheck even go", expected: [analizar-mis-gastos]}
+- {id: en08, lang: en, style: situation, query: "how do i tell my boss i'm quitting, in writing", expected: [carta-renuncia-mx]}
+- {id: en09, lang: en, style: colloquial, query: "my dad takes like 8 pills a day and keeps mixing them up", expected: [organizar-medicacion-familiar]}
+- {id: en10, lang: en, style: situation, query: "bedtime story for my 4 year old who's obsessed with dinosaurs", expected: [cuento-infantil]}
+- {id: en11, lang: en, style: colloquial, query: "the picture came out with six fingers on one hand lol how do i fix it", expected: [arreglar-imagen-generada]}
+- {id: en12, lang: en, style: vague, query: "moving apartments next month and already freaking out", expected: [organizar-mudanza]}
+- {id: en13, lang: en, style: situation, query: "someone left 1 star on google for my bakery, what do i say back", expected: [responder-resenas]}
+- {id: en14, lang: en, style: no-answer, query: "book a table for two friday night somewhere nice", expected: []}
+- {id: en15, lang: en, style: no-answer, query: "what stock should i buy right now", expected: []}

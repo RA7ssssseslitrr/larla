@@ -1,0 +1,118 @@
+{
+  "title": "Importar textos",
+  "text": "Tráelos de tu ordenador o de internet. Verás lo que hay antes de guardar nada.",
+  "expired": "Ha pasado un rato y el programa ya no recuerda lo que encontró. Vuelve a elegirlo.",
+  "computer": "De tu ordenador",
+  "understood": "Se entienden los prompts de otros programas, como Copilot o Claude Code, las skills de Claude y las bibliotecas guardadas con este programa, sin sus colecciones.",
+  "files": "Elegir archivos",
+  "files_text": "De tipo .md, .txt o .zip. También una biblioteca que te hayan pasado.",
+  "folder": "Elegir una carpeta",
+  "folder_text": "Se mira también en las carpetas que tenga dentro.",
+  "internet": "De internet",
+  "address": "Dirección de GitHub",
+  "address_help": "De un proyecto, una carpeta o un archivo públicos. Cópiala del navegador.",
+  "look": "Ver qué hay",
+  "looking": "Mirando qué hay…",
+  "offline": "Estás trabajando sin conexión: ahora solo puedes traer textos de tu ordenador.",
+  "offline_change": "Cambiarlo en Ajustes",
+  "library": "Guardarlos en",
+  "library_shared": "Es una biblioteca compartida: los demás también verán lo que traigas.",
+  "bad_address": "Esa dirección no sirve aquí. Tiene que ser de GitHub, como https://github.com/nombre/proyecto",
+  "not_there": "Ahí no hay nada, o no es público. Comprueba la dirección en tu navegador.",
+  "private": "Eso es privado, y desde aquí solo se traen textos públicos. Si te han invitado, ábrelo en Bibliotecas.",
+  "too_big": "Hay demasiado para traerlo de una vez. Prueba con una carpeta más pequeña.",
+  "not_understood": "No se ha podido leer. Si es una biblioteca de este programa, pide que te la guarden otra vez.",
+  "nothing": "No hay textos que traer",
+  "nothing_from": "Se ha mirado en {from}",
+  "again": "Elegir otra cosa",
+  "found": {
+    "one": "Se ha encontrado 1 texto",
+    "other": "Se han encontrado {n} textos"
+  },
+  "found_from": "En {from}. Todavía no se ha guardado nada.",
+  "dangerous": {
+    "one": "1 texto puede ser peligroso",
+    "other": "{n} textos pueden ser peligrosos"
+  },
+  "dangerous_text": "Una IA obedece lo que le das. Lee el texto entero antes de marcarlo.",
+  "more": {
+    "one": "Hay 1 más que no se ha mirado",
+    "other": "Hay {n} más que no se han mirado"
+  },
+  "more_text": "Son demasiados para una vez. Tráelos por partes, carpeta a carpeta.",
+  "more_text_chosen": "Son demasiados para una vez. Trae estos y vuelve a elegir lo mismo: saldrán los que faltan.",
+  "collections": {
+    "one": "Trae 1 colección, y no se importa",
+    "other": "Trae {n} colecciones, y no se importan"
+  },
+  "collections_text": "Los textos sí vienen. Puedes volver a juntarlos en Colecciones.",
+  "one_wrong": "Uno de los textos no se puede guardar, así que no se ha guardado ninguno. En los detalles pone cuál: quítale la marca y vuelve a intentarlo.",
+  "none_chosen": "Marca lo que quieras traer.",
+  "chosen": {
+    "one": "1 elegido, para «{library}»",
+    "other": "{n} elegidos, para «{library}»"
+  },
+  "bring": {
+    "one": "Traer 1 texto",
+    "other": "Traer {n} textos"
+  },
+  "bring_none": "Traer",
+  "license": "La página los comparte con la licencia {license}. Cada texto guarda esa, o la suya si tiene otra, y la página de la que viene.",
+  "license_unknown": "La página no dice con qué licencia se comparten: pregunta a su autor antes de repartirlos. En cada texto queda escrito de dónde viene.",
+  "author_kept": "Si un texto dice quién lo escribió y con qué licencia, se conserva.",
+  "choose": "Elige qué traer",
+  "all": "Todos",
+  "all_safe": "Todos menos los peligrosos",
+  "none": "Ninguno",
+  "search": "Buscar en la lista",
+  "search_nothing": "Ninguno tiene esas palabras.",
+  "show_more": {
+    "one": "Mostrar 1 más",
+    "other": "Mostrar más (quedan {n})"
+  },
+  "read": "Leer «{title}»",
+  "have": "Ya lo tienes",
+  "cannot": "No se puede guardar así",
+  "more_findings": {
+    "one": "Y 1 aviso más.",
+    "other": "Y {n} avisos más."
+  },
+  "skipped": {
+    "one": "Se ha dejado fuera 1 archivo",
+    "other": "Se han dejado fuera {n} archivos"
+  },
+  "by": "De {author}",
+  "its_license": "Licencia: {license}",
+  "its_license_unknown": "Licencia: no la dice. Si no es tuyo, pregunta a su autor antes de repartirlo.",
+  "its_text": "Su texto",
+  "tick": "Marcar para traerlo",
+  "untick": "Quitar la marca",
+  "done": {
+    "one": "Ya tienes 1 texto más",
+    "other": "Ya tienes {n} textos más"
+  },
+  "done_text": "Están en «{library}».",
+  "and_more": {
+    "one": "Y 1 más.",
+    "other": "Y {n} más."
+  },
+  "open": "Abrirlo",
+  "see": "Ver «{library}»",
+  "another": "Traer más",
+  "undo": "Deshacer",
+  "undone": "Deshecho. Si te arrepientes, están en los borrados de «{library}».",
+  "export": {
+    "lang": "Idioma",
+    "where": "Al elegir uno, tu ordenador te preguntará dónde guardarlo.",
+    "text": "Solo el texto",
+    "text_help": "Lo mismo que se copia, para pegarlo en cualquier IA.",
+    "file": "El archivo completo",
+    "file_help": "Con su título, su autor y su licencia, para dárselo a alguien que use este programa.",
+    "skill": "Una skill lista para usar",
+    "skill_help": "Con sus archivos, en un .zip. Es la forma que entienden Claude y otras IAs.",
+    "read_first": "Léelo entero antes de dárselo a una IA: hará lo que diga.",
+    "without_files": "Sin los archivos que la acompañan.",
+    "saved": "Guardado aquí",
+    "saved_at": "Guardado en {path}"
+  }
+}

@@ -1,0 +1,157 @@
+/* src/screens/detail.rs: one item. Its text is a sheet of paper on the desk, and the blanks are written on it. */
+
+.detail-pane { min-width: 0; height: 100%; }
+.detail { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; min-width: 0; }
+.detail-scroll { position: relative; min-height: 0; overflow-y: auto; container: detail / inline-size; }
+.detail-column { display: grid; gap: var(--s4); max-width: 45rem; margin-inline: auto; padding: var(--s5) 2rem 2.5rem; }
+.detail-column > * { min-width: 0; }
+.close-item { display: block; margin: calc(var(--s3) * -1) 0 calc(var(--s2) * -1) -0.55rem; }
+
+.detail-head { display: grid; gap: var(--s2); }
+.detail-kind { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; min-height: 1.75rem; color: var(--muted); }
+.detail-kind-name, .detail-library { display: inline-flex; align-items: center; gap: 0.4rem; }
+.detail-kind-name .icon { width: 1rem; }
+.detail-library { border-radius: 3px; }
+.detail-library:hover { color: var(--text); }
+.detail-library .library-dot { width: 0.5rem; height: 0.5rem; }
+.detail-lang { min-height: 1.75rem; margin-inline-start: -0.5rem; color: inherit; font-weight: 400; }
+.detail-head h1:focus { outline: none; }
+.detail-head h1 { font-size: var(--t-title); font-weight: 700; letter-spacing: -0.015em; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+.detail-description { max-width: 40rem; color: var(--muted); font-size: 0.9375rem; text-wrap: pretty; user-select: text; -webkit-user-select: text; }
+.detail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); padding-top: var(--s1); }
+.detail-actions .icon-btn { margin-inline-start: -0.2rem; }
+
+.reading { display: grid; gap: var(--s5); }
+/* A long line of code scrolls inside its box: without a limit it would make the whole sheet as wide as itself. */
+.reading-main, .reading-side { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--s4); min-width: 0; }
+.reading-side { gap: var(--s5); }
+@container detail (min-width: 58rem) {
+  .detail-column { max-width: 66rem; }
+  .reading { grid-template-columns: minmax(0, 1fr) 18rem; gap: var(--s6); }
+}
+@container detail (max-width: 34rem) {
+  .detail-column { padding-inline: 1.25rem; }
+  .letter { padding: 1.25rem; }
+}
+
+.gaps-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); color: var(--muted); }
+.gaps-bar .segmented { margin-inline-start: auto; color: var(--text); }
+.gaps-form { display: grid; gap: var(--s4); padding: var(--s4); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); }
+.gap-field { display: grid; justify-items: start; gap: 0.3rem; }
+.gap-field > .field { width: 100%; }
+.last-value { max-width: 100%; font-size: var(--t-small); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.letter { padding: 1.75rem 2rem; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); box-shadow: var(--shadow-low); }
+.help { padding-inline: 0.25rem; }
+
+/* ── The text ────────────────────────────────────────────────────────────────────────────────────────── */
+
+.prose { font-size: 0.9375rem; line-height: 1.65; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+.prose.letter-text { font-size: var(--t-read); line-height: 1.75; }
+.prose > * + * { margin-top: 0.85em; }
+.prose > :is(h1, h2, h3, h4) { margin-top: 1.4em; }
+.prose > :is(h1, h2, h3, h4):first-child { margin-top: 0; }
+.prose :is(h1, h2) { font-size: 1.15em; }
+.prose :is(h3, h4) { font-size: 1em; }
+.prose :is(ul, ol) { padding-inline-start: 1.5em; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li + li, .prose li > :is(ul, ol, p + p) { margin-top: 0.35em; }
+.prose li::marker { color: var(--muted); }
+.prose a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.2em; }
+.prose blockquote { margin-inline: 0; padding-inline-start: 1em; border-inline-start: 3px solid var(--line); }
+.prose code { padding: 0.1em 0.3em; border-radius: 4px; background: var(--hover); font-family: var(--font-mono); font-size: 0.88em; }
+.prose pre { padding: 0.85em 1em; border-radius: var(--r-s); background: var(--hover); overflow-x: auto; line-height: 1.55; }
+.prose pre code { padding: 0; background: none; }
+.prose hr { border: 0; border-top: 1px solid var(--line); }
+.prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 0.93em; }
+.prose :is(th, td) { padding: 0.4em 0.7em; border: 1px solid var(--line); text-align: start; vertical-align: top; }
+.prose img { display: none; }
+/* What the page of any other program leaves out, src/parts/unseen.rs. It is common (the name of a language over its
+   code), so it is calm: what alarms is said by the notices. */
+.unseen { position: relative; padding: 0.05em 0.35em; border: 1px dashed var(--field-line); border-radius: 4px; color: var(--muted); font-size: max(0.8em, 0.75rem); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.unseen > .only-read { user-select: none; -webkit-user-select: none; }
+p.unseen { width: fit-content; max-width: 100%; }
+.prose > p.unseen + pre { margin-top: 0.35em; }
+.unseen-note { display: flex; align-items: baseline; gap: var(--s2); margin-bottom: var(--s3); color: var(--muted); font-size: var(--t-small); }
+.unseen-note > .unseen { flex: none; }
+.hidden-letter { padding: 0 0.3em; border-radius: 4px; background: var(--warn-soft); color: var(--warn); font-family: var(--font-mono); font-size: 0.78em; }
+
+/* A blank: a gap of the letter with its name inside until somebody writes in it. */
+.gap, .prose mark {
+  padding: 0.08em 0.4em 0.02em;
+  border-bottom: 2px solid var(--accent);
+  border-radius: 5px 5px 0 0;
+  background: var(--accent-soft);
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  overflow-wrap: anywhere;
+  transition: background-color var(--quick);
+}
+.gap { cursor: text; caret-color: var(--accent-text); white-space: pre-wrap; }
+/* Its name goes whole to the next line instead of breaking in two. */
+.gap:empty { display: inline-block; max-width: 100%; line-height: 1.5; }
+.gap:empty::before { content: attr(data-label); color: var(--accent-text); }
+.gap:not(:empty) { background: var(--accent-faint); font-weight: 500; }
+.gap:hover { background: var(--accent-soft); }
+.gap:focus { outline: 2px solid var(--accent); outline-offset: 1px; background: var(--surface); }
+.gap:empty:focus::before { opacity: 0.6; }
+.prose code .gap, .prose pre .gap { font-family: inherit; }
+
+/* ── Copy, always at hand ────────────────────────────────────────────────────────────────────────────── */
+
+.copy-bar { display: flex; align-items: center; justify-content: flex-end; gap: var(--s3); padding: 0.7rem 2rem; border-top: 1px solid var(--line); background: var(--panel); }
+.copy-status { flex: 1; min-width: 0; color: var(--muted); }
+.copy-status.good { color: var(--good); font-weight: 500; }
+.copy-button .btn { min-width: 11rem; }
+.copy-button .keys { margin-inline-start: 0.35rem; }
+.copy-button kbd { border-color: transparent; background: rgb(0 0 0 / 0.16); color: inherit; }
+[data-mode="dark"] .copy-button kbd { background: rgb(0 0 0 / 0.12); }
+
+/* ── Notices, permissions and details ────────────────────────────────────────────────────────────────── */
+
+.findings { display: grid; gap: 0.5rem; }
+.findings li { display: grid; justify-items: start; gap: 0.2rem; }
+/* The browser writes “” in Spanish. */
+.excerpt:lang(es) { quotes: "«" "»" "“" "”"; }
+.excerpt { max-width: 100%; padding: 0.1rem 0.45rem; border-radius: 4px; background: var(--hover); color: var(--muted); font-family: var(--font-mono); font-size: 0.75rem; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+/* Where it is and what it says, in one line. */
+.finding-where { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.5rem; max-width: 100%; font-size: var(--t-small); }
+.finding-where > * { min-width: 0; }
+.finding-more { color: var(--muted); font-size: var(--t-small); }
+.findings + .fold { margin-top: 0.1rem; }
+.in-file { display: grid; gap: 0.4rem; width: 100%; padding-top: var(--s2); border-top: 1px solid color-mix(in srgb, var(--mood) 22%, transparent); }
+.in-file-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.5rem; font-weight: 500; }
+.in-file-name > span { min-width: 0; overflow-wrap: anywhere; }
+.in-file-name > .icon { align-self: center; width: 1rem; height: 1rem; }
+
+/* The files of a skill, src/parts/support.rs */
+.support-files { display: grid; }
+.support-file { display: flex; align-items: center; gap: 0.6rem; width: 100%; min-height: calc(var(--control) + 0.25rem); padding: var(--s1) var(--s4); text-align: start; }
+.support-file:hover { background: var(--hover); }
+.support-file:focus-visible { outline-offset: -2px; }
+.support-file > .icon { flex: none; width: 1rem; color: var(--muted); }
+.support-files li + li .support-file { border-top: 1px solid var(--line); }
+.support-name { flex: 1; min-width: 0; font-size: var(--t-small); overflow-wrap: anywhere; }
+.support-files + .fold { padding: var(--s1) var(--s4) var(--s2); border-top: 1px solid var(--line); }
+.support-files + .fold .support-file { padding-inline: 0; }
+.support-text { max-height: 60vh; padding: var(--s4); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); font-family: var(--font-mono); font-size: var(--t-small); line-height: 1.6; white-space: pre-wrap; overflow: auto; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+
+/* What an AI always reads, src/parts/for_ais.rs */
+.always-read { display: grid; gap: var(--s2); padding: var(--s3) var(--s4); font-size: var(--t-small); }
+.always-read p { overflow-wrap: anywhere; white-space: pre-wrap; user-select: text; -webkit-user-select: text; }
+.always-read h3 { margin-top: var(--s1); color: var(--muted); font-size: inherit; font-weight: 400; }
+
+.permissions .row { align-items: flex-start; }
+.permissions .row-title { text-wrap: pretty; }
+
+.facts { padding: var(--s1) var(--s4); }
+.fact { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: var(--s3); padding-block: var(--s2); }
+.fact dt { color: var(--muted); }
+.fact dd { overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+.fact-badges, .fact-tags { padding: var(--s2) var(--s4) var(--s3); }
+.fact-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.about-code { font-family: var(--font-mono); font-size: 0.75rem; }
+.group-box > .technical { padding: var(--s3) var(--s4); border-top: 1px solid var(--line); }
+.technical .facts { padding: 0; }

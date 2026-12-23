@@ -1,0 +1,18 @@
+{
+  "placeholder": "¿Qué necesitas?",
+  "palette_placeholder": "Busca textos, páginas o ajustes",
+  "results": "Resultados",
+  "part_items": "Textos",
+  "part_places": "Ir a",
+  "words_deleted": "papelera recuperar restaurar eliminado borrado",
+  "words_settings": "configuración preferencias opciones",
+  "hint_copy": "Copiar",
+  "hint_copy_anyway": "Copiar igualmente",
+  "hint_fill": "Rellenar",
+  "hint_open": "Abrir",
+  "serious": "Tiene avisos importantes. Ábrelo y léelos antes de usarlo.",
+  "gaps": {
+    "one": "1 hueco",
+    "other": "{n} huecos"
+  }
+}

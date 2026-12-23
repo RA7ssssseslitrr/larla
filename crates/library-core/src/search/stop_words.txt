@@ -1,0 +1,27 @@
+# Words that do not help to find anything: grammar and ways of asking («I want to…», «quiero que me ayude a…»).
+# Lower case and without accents, separated by blanks. One list for every language, because nobody says in which one
+# they are asking: a word that means something in another language does not go here (Portuguese «dos», «no», «mas»…).
+
+# Spanish
+a al algo algun alguna como con cual cuales de del el ella en era es esa ese eso esta este esto estos hay la las
+le les lo los me mi mis muy necesito necesitaria nos o os para pero por porque puede puedes puedo que quiero
+quisiera querria se ser si su sus te ti tu tus un una unas uno unos y ya ayude ayudes ayudame ayudar hacer haga
+hagas dame quieres he ha has han hemos habia
+
+# English
+an and are as at be by can could do for from help how i in is it my need of on or please the this that to up
+want what which with would you your
+
+# Portuguese: the list of Snowball, plus the ways of asking
+da em na nas ao aos das ou quando muito ja eu tambem so pela pelas ate isso depois sem mesmo seus quem esse eles
+voce essa num nem suas meu minha numa elas qual lhe deles essas esses dele vos lhes meus minhas teu tua teus
+tuas nosso nossa nossos nossas dela delas estas aquele aquela aqueles aquelas isto aquilo estou estamos estao
+estive esteve estava estavam esteja estiver hei houve haja sou somos sao eram fui foi foram seja sejam fosse
+sera serao tenho tem temos tinha tive teve tenha voces seu sua um uma quero preciso precisaria gostaria ajude
+ajuda fazer faca posso pode
+
+# Japanese: the list of Lucene (kuromoji), plus the ways of asking
+の に は を た が で て と し れ さ ある いる も する から な こと として い や れる など なっ ない この ため その あっ よう また もの という あり まで られ なる へ か だ これ
+によって により おり より による ず なり られる において ば なかっ なく しかし について せ だっ その後 できる それ う ので なお のみ でき き つ における および いう さらに でも ら たり その他
+に関する たち ます ん なら に対して 特に せる 及び これら とき では にて ほか ながら うち そして とともに ただし かつて それぞれ または お ほど ものの に対する ほとんど と共に といった です とも
+ところ ここ たい した したい ください 下さい ほしい 欲しい 私 わたし 僕 ぼく 方法 教え 教えて お願い どう どうやって どの 何 なに ませ まし

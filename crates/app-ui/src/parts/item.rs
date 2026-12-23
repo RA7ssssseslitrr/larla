@@ -1,0 +1,244 @@
+//! An item inside a list, in its three shapes: line, card and row of a table.
+
+use app_shared::ItemCard as Card;
+use leptos::prelude::*;
+
+use super::library::LibraryDot;
+use crate::dom;
+use crate::i18n::{self, t, tf};
+use crate::icons::{Glyph, Icon, of_kind};
+use crate::nav::{Browse, Route};
+use crate::state::app;
+use crate::ui::{FavoriteButton, Mood};
+
+/// Where the title leads: the item, beside the list that is open.
+fn place(card: &Card) -> Route {
+    let filter = match app().nav.route() {
+        Route::Browse(browse) => browse.filter,
+        _ => crate::nav::Filter::default(),
+    };
+    Route::Browse(Browse {
+        filter,
+        item: Some(card.item.clone()),
+        sheet: None,
+    })
+}
+
+/// The link that covers the whole line: pressing anywhere opens the item, and it is still one link for the keyboard.
+#[component]
+fn CoverLink(
+    card: Card,
+    #[prop(into)] current: Signal<bool>,
+    /// Where it is said what has to be known before using it.
+    careful: Option<String>,
+) -> impl IntoView {
+    let open = card.clone();
+    let href = card.clone();
+    view! {
+        <a
+            class="cover-link"
+            lang=card.lang.as_str()
+            href=move || place(&href).to_hash()
+            aria-current=move || current.get().then_some("true")
+            aria-describedby=careful
+            on:click=move |event| {
+                event.prevent_default();
+                app().nav.go(place(&open));
+            }
+        >
+            {card.title.clone()}
+        </a>
+    }
+}
+
+fn star(card: &Card) -> impl IntoView + use<> {
+    let (item, on) = (card.item.clone(), card.favorite);
+    view! { <FavoriteButton on=on on_change=move |on: bool| app().set_favorite(&item, on) /> }
+}
+
+/// What has to be known of a text before using it, in the words of its marks.
+pub fn before_using(card: &Card) -> Vec<(Mood, Icon, &'static str)> {
+    let warnings = (Mood::Warn, Icon::ShieldAlert, "library.has_warnings");
+    let by_ai = (Mood::Info, Icon::Ai, "library.by_ai");
+    let mut all = Vec::new();
+    all.extend(card.has_warnings.then_some(warnings));
+    all.extend(card.written_by_ai.then_some(by_ai));
+    all
+}
+
+/// The same with its words, for a line of small text. With `id`, the link of the item can say it too: whoever goes from
+/// one link to the next with the keyboard does not pass by here.
+pub fn in_words(card: &Card, id: Option<String>) -> impl IntoView + use<> {
+    let all = before_using(card);
+    (!all.is_empty()).then(|| {
+        let said = all.into_iter().map(|(mood, icon, words)| {
+            view! {
+                <span class=format!("item-said {}", mood.class())>
+                    <Glyph icon />
+                    {t(words)}
+                </span>
+            }
+        });
+        view! { <span class="item-careful" id=id>{said.collect_view()}</span> }
+    })
+}
+
+/// Where only a mark fits.
+pub fn marks(card: &Card, id: Option<String>) -> impl IntoView + use<> {
+    let all = before_using(card);
+    (!all.is_empty()).then(|| {
+        let marks = all.into_iter().map(|(mood, icon, words)| {
+            view! {
+                <span class=format!("item-mark {}", mood.class()) data-tip=t(words)>
+                    <Glyph icon />
+                    <span class="only-read">{t(words)}</span>
+                </span>
+            }
+        });
+        view! { <span class="item-marks" id=id>{marks.collect_view()}</span> }
+    })
+}
+
+/// The name of that place, if there is something to say.
+pub fn careful_id(card: &Card) -> Option<String> {
+    (!before_using(card).is_empty()).then(|| dom::uid("careful"))
+}
+
+/// The library it comes from, when the list mixes several.
+fn library_of(card: &Card) -> impl IntoView + use<> {
+    let id = card.item.library.clone();
+    move || {
+        app().library(&id).map(|library| {
+            view! {
+                <span class="item-library">
+                    <LibraryDot color=library.color.clone() />
+                    {i18n::library_name(&library)}
+                </span>
+            }
+        })
+    }
+}
+
+/// What is said under a title: what it is for or, if that is why it is in the list, where it has the words of the search.
+pub fn about(card: &Card) -> String {
+    match &card.found_in {
+        Some(line) => tf("library.found_in", &[("line", line)]),
+        None => card.description.clone(),
+    }
+}
+
+#[component]
+pub fn ItemLine(
+    card: Card,
+    #[prop(optional, into)] current: Signal<bool>,
+    /// The list mixes libraries: say which one it is of.
+    #[prop(optional, into)]
+    show_library: Signal<bool>,
+) -> impl IntoView {
+    let careful = careful_id(&card);
+    view! {
+        <div class="item-line" class:current=move || current.get()>
+            <span class="item-icon" data-tip=i18n::kind(card.item.path.kind)>
+                <Glyph icon=of_kind(card.item.path.kind) />
+            </span>
+            <span class="item-text">
+                <span class="item-title">
+                    <CoverLink card=card.clone() current careful=careful.clone() />
+                </span>
+                {Some(about(&card))
+                    .filter(|about| !about.is_empty())
+                    .map(|about| view! { <span class="item-description" lang=card.lang.as_str()>{about}</span> })}
+                {
+                    let card = card.clone();
+                    move || {
+                        let library = show_library.get();
+                        (library || careful.is_some())
+                            .then(|| {
+                                view! {
+                                    <span class="item-meta">
+                                        {in_words(&card, careful.clone())}
+                                        {library.then(|| library_of(&card))}
+                                    </span>
+                                }
+                            })
+                    }
+                }
+            </span>
+            {star(&card)}
+        </div>
+    }
+}
+
+#[component]
+pub fn ItemTile(card: Card, #[prop(optional, into)] show_library: Signal<bool>) -> impl IntoView {
+    let category = card.category.as_deref().map(i18n::category);
+    let careful = careful_id(&card);
+    view! {
+        <div class="item-tile">
+            <div class="item-tile-head">
+                <span class="item-icon">
+                    <Glyph icon=of_kind(card.item.path.kind) />
+                </span>
+                {star(&card)}
+            </div>
+            <h3 class="item-title">
+                <CoverLink card=card.clone() current=false careful=careful.clone() />
+            </h3>
+            <p class="item-description" lang=card.lang.as_str()>
+                {about(&card)}
+            </p>
+            <p class="item-meta">
+                {in_words(&card, careful)}
+                <span>{i18n::kind(card.item.path.kind)}</span>
+                {category.map(|c| view! { <span>{c}</span> })}
+                {move || show_library.get().then(|| library_of(&card))}
+            </p>
+        </div>
+    }
+}
+
+/// The headings that go over [`ItemTableRow`].
+pub fn item_columns() -> Vec<String> {
+    [
+        "library.column_title",
+        "library.column_kind",
+        "library.column_category",
+        "library.column_library",
+        "library.column_level",
+        "library.column_used",
+        "library.column_updated",
+        "common.favorite",
+    ]
+    .map(t)
+    .into()
+}
+
+#[component]
+pub fn ItemTableRow(card: Card) -> impl IntoView {
+    let careful = careful_id(&card);
+    view! {
+        <tr class="item-table-row">
+            <td class="cell-title">
+                <span class="cell-box">
+                    <span class="item-icon">
+                        <Glyph icon=of_kind(card.item.path.kind) />
+                    </span>
+                    // Outside of the title, which is cut when it is long.
+                    <span class="item-head">
+                        <span class="item-title">
+                            <CoverLink card=card.clone() current=false careful=careful.clone() />
+                        </span>
+                        {marks(&card, careful)}
+                    </span>
+                </span>
+            </td>
+            <td>{i18n::kind(card.item.path.kind)}</td>
+            <td>{card.category.as_deref().map(i18n::category)}</td>
+            <td>{library_of(&card)}</td>
+            <td>{card.level.map(i18n::level)}</td>
+            <td class="cell-number">{i18n::number(card.used)}</td>
+            <td class="cell-date">{i18n::date(card.updated_at)}</td>
+            <td>{star(&card)}</td>
+        </tr>
+    }
+}

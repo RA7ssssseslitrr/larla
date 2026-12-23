@@ -1,0 +1,53 @@
+/* src/screens/home/ */
+
+.home .page-column { gap: var(--s6); padding-top: clamp(1rem, 7vh, 4.5rem); }
+.home-title { font-size: var(--t-title); font-weight: 700; }
+
+.wish { display: grid; gap: var(--s3); }
+.wish h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; }
+.wish-field { position: relative; }
+.wish-field .icon { position: absolute; inset-inline-start: 1rem; top: 50%; translate: 0 -50%; color: var(--muted); }
+.wish-field input {
+  width: 100%;
+  height: 3.25rem;
+  padding-inline: 2.85rem 1rem;
+  border: 1px solid var(--field-line);
+  border-radius: var(--r-l);
+  background: var(--surface);
+  font-size: 1.0625rem;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.wish-field input:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
+.examples { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; padding-inline-start: 0.25rem; color: var(--muted); }
+
+.home-block { display: grid; gap: var(--s3); min-width: 0; }
+.see-all { font-size: var(--t-small); }
+
+.category-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: var(--s2); }
+.category { height: 100%; display: flex; align-items: center; gap: 0.65rem; min-height: calc(var(--control) + 0.6rem); padding: 0.3rem 0.85rem; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); }
+.category:hover { background: linear-gradient(var(--hover), var(--hover)), var(--surface); }
+.category .icon { color: var(--accent-text); }
+.category-name { flex: 1; min-width: 0; }
+
+.tip { display: flex; gap: 0.7rem; color: var(--muted); }
+.tip .icon { margin-top: 0.05rem; }
+.tip p { max-width: 38rem; text-wrap: pretty; }
+
+/* What happened while nobody looked: one box, however many there are. */
+.happened { display: grid; gap: var(--s2); min-width: 0; }
+.happened-line { display: flex; align-items: flex-start; gap: var(--s3); padding: var(--s3) var(--s2) var(--s3) var(--s4); }
+.happened-line + .happened-line { border-top: 1px solid var(--line); }
+.happened-line > .icon { flex: none; margin-top: 0.05rem; color: var(--accent-text); }
+.happened-text { flex: 1; min-width: 0; display: grid; justify-items: start; gap: 0.2rem; }
+.happened-text h3 { font-size: inherit; font-weight: 600; overflow-wrap: anywhere; }
+.happened-text p { color: var(--muted); text-wrap: pretty; }
+.happened-files { display: grid; gap: 0.15rem; max-height: 10rem; overflow-y: auto; font-size: var(--t-small); overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+/* Its text is in line with the title, and not its box. */
+.happened-line .got-it { flex: none; margin-top: -0.35rem; color: var(--muted); }
+.happened-line .got-it:hover, .happened > .group-head .btn:hover { color: var(--text); }
+/* One under the other: «Got it» and «Got it, all». */
+.happened > .group-head { padding-inline-end: calc(var(--s2) + 1px); }
+.happened > .group-head .btn { color: var(--muted); }
+/* «See 3 more», below the notices and below what is half written. */
+.home-more { justify-self: start; margin-inline-start: 0.25rem; }

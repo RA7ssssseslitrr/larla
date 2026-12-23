@@ -1,0 +1,31 @@
+[package]
+name = "library-forge"
+description = "GitHub over HTTPS: signing in, shared repositories, people, proposals and importing from public repositories."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# A pretend GitHub on this computer and the only way to send the client to another address. Never in a release.
+testing = []
+
+[dependencies]
+library-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+url.workspace = true
+zeroize.workspace = true
+# `platform-verifier` and `win-system-proxy`: companies that inspect their traffic install their certificate and their
+# proxy in the system, and the program has to work there too.
+ureq = { workspace = true, features = ["platform-verifier", "socks-proxy", "win-system-proxy"] }
+
+[dev-dependencies]
+library-forge = { path = ".", features = ["testing"] }
+log = { version = "0.4", features = ["std"] }

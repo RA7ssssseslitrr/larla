@@ -1,0 +1,65 @@
+/* Sizes, letters and corners. The colours come from src/theme.rs, already checked for contrast. */
+
+:root {
+  --font-system: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Noto Sans", "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Noto Sans Mono", "DejaVu Sans Mono", "BIZ UDGothic",
+    "Noto Sans Mono CJK JP", monospace;
+  --font: var(--font-system);
+
+  /* Small, base, reading, headings and the title of a page. */
+  --t-small: 0.8125rem;
+  --t-base: 0.875rem;
+  --t-read: 1.0625rem;
+  --t-head: 1.0625rem;
+  --t-title: 1.625rem;
+
+  /* `--d` is how close things are; everything that breathes is multiplied by it. */
+  --d: 1;
+  --s1: calc(0.25rem * var(--d));
+  --s2: calc(0.5rem * var(--d));
+  --s3: calc(0.75rem * var(--d));
+  --s4: calc(1rem * var(--d));
+  --s5: calc(1.5rem * var(--d));
+  --s6: calc(2.25rem * var(--d));
+  --control: calc(1.6rem + 0.4rem * var(--d));
+
+  --r-s: 6px;
+  --r-m: 9px;
+  --r-l: 14px;
+
+  --shadow-low: 0 1px 2px rgb(0 0 0 / 0.05);
+  --shadow-high: 0 12px 40px rgb(0 0 0 / 0.18), 0 2px 8px rgb(0 0 0 / 0.08);
+  --quick: 0.14s;
+
+  color-scheme: light;
+  font-size: var(--text-size, 100%);
+}
+
+:root[data-mode="dark"] {
+  --shadow-low: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-high: 0 16px 48px rgb(0 0 0 / 0.55), 0 2px 8px rgb(0 0 0 / 0.4);
+  color-scheme: dark;
+}
+
+:root[data-density="compact"] { --d: 0.72; }
+:root[data-density="roomy"] { --d: 1.28; }
+
+:root[data-corners="square"] { --r-s: 2px; --r-m: 3px; --r-l: 4px; }
+:root[data-corners="round"] { --r-s: 10px; --r-m: 15px; --r-l: 22px; }
+
+/* The classes draw the samples of the settings, each with its letter. */
+.font-system { --font: var(--font-system); }
+:root[data-font="rounded"], .font-rounded {
+  --font: ui-rounded, "SF Pro Rounded", Nunito, Quicksand, "Varela Round", "Hiragino Maru Gothic ProN", "BIZ UDPGothic",
+    var(--font-system);
+}
+:root[data-font="serif"], .font-serif {
+  --font: ui-serif, "New York", "Iowan Old Style", "Sitka Text", Charter, Cambria, "Noto Serif", "Liberation Serif",
+    "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
+}
+:root[data-font="mono"], .font-mono { --font: var(--font-mono); }
+:root[data-font="legible"], .font-legible {
+  --font: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", Verdana, "DejaVu Sans", "BIZ UDPGothic", "Hiragino Sans",
+    Meiryo, "Noto Sans CJK JP", sans-serif;
+}

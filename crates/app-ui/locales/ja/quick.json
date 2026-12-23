@@ -1,0 +1,17 @@
+{
+  "placeholder": "何が必要ですか？",
+  "palette_placeholder": "文章・ページ・設定を検索",
+  "results": "検索結果",
+  "part_items": "文章",
+  "part_places": "移動",
+  "words_deleted": "ゴミ箱 ごみ箱 復元 元に戻す 消した",
+  "words_settings": "環境設定 オプション",
+  "hint_copy": "コピー",
+  "hint_copy_anyway": "このままコピー",
+  "hint_fill": "記入",
+  "hint_open": "開く",
+  "serious": "重要な注意があります。使う前に、開いて読んでください。",
+  "gaps": {
+    "other": "空欄{n}"
+  }
+}

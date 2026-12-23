@@ -1,0 +1,42 @@
+[package]
+name = "app-service"
+description = "Does each order of app-shared: the rules between the screens, the libraries and GitHub."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+app-shared.workspace = true
+library-core.workspace = true
+library-store.workspace = true
+library-forge.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+unicode-normalization.workspace = true
+age.workspace = true
+base64.workspace = true
+dirs.workspace = true
+getrandom.workspace = true
+image.workspace = true
+jsonc-parser.workspace = true
+keyring.workspace = true
+library-mcp.workspace = true
+toml_edit.workspace = true
+zip.workspace = true
+
+[build-dependencies]
+library-core.workspace = true
+sha2.workspace = true
+zip.workspace = true
+
+[dev-dependencies]
+git2.workspace = true
+library-forge = { workspace = true, features = ["testing"] }
+tempfile.workspace = true

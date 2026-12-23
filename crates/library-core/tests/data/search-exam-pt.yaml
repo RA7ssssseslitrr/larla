@@ -1,0 +1,63 @@
+# Search exam in Brazilian Portuguese, written like the Japanese one: before looking at any result.
+items:
+  - {slug: acta-reunion, title: Escrever a ata de uma reunião, description: "Prepara uma ata formal com participantes, assuntos, decisões, responsáveis e prazos.", searches: [ata de reunião de condomínio], tags: [reunioes, trabalho]}
+  - {slug: resumir-reunion, title: Resumir uma reunião, description: Transforma a transcrição ou as anotações em pontos principais e próximos passos., searches: [], tags: [reunioes, resumo]}
+  - {slug: responder-cliente-enfadado, title: Responder a um cliente irritado, description: Escreve uma resposta calma e educada que oferece uma solução., searches: [cliente bravo no whatsapp], tags: [clientes, email]}
+  - {slug: email-decir-no, title: Dizer não por email sem criar problema, description: Recusa um pedido com educação e explica o motivo., searches: [recusar um convite], tags: [email, trabalho]}
+  - {slug: email-seguimiento, title: Cobrar uma resposta por email, description: Lembra a pessoa que ainda não respondeu sem parecer chato., searches: [], tags: [email]}
+  - {slug: disculpa-escrita, title: Pedir desculpas por escrito, description: Reconhece o erro sem dar justificativas e propõe como consertar., searches: [mensagem de perdão], tags: [mensagens]}
+  - {slug: mejorar-curriculum, title: Melhorar o seu currículo, description: Reescreve a sua experiência para a vaga que você quer., searches: [cv sem experiência], tags: [emprego, carreira]}
+  - {slug: ensayar-entrevista, title: Treinar para uma entrevista de emprego, description: A IA faz o papel de recrutador e comenta as suas respostas., searches: [], tags: [emprego, entrevista]}
+  - {slug: negociar-aumento, title: Preparar o pedido de aumento, description: Organiza os argumentos para falar com a chefia sobre o seu salário., searches: [ganhar mais no trabalho], tags: [salario, negociacao]}
+  - {slug: decidir-prioridades, title: Decidir o que fazer primeiro, description: Coloca as tarefas em ordem quando tudo parece urgente., searches: [], tags: [produtividade]}
+  - {slug: corregir-ortografia, title: Corrigir ortografia e gramática, description: Conserta os erros do texto sem mudar o seu jeito de escrever., searches: [revisar a vírgula e os acentos], tags: [escrita, revisao]}
+  - {slug: acortar-texto, title: Encurtar um texto sem perder o principal, description: Deixa só o essencial no tamanho que você precisa., searches: [], tags: [escrita]}
+  - {slug: discurso-celebracion, title: Preparar um discurso para uma festa, description: "Um texto curto e emocionante para casamento, formatura ou despedida.", searches: [discurso de padrinho], tags: [festas]}
+  - {slug: mensaje-pesame, title: Escrever uma mensagem de condolências, description: Palavras simples e sinceras para quem perdeu alguém., searches: [meus sentimentos], tags: [mensagens]}
+  - {slug: organizar-cumpleanos, title: Organizar uma festa de aniversário, description: "Lista de convidados, comida, brincadeiras e horários dentro do seu orçamento.", searches: [], tags: [festas, familia]}
+  - {slug: planificar-viaje, title: Planejar uma viagem dia a dia, description: Monta o roteiro com passeios e deslocamentos que cabem no seu tempo., searches: [roteiro de três dias], tags: [viagens]}
+  - {slug: recetas-con-lo-que-tengo, title: Receitas com o que tem na geladeira, description: Sugere pratos rápidos para não desperdiçar comida., searches: [aproveitar sobras], tags: [cozinha]}
+  - {slug: presupuesto-mensual, title: Montar o orçamento do mês, description: Organiza o que entra e o que sai e mostra quanto dá para guardar., searches: [planilha de gastos de casa], tags: [dinheiro]}
+  - {slug: plan-salir-de-deudas, title: Plano para sair das dívidas, description: Coloca as contas em ordem e calcula quando você termina de pagar., searches: [nome sujo no serasa], tags: [dinheiro, dividas]}
+  - {slug: rutina-dormir-mejor, title: Rotina para dormir melhor, description: Pequenas mudanças à noite para pegar no sono mais rápido., searches: [], tags: [saude, sono]}
+  - {slug: explicar-error, title: Entender uma mensagem de erro, description: Explica em palavras simples o que o programa está reclamando e como consertar., searches: [tela azul], tags: [programacao]}
+  - {slug: formula-hoja-calculo, title: Achar a fórmula do Excel de que você precisa, description: "Você conta o que quer calcular e recebe a fórmula pronta, com a explicação.", searches: [procv], tags: [excel, planilhas]}
+  - {slug: ideas-publicaciones, title: Ideias de posts para o seu negócio, description: Um mês de assuntos para as suas redes sociais., searches: [o que postar no instagram], tags: [marketing]}
+  - {slug: nombre-negocio, title: Achar um nome para o seu negócio, description: Sugere nomes fáceis de lembrar e explica cada um., searches: [], tags: [marketing, marca]}
+  - {slug: restaurar-foto-antigua, title: Restaurar uma foto antiga da família, description: "Tira riscos e manchas e, se você quiser, coloca cor.", searches: [colorir foto preto e branco], tags: [fotos]}
+  - {slug: transcribir-audio-local, title: Transcrever áudio no seu computador, description: Passa gravações para texto sem mandar nada para a internet., searches: [], tags: [ia-local, audio]}
+  - {slug: privacidad-datos-ia, title: Proteger os meus dados em cada IA, description: Mostra onde desligar o uso das suas conversas para treinamento., searches: [], tags: [privacidade]}
+  - {slug: tutor-personal, title: Professor particular de qualquer matéria, description: Um assistente que ensina com perguntas em vez de dar a resposta., searches: [aula de matemática], tags: [estudo]}
+  - {slug: preparar-examen, title: Plano de última hora para a prova, description: Separa o que mais cai e o que dá tempo de revisar., searches: [], tags: [estudo, provas]}
+  - {slug: contrato-aluguel, title: Revisor de contratos de aluguel, description: Aponta as cláusulas perigosas antes de você assinar., searches: [multa por sair antes do apartamento], tags: [moradia, contratos]}
+queries:
+  - {id: pt01, query: preciso fazer a ata da reunião de ontem, expected: [acta-reunion]}
+  - {id: pt02, query: um cliente furioso reclamou da entrega, expected: [responder-cliente-enfadado]}
+  - {id: pt03, query: como recusar um convite sem ofender, expected: [email-decir-no]}
+  - {id: pt04, query: mandei a proposta e ninguém respondeu, expected: [email-seguimiento]}
+  - {id: pt05, query: quero pedir desculpa pra minha namorada, expected: [disculpa-escrita]}
+  - {id: pt06, query: arrumar meu curriculo, expected: [mejorar-curriculum]}
+  - {id: pt07, query: tenho uma entrevista amanhã e tô nervoso, expected: [ensayar-entrevista]}
+  - {id: pt08, query: pedir aumento de salário pro chefe, expected: [negociar-aumento]}
+  - {id: pt09, query: tenho um monte de tarefa e não sei por onde começar, expected: [decidir-prioridades]}
+  - {id: pt10, query: corrije os erros de portugues do meu texto, expected: [corregir-ortografia]}
+  - {id: pt11, query: meu texto ficou grande demais preciso encurtar, expected: [acortar-texto]}
+  - {id: pt12, query: discurso pro casamento da minha irmã, expected: [discurso-celebracion]}
+  - {id: pt13, query: o pai do meu amigo morreu o que eu escrevo, expected: [mensaje-pesame]}
+  - {id: pt14, query: festa de aniversario do meu filho de 5 anos, expected: [organizar-cumpleanos]}
+  - {id: pt15, query: roteiro de viagem pra bahia, expected: [planificar-viaje]}
+  - {id: pt16, query: o que cozinhar com sobras, expected: [recetas-con-lo-que-tengo]}
+  - {id: pt17, query: controlar os gastos do mês, expected: [presupuesto-mensual]}
+  - {id: pt18, query: to devendo no cartao como saio dessa divida, expected: [plan-salir-de-deudas]}
+  - {id: pt19, query: não consigo dormir de noite, expected: [rutina-dormir-mejor]}
+  - {id: pt20, query: apareceu um erro estranho no meu programa, expected: [explicar-error]}
+  - {id: pt21, query: formula de excel para somar com condição, expected: [formula-hoja-calculo]}
+  - {id: pt22, query: ideia de post pra minha loja, expected: [ideas-publicaciones]}
+  - {id: pt23, query: nome pra minha hamburgueria, expected: [nombre-negocio]}
+  - {id: pt24, query: consertar foto velha rasgada da minha avó, expected: [restaurar-foto-antigua]}
+  - {id: pt25, query: passar audio pra texto, expected: [transcribir-audio-local]}
+  - {id: pt26, query: não quero que a ia use minhas conversas, expected: [privacidad-datos-ia]}
+  - {id: pt27, query: alguém pra me ensinar matemática, expected: [tutor-personal]}
+  - {id: pt28, query: prova amanhã e não estudei nada, expected: [preparar-examen]}
+  - {id: pt29, query: contrato do apartamento que vou alugar, expected: [contrato-aluguel]}
+  - {id: pt30, query: resumo da reuniao, expected: [resumir-reunion]}

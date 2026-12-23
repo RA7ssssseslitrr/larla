@@ -1,0 +1,27 @@
+The program is made with the work of many people. These are the licenses of what it carries inside.
+
+Its icon, its drawings and its pictures were made for it, and it brings no fonts. The texts of the community library are
+CC BY 4.0: see LICENSE-CONTENT.
+
+The window is drawn by the web engine of each system, which is not part of the program:
+
+- The one for Windows has the loader of WebView2, of Microsoft: https://www.nuget.org/packages/Microsoft.Web.WebView2
+  Its license is the last one.
+- The ones for Linux have the piece of Tauri for sound and video, which is MIT:
+  https://github.com/tauri-apps/tauri-gstreamer-plugin
+
+At the end there are those of what the crates bring from other places: libgit2, which is GPL-2.0 with an exception that
+lets any program link it; OpenSSL, which the program for Windows does not have; zlib; AWS-LC; the standard library of
+Rust; and the loader of WebView2.
+
+{{#each licenses}}
+================================================================================
+{{{name}}}
+
+{{#each used_by}}
+  {{{crate.name}}} {{{crate.version}}}{{#if crate.repository}}  {{{crate.repository}}}{{/if}}
+{{/each}}
+
+{{{text}}}
+
+{{/each}}

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Larla",
+  "mainBinaryName": "larla",
+  "identifier": "app.larla.desktop",
+  "build": {
+    "frontendDist": "../app-ui/dist",
+    "beforeBuildCommand": { "script": "trunk build --release", "cwd": "../app-ui" }
+  },
+  "app": {
+    "windows": [],
+    "withGlobalTauri": false,
+    "security": {
+      "capabilities": ["main", "quick"],
+      "freezePrototype": true,
+      "csp": {
+        "default-src": "'none'",
+        "script-src": "'self' 'wasm-unsafe-eval'",
+        "style-src": "'self'",
+        "img-src": "'self' data:",
+        "font-src": "'self'",
+        "connect-src": "'self' ipc: http://ipc.localhost",
+        "base-uri": "'none'",
+        "form-action": "'none'",
+        "frame-ancestors": "'none'"
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "app", "dmg", "deb", "rpm"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.png", "icons/icon.icns", "icons/icon.ico"],
+    "category": "Productivity",
+    "publisher": "Larla contributors",
+    "copyright": "Copyright (c) 2026 Larla contributors",
+    "license": "MIT",
+    "homepage": "https://github.com/RA7ssssseslitrr/larla",
+    "shortDescription": "Your prompts, skills, agents and guides, on your computer",
+    "longDescription": "Keep your prompts, skills, agents, processes and guides as plain files on your own computer. Search them, copy them with one shortcut from any program, and share a library with a team or with everybody only when you decide to.",
+    "resources": {
+      "../../LICENSE": "LICENSE",
+      "../../LICENSE-CONTENT": "LICENSE-CONTENT",
+      "THIRD-PARTY-LICENSES.txt": "THIRD-PARTY-LICENSES.txt"
+    },
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true },
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "languages": ["English", "Spanish", "PortugueseBR", "Japanese"],
+        "displayLanguageSelector": false
+      }
+    },
+    "macOS": { "minimumSystemVersion": "11.0", "signingIdentity": "-" },
+    "linux": {
+      "deb": { "section": "utils", "depends": ["libayatana-appindicator3-1"] },
+      "rpm": { "recommends": ["libappindicator-gtk3"] }
+    }
+  }
+}

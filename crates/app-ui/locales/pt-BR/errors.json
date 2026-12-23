@@ -1,0 +1,140 @@
+{
+  "cannot_start": "Não foi possível abrir o programa",
+  "bad_request": "O programa pediu algo que não pode fazer. Feche-o e abra de novo.",
+  "not_allowed": "Isso não pode ser feito aqui.",
+  "not_found": "Não está mais aqui. Talvez tenha sido apagado ou mudado de nome.",
+  "already_exists": "Já existe um com esse nome. Escolha outro.",
+  "invalid": "Falta algo ou há algo errado. Revise o que você escreveu.",
+  "secret_found": "Há uma chave secreta no texto, então ele não saiu do seu computador. Remova-a e tente de novo.",
+  "changed_meanwhile": "Alguém o alterou enquanto estava aberto. Abra de novo para ver como está agora.",
+  "read_only_library": "Esta biblioteca é só para leitura. Faça a sua versão e altere essa.",
+  "offline": "Você está trabalhando sem conexão, e isto precisa de internet. Dá para mudar em Configurações, Privacidade.",
+  "no_connection": "Não há conexão com a internet. As suas mudanças estão a salvo neste computador.",
+  "remote_failed": "O outro site não respondeu como esperado. Tente daqui a pouco.",
+  "not_signed_in": "Entre na sua conta para fazer isso.",
+  "sign_in_again": "A sua sessão expirou. Entre de novo na sua conta.",
+  "no_access": "A sua conta não tem acesso. Peça um convite ao dono.",
+  "rate_limited": "Tentativas demais em seguida. Espere alguns minutos.",
+  "bad_address": "Esse endereço não funciona aqui. Copie-o inteiro do navegador.",
+  "bad_library": "O que há ali não é uma biblioteca que este programa saiba ler.",
+  "too_big": "É grande demais para este programa. Tente com algo menor.",
+  "wrong_password": "A senha não está certa.",
+  "no_keychain": "O seu sistema não tem onde guardar a sessão com segurança, então você terá que entrar sempre que abrir o programa.",
+  "disk_failed": "O disco não deixou ler ou salvar. Veja se há espaço livre e se a pasta continua lá.",
+  "go_sign_in": "Entrar na sua conta",
+  "go_online": "Voltar a conectar",
+  "online_again": "O programa voltou a usar a internet",
+  "left_open": "Abrir a página para apagar",
+  "left_how": "Lá, clique na lixeira ao lado do nome que começa com “proposal”.",
+  "left_copy": "Copiar o endereço",
+  "left_library": "A biblioteca não terminou de ser compartilhada e não dá para saber se chegou. Abra em “Bibliotecas” para tentar de novo.",
+  "unsupported": "Este computador não consegue fazer isso.",
+  "internal": "Algo deu errado dentro do programa. Tente de novo.",
+  "folder": "A pasta dela foi movida ou apagada, está danificada ou não dá para gravar nela.",
+  "go_update": "Atualizar o {app}",
+  "offline_title": "Você está trabalhando sem conexão",
+  "field": {
+    "title": "Escreva um título, com no máximo 200 letras.",
+    "name": "Escreva um nome, com no máximo 100 letras.",
+    "url": "Escreva o endereço inteiro, começando por https://",
+    "login": "Escreva o nome da conta que você quer convidar.",
+    "token": "Essa chave não funciona. Copie-a inteira.",
+    "password": "Escreva uma senha. São necessárias 10 letras ou mais.",
+    "repo_name": "No nome curto, use só letras, números e hifens.",
+    "body": "O texto é longo demais. Divida em dois.",
+    "details": "Os detalhes ocupam espaço demais. Encurte ou tire algum.",
+    "country": "Esse país não está na lista. Escolha um dela.",
+    "link": "Escreva o endereço completo, começando com https://",
+    "permissions": "Confira as permissões: há uma repetida, ou a explicação ou as páginas dela não estão certas.",
+    "description": "A descrição é longa demais. Deixe com no máximo 500 letras.",
+    "items": "Uma coleção só aceita textos da sua biblioteca, e no máximo 2000. Tire os que sobram.",
+    "entries": "Escolha pelo menos um texto para trazer.",
+    "role": "Em uma biblioteca guardada em uma conta pessoal, todas as pessoas convidadas podem alterar. Convide assim, ou guarde em uma organização.",
+    "repository": "No nome curto, use só letras, números e hifens.",
+    "organization": "Essa organização não é uma das suas. Escolha uma da lista, ou a sua conta.",
+    "ai": "Suas IAs só podem escrever em uma biblioteca que esteja só neste computador. Escolha outra.",
+    "theme": "Isso não é um tema deste programa. Escolha um arquivo salvo por aqui.",
+    "picture": "Não dá para abrir esse arquivo como imagem. Tente uma foto em JPG ou PNG.",
+    "shortcuts": {
+      "quick_window": "Essas teclas não funcionam aqui. Escolha outras."
+    }
+  },
+  "why": {
+    "not_allowed": {
+      "trust": "É de uma biblioteca em que você ainda não disse que confia. Abra, veja o que ela tem e diga isso lá.",
+      "by_ai": "Uma IA escreveu este texto e ninguém olhou ainda. Abra, leia inteiro e diga que está certo.",
+      "now_public": "Esta biblioteca era privada e agora qualquer pessoa pode ver, então nada foi enviado. Atualize e o programa vai perguntar antes de continuar.",
+      "now_organization": "Agora toda a organização pode ver esta biblioteca, e não só as pessoas convidadas, então nada foi enviado. Atualize e o programa vai perguntar antes de continuar.",
+      "another_library": "Nesse endereço agora há outra biblioteca, não a que você conhecia, então nada foi enviado. Atualize e o programa vai perguntar o que fazer.",
+      "site": "Esta biblioteca está em um site que o programa não conhece, então ele não se conectou. Continue só se souber de quem é.",
+      "no_proposals": "Esta biblioteca não aceita propostas: quem cuida dela desativou. Nada foi enviado. Você pode exportar o seu texto e mandar para essa pessoa.",
+      "no_copies": "Esta organização não deixa enviar propostas para as bibliotecas privadas dela. Nada foi enviado. Peça a quem cuida dela que permita as cópias no GitHub, ou que deixe você alterar a biblioteca.",
+      "other_files": "Também muda arquivos que não aparecem aqui, então não dá para aceitar pelo programa. Veja no navegador e aceite por lá.",
+      "proposal": "Não dá para aceitar por aqui: a biblioteca mudou desde o envio, ou falta algum passo por lá. Abra no navegador para ver qual."
+    },
+    "no_access": {
+      "token": "Faltam permissões a essa chave. Crie outra deixando as caixas como vêm.",
+      "permission": "Você entrou na conta só para enviar propostas, e isto também precisa da permissão para compartilhar. Adicione em “Sua conta”.",
+      "organization": "Essa organização ainda não aceitou este programa. Peça a quem cuida dela que permita, ou use a sua conta.",
+      "public": "Esse lugar é privado, e só dá para trazer textos dos públicos. Se for uma biblioteca compartilhada com você, adicione em Bibliotecas.",
+      "library": "Ou o endereço está errado, ou ainda não convidaram você. Confira com quem enviou.",
+      "shut": "Você não consegue abrir a compartilhada: ou ela foi apagada, ou você não está entre as pessoas que podem vê-la agora. Pergunte a quem cuida dela. O que você tem aqui fica.",
+      "elsewhere": "Ou o endereço está errado, ou ela não é pública. Fora do GitHub só dá para abrir bibliotecas que qualquer pessoa pode ver."
+    },
+    "already_exists": {
+      "repo_name": "Já existe algo com esse nome ali. Escolha outro.",
+      "url": "Você já tem esta biblioteca.",
+      "proposal": "Essa biblioteca já tem este texto exatamente assim, então não há nada para enviar.",
+      "shortcuts": {
+        "quick_window": "Outro programa já usa essas teclas. Escolha outras."
+      }
+    },
+    "not_found": {
+      "original": "O original não está agora nessa biblioteca. Adicione o seu como outro separado.",
+      "login": "Não há nenhuma conta com esse nome. Veja se está escrito certo.",
+      "library": "Não encontramos a compartilhada no GitHub: o mais provável é que tenha sido apagada. Aqui você tem tudo. Na página da biblioteca, em “Mais opções”, você pode deixá-la só neste computador e compartilhar de novo.",
+      "invitation": "Esse convite não existe mais: talvez tenha sido retirado. Peça outro. Se você já tinha aceitado, abra a biblioteca com o link dela."
+    },
+    "changed_meanwhile": {
+      "config_file": "Esse programa de IA estava mudando os próprios ajustes nesse momento, então nada foi alterado. Tente de novo.",
+      "sync": "Outras pessoas estão enviando mudanças agora mesmo. Tente daqui a um minuto.",
+      "text": "Mudou enquanto você olhava, então não foi instalado. Leia de novo."
+    },
+    "bad_address": {
+      "link": "Esse link não pode ser aberto: o endereço está errado ou não é confiável."
+    },
+    "unsupported": {
+      "config_file": "Não foi possível entender os ajustes desse programa de IA, então nada foi mudado. Você pode adicionar o texto à mão.",
+      "running": {
+        "open_at_login": "Seu sistema não deixou mudar se o programa abre ao ligar o computador. Continua como estava.",
+        "keep_in_background": "Seu sistema não tem lugar para o ícone, então o programa fecha junto com a janela."
+      }
+    },
+    "secret_found": {
+      "message": "Há uma chave secreta na mensagem, então nada foi enviado. Apague e envie de novo.",
+      "repo_name": "Há uma chave secreta no nome curto, então nada foi enviado. Escreva outro nome.",
+      "file_name": "Há uma chave secreta no nome de um arquivo, então nada saiu do seu computador. Mude esse nome e tente de novo."
+    },
+    "too_big": {
+      "message": "A mensagem é longa demais. Encurte e envie de novo.",
+      "library": "É grande demais: uma biblioteca compartilhada pode ocupar no máximo 200 MB. Nada mudou aqui."
+    },
+    "remote_failed": {
+      "left_behind": "Não foi possível terminar o envio, e uma cópia do seu texto pode ter ficado no GitHub, onde outras pessoas podem ver. Abra a página e apague.",
+      "certificate": "Não foi possível verificar se esse site é o verdadeiro, por isso o programa não entrou. Costuma acontecer quando a data ou a hora deste computador estão erradas: acerte e tente de novo."
+    },
+    "no_connection": {
+      "time": "O outro site está lento demais e a operação foi interrompida. Suas mudanças estão a salvo neste computador. Tente mais tarde.",
+      "certificate": "Não foi possível verificar se esse site é o verdadeiro, por isso o programa não entrou. Costuma acontecer quando a data ou a hora deste computador estão erradas: acerte e tente de novo."
+    },
+    "disk_failed": {
+      "offline": "Você já está sem conexão, mas não foi possível salvar: na próxima vez que abrir o programa, ele vai se conectar de novo. Veja se há espaço no disco."
+    },
+    "internal": {
+      "offline": "Você já está sem conexão, mas não foi possível salvar: na próxima vez que abrir o programa, ele vai se conectar de novo. Ative outra vez nessa hora."
+    },
+    "bad_library": {
+      "newer": "Ela foi feita com uma versão mais nova deste programa. Atualize-o e tente de novo."
+    }
+  }
+}

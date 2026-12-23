@@ -1,0 +1,118 @@
+{
+  "title": "Import texts",
+  "text": "Bring them from your computer or from the internet. You will see what is there before anything is saved.",
+  "expired": "Some time has passed and the program no longer remembers what it found. Choose it again.",
+  "computer": "From your computer",
+  "understood": "It understands prompts from other programs, such as Copilot or Claude Code, Claude skills, and libraries saved with this program, without their collections.",
+  "files": "Choose files",
+  "files_text": "With .md, .txt or .zip at the end. Also a library that somebody gave you.",
+  "folder": "Choose a folder",
+  "folder_text": "The folders inside it are looked at too.",
+  "internet": "From the internet",
+  "address": "GitHub address",
+  "address_help": "Of a public project, folder or file. Copy it from your browser.",
+  "look": "See what is there",
+  "looking": "Looking at what is there…",
+  "offline": "You are working offline: for now you can only bring texts from your computer.",
+  "offline_change": "Change it in Settings",
+  "library": "Save them in",
+  "library_shared": "This library is shared: the others will also see what you bring.",
+  "bad_address": "That address does not work here. It has to be from GitHub, like https://github.com/name/project",
+  "not_there": "There is nothing there, or it is not public. Check the address in your browser.",
+  "private": "That is private, and only public texts can be brought from here. If you were invited, open it in Libraries.",
+  "too_big": "There is too much to bring at once. Try a smaller folder.",
+  "not_understood": "It could not be read. If it is a library of this program, ask for it to be saved again.",
+  "nothing": "There are no texts to bring",
+  "nothing_from": "Looked in {from}",
+  "again": "Choose something else",
+  "found": {
+    "one": "1 text found",
+    "other": "{n} texts found"
+  },
+  "found_from": "In {from}. Nothing has been saved yet.",
+  "dangerous": {
+    "one": "1 text may be dangerous",
+    "other": "{n} texts may be dangerous"
+  },
+  "dangerous_text": "An AI does what it is told. Read the whole text before you tick it.",
+  "more": {
+    "one": "There is 1 more that was not looked at",
+    "other": "There are {n} more that were not looked at"
+  },
+  "more_text": "They are too many for one time. Bring them in parts, folder by folder.",
+  "more_text_chosen": "They are too many for one time. Bring these and choose the same thing again: the rest will come up.",
+  "collections": {
+    "one": "It has 1 collection, and it is not brought",
+    "other": "It has {n} collections, and they are not brought"
+  },
+  "collections_text": "The texts do come. You can put them together again in Collections.",
+  "one_wrong": "One of the texts cannot be saved, so none was saved. The details say which one: untick it and try again.",
+  "none_chosen": "Tick what you want to bring.",
+  "chosen": {
+    "one": "1 chosen, for “{library}”",
+    "other": "{n} chosen, for “{library}”"
+  },
+  "bring": {
+    "one": "Bring 1 text",
+    "other": "Bring {n} texts"
+  },
+  "bring_none": "Bring",
+  "license": "The page shares them under the {license} license. Each text keeps it, or its own if it has another one, and the page it comes from.",
+  "license_unknown": "The page does not say under which license they are shared: ask their author before giving them to others. Each text keeps where it comes from.",
+  "author_kept": "If a text says who wrote it and under which license, that is kept.",
+  "choose": "Choose what to bring",
+  "all": "All",
+  "all_safe": "All but the dangerous ones",
+  "none": "None",
+  "search": "Search in the list",
+  "search_nothing": "None of them has those words.",
+  "show_more": {
+    "one": "Show 1 more",
+    "other": "Show more ({n} left)"
+  },
+  "read": "Read “{title}”",
+  "have": "You already have it",
+  "cannot": "It cannot be saved like this",
+  "more_findings": {
+    "one": "And 1 more warning.",
+    "other": "And {n} more warnings."
+  },
+  "skipped": {
+    "one": "1 file was left out",
+    "other": "{n} files were left out"
+  },
+  "by": "By {author}",
+  "its_license": "License: {license}",
+  "its_license_unknown": "License: it does not say. If it is not yours, ask its author before giving it to others.",
+  "its_text": "Its text",
+  "tick": "Tick it to bring it",
+  "untick": "Untick it",
+  "done": {
+    "one": "You have 1 more text",
+    "other": "You have {n} more texts"
+  },
+  "done_text": "In “{library}”.",
+  "and_more": {
+    "one": "And 1 more.",
+    "other": "And {n} more."
+  },
+  "open": "Open it",
+  "see": "See “{library}”",
+  "another": "Bring more",
+  "undo": "Undo",
+  "undone": "Undone. If you change your mind, they are in the deleted texts of “{library}”.",
+  "export": {
+    "lang": "Language",
+    "where": "When you choose one, your computer will ask you where to save it.",
+    "text": "Only the text",
+    "text_help": "The same that gets copied, to paste it into any AI.",
+    "file": "The whole file",
+    "file_help": "With its title, author and license, to give it to somebody who uses this program.",
+    "skill": "A skill ready to use",
+    "skill_help": "With its files, in a .zip. It is the form that Claude and other AIs understand.",
+    "read_first": "Read all of it before giving it to an AI: it will do what it says.",
+    "without_files": "Without the files that go with it.",
+    "saved": "Saved here",
+    "saved_at": "Saved in {path}"
+  }
+}

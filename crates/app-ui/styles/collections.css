@@ -1,0 +1,22 @@
+/* src/screens/collections.rs and the sheet that adds to one */
+
+.collection-where { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s4); color: var(--muted); font-size: var(--t-small); }
+.collection-library { display: inline-flex; align-items: center; gap: 0.4rem; min-width: 0; color: inherit; overflow-wrap: anywhere; }
+.collection-library:hover { color: var(--text); text-decoration: underline; }
+.collection-library .library-dot { width: 0.5rem; height: 0.5rem; }
+
+.collection-row { display: flex; align-items: center; gap: var(--s3); min-width: 0; }
+.collection-row .row-text { flex: 1; min-width: 0; padding-block: var(--s1); }
+.collection-link { font-weight: 500; overflow-wrap: anywhere; }
+.collection-link:hover { text-decoration: underline; }
+
+/* A text or a collection with its box, in a sheet. */
+.tick { display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s4); }
+.tick + .tick { border-top: 1px solid var(--line); }
+.tick .check { flex: 1; min-width: 0; }
+.tick .check-text { min-width: 0; overflow-wrap: anywhere; }
+.tick .text-link { flex: none; font-size: var(--t-small); }
+
+.new-collection { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s2); }
+.new-collection .field { flex: 1 1 12rem; min-width: 0; }
+.collection-count { flex: 1; align-self: center; font-size: var(--t-small); }

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "The main window gives orders and hears the changes. Nothing else: no files, no network, no other programs.",
+  "windows": ["main"],
+  "permissions": ["allow-order", "core:event:allow-listen"]
+}

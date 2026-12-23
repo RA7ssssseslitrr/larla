@@ -1,0 +1,98 @@
+/* What every element is before any class. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--t-base);
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  /* It is a program, not a page: only what is worth copying can be selected. */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, fieldset, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+h1, h2, h3, h4 { font-size: inherit; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; margin: 0; }
+button { background: none; border: 0; padding: 0; text-align: inherit; }
+button, a, label, summary, [role="option"] { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+svg { display: block; }
+[hidden] { display: none !important; }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+input[type="search"]::-webkit-search-cancel-button { display: none; }
+
+/* Japanese breaks between phrases, not in the middle of a word, where the browser knows how. */
+:lang(ja) { line-break: strict; overflow-wrap: anywhere; }
+:lang(ja) :is(h1, h2, h3, p, button, label, .row-title, .row-sub, .notice, .hint) { word-break: auto-phrase; }
+
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+:focus:not(:focus-visible) { outline: none; }
+
+* { scrollbar-width: thin; scrollbar-color: var(--field-line) transparent; }
+
+.only-read {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.icon { width: 1.125rem; height: 1.125rem; flex: none; fill: none; stroke: currentColor; }
+.icon.filled { fill: currentColor; }
+.muted { color: var(--muted); }
+.hint { display: block; color: var(--muted); font-size: var(--t-small); }
+
+/* The page can no longer answer: `index.html` and `boot.js`. The program may not have given its colours yet. */
+.broken {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 2rem;
+  border: 0;
+  background: var(--surface, #ffffff);
+  color: var(--text, #1c1e22);
+  text-align: center;
+}
+/* WebKitGTK paints the scrollbars of what is behind over it. */
+[data-broken] body > :not(.broken) { visibility: hidden; }
+.broken > div { display: grid; justify-items: center; gap: 0.6rem; max-width: 34rem; }
+.broken h1 { font-size: var(--t-title); }
+.broken p { color: var(--muted, #5c616b); text-wrap: pretty; }
+.broken button {
+  min-height: 2.625rem;
+  margin-top: 1rem;
+  padding-inline: 1.5rem;
+  border-radius: var(--r-m);
+  background: var(--accent, #1c1e22);
+  color: var(--on-accent, #ffffff);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+[data-motion="less"] *, [data-motion="less"] *::before, [data-motion="less"] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

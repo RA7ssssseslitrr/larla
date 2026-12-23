@@ -1,0 +1,7 @@
+[build]
+target = "index.html"
+dist = "dist"
+# boot.js starts the program: see there why.
+inject_scripts = false
+filehash = false
+no_sri = true

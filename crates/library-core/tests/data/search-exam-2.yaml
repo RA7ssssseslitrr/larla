@@ -1,0 +1,135 @@
+# Search exam 2: written by people who only saw the title and the description of each item. Whoever proposed the synonyms had not seen it.
+# Without `expected`, the library has nothing for it.
+- {id: n001, lang: es, style: situation, query: "el casero no me devuelve la fianza y ya hace dos meses que deje el piso", expected: [reclamar-fianza-alquiler-es]}
+- {id: n002, lang: es, style: typo, query: "me a llegado una multa por ir a 70 donde era 50 se puede recurrir o pago y ya", expected: [recurrir-multa-trafico-es]}
+- {id: n003, lang: es, style: colloquial, query: "vuelo con 5 horas de retraso, me tienen que pagar algo?", expected: [reclamar-vuelo-retrasado-es]}
+- {id: n004, lang: es, style: regional, query: "el dueño no me quiere devolver el depósito del departamento que alquilaba, ¿cómo le reclamo?", expected: [reclamar-deposito-alquiler-ar]}
+- {id: n005, lang: es, style: regional, query: "me llegó un comparendo de fotomulta en Bogotá y el carro lo manejaba otra persona", expected: [recurrir-fotomulta-co]}
+- {id: n006, lang: es, style: situation, query: "murió mi padre y no sabemos qué hay que hacer con la casa y lo del banco", expected: [entender-herencia-es]}
+- {id: n007, lang: en, style: english, query: "my landlord in Spain won't give back my deposit after I moved out", expected: [reclamar-fianza-alquiler-es]}
+- {id: n008, lang: en, style: english, query: "how do I ask a company in Mexico to delete my personal data", expected: [pedir-mis-datos-arco-mx]}
+- {id: n009, lang: es, style: situation, query: "queremos divorciarnos de mutuo acuerdo, qué pasos hay que seguir", expected: []}
+- {id: n010, lang: es, style: typo, query: "no se que subir al instagram de mi peluqueria", expected: [ideas-publicaciones, calendario-contenidos]}
+- {id: n011, lang: es, style: situation, query: "un cliente me ha puesto una estrella en google y me pone a parir, como le contesto", expected: [responder-resenas]}
+- {id: n012, lang: es, style: colloquial, query: "necesito una frase pegadiza para el cartel de mi panadería", expected: [eslogan-negocio]}
+- {id: n013, lang: es, style: regional, query: "voy a abrir una tiendita de ropa y no se me ocurre cómo ponerle", expected: [nombre-negocio]}
+- {id: n014, lang: es, style: regional, query: "texto para vender unos aretes artesanales en mi tienda en línea", expected: [descripcion-producto]}
+- {id: n015, lang: en, style: english, query: "what should I send my customers by email every month for my bakery", expected: [newsletter-clientes]}
+- {id: n016, lang: en, style: english, query: "simple marketing plan for my small cafe with almost no budget", expected: [plan-marketing-sencillo]}
+- {id: n017, lang: es, style: vague, query: "como hago para salir el primero en google con mi web", expected: []}
+- {id: n018, lang: es, style: situation, query: "llevo semanas durmiendo fatal y me despierto a las 4 de la mañana", expected: [rutina-dormir-mejor]}
+- {id: n019, lang: es, style: typo, query: "me han dado los resultados de la analitica y no entiendo nada de lo que pone", expected: [entender-informe-medico]}
+- {id: n020, lang: es, style: situation, query: "mi madre toma 7 pastillas distintas y siempre se le olvida alguna", expected: [organizar-medicacion-familiar]}
+- {id: n021, lang: es, style: vague, query: "que comer esta semana sano y barato", expected: [menu-semanal-saludable]}
+- {id: n022, lang: es, style: regional, query: "estoy re estresada con el laburo y no doy más", expected: [estres-dia-a-dia]}
+- {id: n023, lang: es, style: colloquial, query: "tengo cita con el doctor el jueves y siempre se me olvida lo que le quería preguntar", expected: [preguntas-cita-medico]}
+- {id: n024, lang: en, style: english, query: "I sit at a desk all day and my back hurts, any stretches?", expected: [pausas-trabajo-sentado]}
+- {id: n025, lang: en, style: english, query: "haven't exercised in years, want to start slowly at home", expected: [ejercicio-suave-empezar]}
+- {id: n026, lang: es, style: vague, query: "qué vacunas necesito para viajar a Tailandia", expected: []}
+- {id: n027, lang: es, style: typo, query: "le escribi al proveedor hace una semana y no contesta, como le insisto sin ser pesado", expected: [email-seguimiento]}
+- {id: n028, lang: es, style: situation, query: "me han pedido llevar otro proyecto más y no llego, cómo se lo digo a mi jefa", expected: [email-decir-no]}
+- {id: n029, lang: es, style: colloquial, query: "me voy de vacaciones y quiero dejar puesto el mensaje ese que contesta solo", expected: [aviso-fuera-oficina]}
+- {id: n030, lang: es, style: situation, query: "tengo una entrevista el lunes para cajero en un banco y estoy muy nervioso", expected: [preparar-entrevista-trabajo, ensayar-entrevista]}
+- {id: n031, lang: es, style: vague, query: "como saco el total de ventas por mes en el excel", expected: [formula-hoja-calculo]}
+- {id: n032, lang: es, style: situation, query: "quiero dejarle explicado a la nueva cómo se hacen los pedidos para cuando yo no esté", expected: [manual-proceso-interno]}
+- {id: n033, lang: es, style: regional, query: "un cliente está re caliente porque no le llegó el pedido, qué le contesto", expected: [responder-cliente-enfadado]}
+- {id: n034, lang: en, style: english, query: "help me fix my resume for a marketing job", expected: [mejorar-curriculum]}
+- {id: n035, lang: en, style: english, query: "turn my messy meeting notes into a summary with who does what", expected: [resumir-reunion]}
+- {id: n036, lang: es, style: vague, query: "cuántas horas extra me tienen que pagar este mes, cómo las calculo", expected: []}
+- {id: n037, lang: es, style: typo, query: "q puedo hacer de cenar con 2 huevos, media cebolla y un poco de arroz", expected: [recetas-con-lo-que-tengo]}
+- {id: n038, lang: es, style: situation, query: "nos cambiamos de piso el mes que viene y no sé ni por dónde empezar", expected: [organizar-mudanza]}
+- {id: n039, lang: es, style: colloquial, query: "a mi potus se le estan poniendo las hojas amarillas", expected: [cuidar-plantas]}
+- {id: n040, lang: es, style: regional, query: "el lavarropas hace un ruido raro al centrifugar y no quiero que el técnico me cobre de más", expected: [explicar-averia-tecnico]}
+- {id: n041, lang: es, style: vague, query: "que documentos piden para renovar el dni", expected: [papeles-para-tramite]}
+- {id: n042, lang: es, style: situation, query: "quiero que mis hijos se vistan y desayunen solos por la mañana sin tener que estar gritando", expected: [rutina-para-ninos]}
+- {id: n043, lang: es, style: colloquial, query: "el cumple de mi hija de 6 años, somos unos 20 niños y no sé cuánto comprar", expected: [organizar-cumpleanos]}
+- {id: n044, lang: en, style: english, query: "plan a 5 day trip to Lisbon on a budget", expected: [planificar-viaje]}
+- {id: n045, lang: en, style: english, query: "can't decide between two washing machines, which one should I get", expected: [comparar-dos-productos]}
+- {id: n046, lang: es, style: vague, query: "como quitar una mancha de vino tinto del sofa", expected: []}
+- {id: n047, lang: es, style: situation, query: "no llego a fin de mes y no se en que se me va la pasta", expected: [analizar-mis-gastos, presupuesto-mensual]}
+- {id: n048, lang: es, style: typo, query: "el banco me ofrece hipoteca a tipo fijo o variable, cual me sale mas barata al final", expected: [comparar-hipotecas]}
+- {id: n049, lang: es, style: regional, query: "debo plata en tres tarjetas y un crédito, cómo hago para salir de esto de una vez (Argentina)", expected: [plan-salir-de-deudas]}
+- {id: n050, lang: es, style: situation, query: "me han cobrado 15 euros en la cuenta por mantenimiento y no sé de qué es", expected: [entender-comisiones-banco]}
+- {id: n051, lang: es, style: vague, query: "eso de invertir en el sp500 que dice todo el mundo, qué es exactamente", expected: [que-son-fondos-indexados]}
+- {id: n052, lang: es, style: colloquial, query: "si ahorro 100 al mes durante 20 años cuánto tendría con eso del interés sobre interés", expected: [entender-interes-compuesto]}
+- {id: n053, lang: es, style: colloquial, query: "cuánto valen de verdad mis ahorros si los precios no paran de subir", expected: [entender-inflacion]}
+- {id: n054, lang: en, style: english, query: "if I only pay the minimum on my credit card how long until it's paid off", expected: [entender-tarjeta-credito-pago-minimo]}
+- {id: n055, lang: en, style: english, query: "got two personal loan offers, which one ends up cheaper overall", expected: [comparar-prestamos]}
+- {id: n056, lang: es, style: situation, query: "calcular cuánto me va a quedar de pensión cuando me jubile", expected: []}
+- {id: n057, lang: es, style: situation, query: "me ha llegado el borrador de hacienda y no entiendo ni una casilla, lo confirmo o que", expected: [entender-declaracion-renta-es]}
+- {id: n058, lang: es, style: typo, query: "soy autonomo puedo desgravarme el movil y la gasolina?", expected: [gastos-deducibles-autonomo-es]}
+- {id: n059, lang: es, style: regional, query: "qué uso de cfdi pongo cuando me piden los datos para facturar en la tienda (México)", expected: [entender-factura-cfdi-mx]}
+- {id: n060, lang: es, style: regional, query: "este semestre facturé bastante más, me toca subir de categoría en el monotributo? (Argentina)", expected: [entender-categoria-monotributo-ar]}
+- {id: n061, lang: es, style: regional, query: "la otra semana voy donde el contador por lo de la renta, qué le llevo y qué le pregunto (Colombia)", expected: [preguntas-para-contador-co]}
+- {id: n062, lang: es, style: situation, query: "soy independiente en colombia y siempre se me pasan las fechas de pagar impuestos", expected: [calendario-impuestos-co]}
+- {id: n063, lang: en, style: english, query: "I'm self-employed in Spain, what expenses can I write off", expected: [gastos-deducibles-autonomo-es]}
+- {id: n064, lang: en, style: english, query: "what do RFC and tax regime mean on a Mexican invoice", expected: [entender-factura-cfdi-mx]}
+- {id: n065, lang: es, style: situation, query: "cuánto me toca pagar de plusvalía municipal por vender el piso", expected: []}
+- {id: n066, lang: es, style: vague, query: "quiero usar algo tipo chatgpt en mi ordenador sin pagar y sin internet", expected: [ia-local-ollama-primeros-pasos, ia-local-lm-studio]}
+- {id: n067, lang: es, style: typo, query: "tengo una grafica de 8 gigas que modelo de ia me tira", expected: [elegir-modelo-tarjeta-grafica]}
+- {id: n068, lang: es, style: situation, query: "pasar a texto los audios del whatsapp sin subirlos a ninguna web", expected: [transcribir-audio-local]}
+- {id: n069, lang: es, style: regional, query: "una ia en el celular que funcione sin datos ni wifi", expected: [ia-local-movil]}
+- {id: n070, lang: es, style: regional, query: "quiero que una ia lea los pdf del trabajo pero que no salgan de mi compu", expected: [ia-local-mis-documentos]}
+- {id: n071, lang: es, style: colloquial, query: "app de código abierto para hablar con una ia en el pc sin que se envíe nada fuera", expected: [ia-local-jan]}
+- {id: n072, lang: en, style: english, query: "run an ai on my laptop with no terminal, just click and chat", expected: [ia-local-lm-studio]}
+- {id: n073, lang: en, style: english, query: "how much vram do I need to run a 13b model at home", expected: [elegir-modelo-tarjeta-grafica]}
+- {id: n074, lang: es, style: situation, query: "clonar mi voz en mi ordenador para que lea textos por mí", expected: []}
+- {id: n075, lang: es, style: situation, query: "le pido a la ia un dibujo y siempre me saca otra cosa, cómo se lo explico", expected: [describir-imagen-generar]}
+- {id: n076, lang: es, style: colloquial, query: "tengo una foto de mis abuelos muy vieja y rajada, se puede arreglar?", expected: [restaurar-foto-antigua]}
+- {id: n077, lang: es, style: situation, query: "la imagen que hice con ia tiene seis dedos y las letras salen raras", expected: [arreglar-imagen-generada]}
+- {id: n078, lang: es, style: regional, query: "necesito fotos chulas de las velas que hago para venderlas en wallapop (España)", expected: [fotos-de-producto]}
+- {id: n079, lang: es, style: typo, query: "quitar el fondo de una foto mia para ponerla en el curriculum", expected: [cambiar-fondo-foto]}
+- {id: n080, lang: es, style: vague, query: "ponerle letras abajo al video de mi canal en español y en ingles", expected: [subtitulos-video]}
+- {id: n081, lang: es, style: regional, query: "necesito un logo para mi emprendimiento de tortas, algo simple (Argentina)", expected: [logo-sencillo]}
+- {id: n082, lang: en, style: english, query: "make a photo of my dog move like a tiny video", expected: [guia-animar-foto-propia]}
+- {id: n083, lang: en, style: english, query: "how do I turn a sentence into a short ai video clip", expected: [guia-generar-video-corto]}
+- {id: n084, lang: es, style: situation, query: "montar el video largo de la boda cortando trozos y poniéndole música", expected: []}
+- {id: n085, lang: es, style: typo, query: "no entiendo por que me quitan tanto de irpf en la nomina este mes", expected: [entender-nomina-es]}
+- {id: n086, lang: es, style: regional, query: "me han echado del curro y me han dado una carta, qué hago ahora (España)", expected: [entender-despido-es]}
+- {id: n087, lang: es, style: regional, query: "me descontaron el presentismo por un día que falté, está bien eso? (Argentina)", expected: [entender-recibo-de-sueldo-ar]}
+- {id: n088, lang: es, style: situation, query: "me salgo de la empresa y me quieren dar bien poquito, cuánto me toca de verdad", expected: [calcular-finiquito-mx]}
+- {id: n089, lang: es, style: regional, query: "ya no aguanto la chamba, cómo le escribo a mi jefe que me voy (México)", expected: [carta-renuncia-mx]}
+- {id: n090, lang: es, style: colloquial, query: "pedirle al jefe por escrito trabajar desde la casa dos dias a la semana", expected: [pedir-vacaciones-horario-co]}
+- {id: n091, lang: en, style: english, query: "explain the deductions on my Spanish payslip line by line", expected: [entender-nomina-es]}
+- {id: n092, lang: en, style: english, query: "I want to quit my job in Mexico, need a polite letter", expected: [carta-renuncia-mx]}
+- {id: n093, lang: es, style: situation, query: "cuántos días de baja por paternidad me corresponden", expected: []}
+- {id: n094, lang: es, style: colloquial, query: "como hago para que chatgpt sepa que soy profe y me conteste siempre de la misma manera", expected: [instrucciones-chatgpt]}
+- {id: n095, lang: es, style: situation, query: "no quiero que usen lo que hablo con la ia para entrenarla, se puede evitar?", expected: [privacidad-datos-ia]}
+- {id: n096, lang: es, style: regional, query: "me suelta unos tochos enormes y yo solo quiero la respuesta, que vaya al grano", expected: [respuestas-cortas]}
+- {id: n097, lang: es, style: regional, query: "che, como borro todo lo que el chat se acuerda de mi", expected: [memoria-ia]}
+- {id: n098, lang: es, style: typo, query: "la ia se inventa datos y no se de donde los saca, q me diga de donde viene cada cosa", expected: [citar-fuentes]}
+- {id: n099, lang: en, style: english, query: "how do I make my own chatbot that knows my company's documents and rules", expected: [crear-asistente-propio]}
+- {id: n100, lang: en, style: english, query: "the AI keeps guessing what I mean instead of asking me first what it needs", expected: [ia-pregunta-antes]}
+- {id: n101, lang: es, style: vague, query: "merece la pena pagar la version de pago de chatgpt o me quedo con la gratis", expected: []}
+- {id: n102, lang: es, style: situation, query: "no se me ocurre nada para la fiesta de fin de curso del cole, necesito ideas aunque sean locas", expected: [lluvia-ideas-creativa]}
+- {id: n103, lang: es, style: colloquial, query: "estoy escribiendo una novela y quiero que alguien me acompañe y me pregunte cosas sin cambiarme el estilo", expected: [companero-escritura-creativa]}
+- {id: n104, lang: es, style: situation, query: "llevo semanas atascada con mi guion y no se como seguir", expected: [salir-bloqueo-creativo]}
+- {id: n105, lang: es, style: typo, query: "tengo mil ideas sueltas para una cancion y no se cual elejir ni por donde empesar", expected: [enfocar-idea-creativa]}
+- {id: n106, lang: es, style: regional, query: "wey se me secó el cerebro, no me sale nada para mi proyecto de dibujo", expected: [salir-bloqueo-creativo]}
+- {id: n107, lang: en, style: english, query: "give me a bunch of fun ideas for surprising my wife on our anniversary", expected: [lluvia-ideas-creativa]}
+- {id: n108, lang: en, style: english, query: "I want help writing a short story together, you suggest twists and I keep my voice", expected: [companero-escritura-creativa]}
+- {id: n109, lang: es, style: situation, query: "quiero que me componga la melodia y los acordes de una cancion para la guitarra", expected: []}
+- {id: n110, lang: es, style: situation, query: "me sale un mensaje rojo raro al abrir el programa y no entiendo que significa", expected: [explicar-error]}
+- {id: n111, lang: es, style: regional, query: "la he liado con git y he subido lo que no era, como lo deshago", expected: [git-ayuda]}
+- {id: n112, lang: es, style: regional, query: "quiero hacer una aplicacion para el celular de mi negocio pero no se nada de programar", expected: [app-movil-primeros-pasos]}
+- {id: n113, lang: es, style: situation, query: "cada lunes cambio el nombre a 200 archivos a mano, hay forma de que lo haga solo el ordenador", expected: [script-automatizar]}
+- {id: n114, lang: es, style: typo, query: "me dejaron el codigo de un compañero que se fue y no entiendo nada de lo q hace", expected: [entender-codigo-ajeno]}
+- {id: n115, lang: en, style: english, query: "my python script takes forever to finish, how do I figure out what's slowing it down", expected: [codigo-lento]}
+- {id: n116, lang: en, style: english, query: "how do I put my little website online for cheap with my own domain", expected: [publicar-web-app]}
+- {id: n117, lang: es, style: situation, query: "como paso mi tienda de shopify a otra plataforma sin perder los productos", expected: []}
+- {id: n118, lang: es, style: situation, query: "me toca decir unas palabras en la boda de mi hermano y no se ni que poner", expected: [discurso-celebracion]}
+- {id: n119, lang: es, style: typo, query: "se murio el padre de una compañera, que le escribo por whatsapp sin meter la pata", expected: [mensaje-pesame]}
+- {id: n120, lang: es, style: regional, query: "quiero quejarme por escrito al ayuntamiento por el bache de mi calle y que suene serio", expected: [carta-formal]}
+- {id: n121, lang: es, style: colloquial, query: "quedé fatal con una amiga y quiero pedirle perdon de verdad sin poner excusas", expected: [disculpa-escrita]}
+- {id: n122, lang: es, style: regional, query: "inventate una historia para dormir a mi nena de 4 años que ama los dinosaurios", expected: [cuento-infantil]}
+- {id: n123, lang: en, style: english, query: "make this message to my landlord sound less rude but still firm", expected: [cambiar-tono]}
+- {id: n124, lang: en, style: english, query: "write the text for my kid's birthday party invite with time and address", expected: [invitacion-evento]}
+- {id: n125, lang: es, style: situation, query: "necesito pasar una carta del español al aleman para mandarla a una empresa de alla", expected: []}
+- {id: n126, lang: es, style: situation, query: "el examen es el jueves y no me he mirado nada, por donde empiezo", expected: [preparar-examen]}
+- {id: n127, lang: es, style: typo, query: "explicame la fotosintesis como si fuera tonto porfa", expected: [explicar-como-a-nino]}
+- {id: n128, lang: es, style: regional, query: "mi hijo quiere que le haga la tarea de mate y yo quiero que la saque él solito", expected: [deberes-hijos-sin-respuesta]}
+- {id: n129, lang: es, style: colloquial, query: "quiero practicar ingles hablando con alguien sin pasar verguenza", expected: [idioma-conversar]}
+- {id: n130, lang: es, style: regional, query: "che, tengo que exponer en la facu el lunes y me muero de los nervios", expected: [exposicion-oral]}
+- {id: n131, lang: en, style: english, query: "can you test me on my history notes one question at a time and tell me what I got wrong", expected: [preguntas-repaso]}
+- {id: n132, lang: en, style: english, query: "my class notes are like 40 pages, I just need the key stuff", expected: [resumir-apuntes, resumir-documento-largo]}
+- {id: n133, lang: es, style: situation, query: "como calculo que nota necesito en la selectividad para entrar en medicina", expected: []}

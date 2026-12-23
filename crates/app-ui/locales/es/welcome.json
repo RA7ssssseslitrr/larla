@@ -1,0 +1,23 @@
+{
+  "title": "Te damos la bienvenida",
+  "start": "Empezar",
+  "text": "Elige tu idioma y el aspecto que más te guste. Lo verás al momento.",
+  "look_note": "En Ajustes hay fondos, letras y mucho más.",
+  "skip": "Saltar",
+  "step": "Paso {step} de {total}",
+  "example_title": "Escribe en los huecos y copia",
+  "example_text": "Una buena petición para una IA, escrita una vez y lista para la próxima. Prueba esta.",
+  "example": "Ayúdame a contestar a [quién te ha escrito]. Me ha escrito esto: [su mensaje]\n\nQuiero decirle [lo que quieres decir]. Escribe la respuesta con un tono amable y claro, en menos de 120 palabras y sin prometer nada que yo no haya dicho.",
+  "example_how": "Pulsa un hueco de color y escribe.",
+  "example_copy": "Copiar",
+  "example_copied": "Copiado. Ahora lo pegarías en la IA que uses.",
+  "already_title": "¿Tienes ya algo?",
+  "already_text": "Tráelo ahora o cuando quieras. Si no, empieza: hay textos listos para usar.",
+  "already_note": "Todo lo que guardes se queda en este ordenador hasta que decidas compartirlo.",
+  "bring": "Mis prompts, en archivos o notas",
+  "bring_text": "Elige los archivos. Los verás antes de guardarlos.",
+  "team": "La biblioteca de mi equipo",
+  "team_text": "Con el enlace o la invitación que te han enviado.",
+  "restore": "Una copia de otro ordenador",
+  "restore_text": "Con su contraseña. Trae tus textos y tus ajustes."
+}

@@ -1,0 +1,59 @@
+# What the program may be made of. `cargo deny check` looks at every dependency against this file.
+# https://embarkstudios.github.io/cargo-deny/
+
+[graph]
+# The systems with an installer, and the interface.
+targets = [
+  "x86_64-pc-windows-msvc",
+  "aarch64-apple-darwin",
+  "x86_64-apple-darwin",
+  "x86_64-unknown-linux-gnu",
+  "wasm32-unknown-unknown",
+]
+all-features = true
+
+[advisories]
+version = 2
+yanked = "deny"
+
+[licenses]
+version = 2
+# All of them let a program with the MIT license carry the code, if their notices go with it.
+allow = [
+  "MIT",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-3-Clause",
+  "BSL-1.0",
+  "CC0-1.0",
+  "ISC",
+  "Unicode-3.0",
+  "Zlib",
+  # The list of certificate authorities of Mozilla, which is data.
+  "CDLA-Permissive-2.0",
+]
+# MPL-2.0 only asks to share the changes made to its own files, and here they are used as they are. One by one, so that a
+# new one is a decision and not an accident.
+exceptions = [
+  # Reading CSS, to clean the HTML that others wrote and to prepare the page of the window.
+  { crate = "cssparser", allow = ["MPL-2.0"] },
+  { crate = "cssparser-macros", allow = ["MPL-2.0"] },
+  { crate = "dtoa-short", allow = ["MPL-2.0"] },
+  { crate = "selectors", allow = ["MPL-2.0"] },
+  # The folders of each system, for `dirs`.
+  { crate = "option-ext", allow = ["MPL-2.0"] },
+]
+# What this file cannot see: `libgit2-sys` says MIT or Apache-2.0 of its own code, but it brings libgit2 inside, which is
+# GPL-2.0 with an exception that lets any program link it, with any license. `openssl-src` brings OpenSSL (Apache-2.0).
+
+[bans]
+multiple-versions = "warn"
+# Everything says which version it wants. The crates of this program name each other only by their folder, and that is
+# allowed because they are never published (`publish = false` in the workspace).
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

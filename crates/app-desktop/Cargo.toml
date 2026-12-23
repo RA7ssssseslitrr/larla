@@ -1,0 +1,44 @@
+[package]
+name = "app-desktop"
+description = "The program: windows, dialogs, clipboard, shortcuts and installers. What it does is in app-service."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+# The program can update itself. Off until the owner of the project has a key to sign the releases.
+updates = ["dep:tauri-plugin-updater"]
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+app-service.workspace = true
+app-shared.workspace = true
+library-core.workspace = true
+serde_json.workspace = true
+sys-locale.workspace = true
+tauri = { workspace = true, features = ["image-png", "tray-icon"] }
+tauri-plugin-autostart.workspace = true
+tauri-plugin-clipboard-manager.workspace = true
+tauri-plugin-dialog.workspace = true
+tauri-plugin-global-shortcut.workspace = true
+tauri-plugin-opener.workspace = true
+tauri-plugin-single-instance.workspace = true
+tauri-plugin-updater = { workspace = true, optional = true }
+tauri-plugin-window-state.workspace = true
+trash.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+x11rb.workspace = true
+zbus.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

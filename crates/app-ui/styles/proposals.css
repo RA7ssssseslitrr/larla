@@ -1,0 +1,148 @@
+/* src/screens/proposals, src/screens/conflicts and src/screens/item_sheets/propose */
+
+/* A list of proposals. */
+.proposals-filter { display: flex; }
+
+/* One proposal, or one text to choose: what is read moves and what decides stays below. */
+.proposal { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; min-width: 0; }
+.proposal-scroll { min-height: 0; overflow-y: auto; }
+.proposal .page-wide { max-width: 56rem; }
+.proposal .page-column { padding-bottom: 2.5rem; }
+.proposal .diff, .proposal .reading-sheet, .proposed-file-body { user-select: text; -webkit-user-select: text; }
+
+.proposal-head { display: grid; gap: var(--s2); }
+.proposal-head h1 { font-size: var(--t-title); font-weight: 700; letter-spacing: -0.015em; overflow-wrap: anywhere; text-wrap: balance; }
+.proposal-head h1:focus { outline: none; }
+.proposal-head > p { color: var(--muted); font-size: 0.9375rem; text-wrap: pretty; }
+.proposal-by { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.9rem; }
+.proposal-head > .proposal-by { font-size: var(--t-base); }
+.proposal-library { display: inline-flex; align-items: center; gap: 0.4rem; justify-self: start; max-width: 100%; border-radius: 3px; color: var(--muted); }
+.proposal-library:hover { color: var(--text); }
+.proposal-library .library-dot { width: 0.5rem; height: 0.5rem; }
+
+.proposal-words { max-width: 42rem; margin: 0; padding-inline-start: var(--s4); border-inline-start: 3px solid var(--line); font-size: 0.9375rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+
+.proposal-danger { display: grid; justify-items: start; gap: var(--s1); }
+.proposal-danger + .proposal-danger { margin-top: var(--s2); }
+.proposal-danger h3 { font-size: inherit; font-weight: 600; }
+.other-files { font-family: var(--font-mono); font-size: 0.75rem; overflow-wrap: anywhere; }
+
+/* ── One text that changes ───────────────────────────────────────────────────────────────────────────── */
+
+.change { display: grid; gap: var(--s4); }
+.change > * { min-width: 0; }
+.change + .change { padding-top: var(--s5); border-top: 1px solid var(--line); }
+.change-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s2); }
+.change-head > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem var(--s2); }
+.change-head h2 { font-size: var(--t-head); font-weight: 600; overflow-wrap: anywhere; }
+.change-icon { padding-top: 0.2rem; color: var(--muted); }
+.change-view { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); }
+.change-more summary { width: fit-content; color: var(--muted); cursor: pointer; }
+.change-more summary:hover { color: var(--text); }
+.change-more .findings { padding: var(--s3) var(--s4) 0; }
+.change:focus { outline: none; }
+.change .technical-text { white-space: pre-wrap; }
+
+/* The files that go with a skill, src/screens/proposals/files.rs: folded, one line each. */
+.change-files { gap: var(--s3); }
+.change + .change-files:not(:has(.change-head)) { padding-top: 0; border-top: 0; }
+.change-files-title { display: grid; gap: 0.15rem; }
+.change-files-title h2 { font-size: var(--t-base); font-weight: 600; }
+.change-files-title p { font-size: var(--t-small); text-wrap: pretty; }
+.proposed-files { border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); }
+.proposed-file:focus { outline: none; }
+.proposed-file + .proposed-file { border-top: 1px solid var(--line); }
+/* The icon is out of the line: a long name, and what goes below it, start where the others do. */
+.proposed-file-line { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.6rem; min-height: calc(var(--control) + 0.4rem); padding: var(--s1) var(--s4) var(--s1) 2.35rem; list-style: none; }
+summary.proposed-file-line { border-radius: var(--r-m); cursor: pointer; }
+summary.proposed-file-line::-webkit-details-marker { display: none; }
+summary.proposed-file-line:hover { background: var(--hover); }
+summary.proposed-file-line:focus-visible { outline-offset: -2px; }
+.proposed-file-line > .icon { position: absolute; top: calc((var(--control) + 0.4rem) / 2 - 0.5rem); left: var(--s3); width: 1rem; height: 1rem; color: var(--muted); transition: rotate var(--quick); }
+.proposed-file > details[open] > .proposed-file-line > .icon { rotate: 90deg; }
+.proposed-file-name { min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.proposed-file-warning { display: inline-grid; place-items: center; flex: none; color: var(--warn); }
+.proposed-file-warning.serious { color: var(--bad); }
+.proposed-file-warning .icon { width: 1.0625rem; height: 1.0625rem; }
+.proposed-file-size { margin-inline-start: auto; color: var(--muted); font-size: var(--t-small); font-variant-numeric: tabular-nums; }
+/* The text starts where the name does. */
+.proposed-file-body { display: grid; justify-items: start; gap: var(--s3); min-width: 0; padding: var(--s1) var(--s4) var(--s4) 2.35rem; }
+p.proposed-file-body { padding-bottom: var(--s3); color: var(--muted); font-size: var(--t-small); }
+.proposed-file-body > :is(.exact, .diff, .notice) { width: 100%; min-width: 0; }
+
+/* As the paper of the item: it is the same text, only to read. */
+.reading-sheet { display: grid; gap: var(--s4); padding: 1.5rem 1.75rem; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); }
+.reading-sheet header { display: grid; gap: var(--s1); }
+.reading-sheet h3 { font-size: 1.125rem; font-weight: 650; overflow-wrap: anywhere; }
+
+/* Letter by letter: with the letter of code, so that signs that look alike do not pass for others. */
+.exact section { display: grid; gap: var(--s1); min-width: 0; }
+.exact h3 { color: var(--muted); font-size: var(--t-small); font-weight: 600; }
+.exact-text { font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.exact .quoted { scroll-margin-block: 5rem; padding: 0.1em 0; border-radius: 3px; background: color-mix(in srgb, var(--warn) 24%, transparent); color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.exact .hidden-letter { scroll-margin-block: 5rem; }
+
+.detail-old { color: var(--muted); }
+.detail-side { display: block; }
+
+.decision-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--s2) var(--s3); min-width: 0; padding: 0.7rem 2rem; border-top: 1px solid var(--line); background: var(--panel); }
+.decision-words { flex: 1 1 14rem; display: grid; gap: var(--s1); min-width: 0; }
+.decision-words > p { color: var(--muted); font-size: var(--t-small); text-wrap: pretty; }
+.decision-words > .decision-bad { color: var(--text); }
+.decision-bar .btn-primary { min-width: 7.5rem; }
+.decision-failed { flex: 1 1 100%; }
+.proposal .row-end > .link-btn { color: var(--accent-text); }
+
+/* ── Choosing between two texts ──────────────────────────────────────────────────────────────────────── */
+
+.comparing { display: grid; gap: var(--s3); container: comparing / inline-size; }
+.comparing > * { min-width: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; color: var(--muted); font-size: var(--t-small); }
+.legend.hidden { visibility: hidden; }
+.legend > span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.legend > span > span { display: inline-grid; place-items: center; width: 1.1rem; height: 1.1rem; border-radius: 4px; font-family: var(--font-mono); font-weight: 600; }
+.legend-mine > span { background: var(--bad-soft); color: var(--bad); }
+.legend-theirs > span { background: var(--good-soft); color: var(--good); }
+.sides { display: grid; gap: var(--s4); }
+.sides > section { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--s2); min-width: 0; }
+.sides h2 { color: var(--muted); font-size: var(--t-small); font-weight: 600; }
+@container comparing (min-width: 44rem) {
+  .sides { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sides .reading-sheet { padding: 1.25rem; }
+}
+/* What has to be chosen is always in sight, below the texts. */
+.choices { flex: 1 1 100%; display: grid; gap: var(--s2); min-width: 0; padding-block: var(--s1); }
+.choices header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s3); }
+.choices h2 { font-size: var(--t-base); font-weight: 600; }
+.choices header p { color: var(--muted); font-size: var(--t-small); }
+.choices .option-card { padding: 0.6rem var(--s3); }
+.choices .option-cards { grid-template-columns: repeat(auto-fit, minmax(min(11.5rem, 100%), 1fr)); }
+/* Without height for both, it goes after them and everything moves together. */
+.choosing { container: choosing / size; height: 100%; min-width: 0; }
+@container choosing (max-height: 28rem) {
+  .choosing .proposal { display: block; overflow-y: auto; }
+  .choosing .proposal-scroll { overflow: visible; }
+}
+
+/* ── Proposing an item ───────────────────────────────────────────────────────────────────────────────── */
+
+.propose-to { display: grid; gap: 0.3rem; }
+.propose-who { display: grid; gap: var(--s2); }
+.library-line { display: flex; align-items: center; gap: 0.5rem; font-weight: 500; }
+.propose-asks { display: grid; gap: var(--s1); }
+.propose-asks h2 { font-size: var(--t-base); font-weight: 600; }
+.propose-asks ul { margin-top: var(--s2); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); }
+.propose-asks li + li { border-top: 1px solid var(--line); }
+.propose-asks li:not(:has(a)), .propose-asks li a { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); min-height: var(--control); padding: var(--s2) var(--s3); }
+.propose-asks li a:hover { background: var(--hover); }
+.propose-asks li a:focus-visible { outline-offset: -2px; }
+.propose-asks li .icon { flex: none; color: var(--muted); }
+.propose-note { display: flex; gap: var(--s2); color: var(--muted); font-size: var(--t-small); text-wrap: pretty; }
+.propose-note .icon { flex: none; width: 1rem; height: 1.2em; }
+.propose-note > div { display: grid; gap: var(--s1); }
+/* A text to read before sending it, without pushing the rest of the sheet out of sight. */
+.propose-reading { display: grid; gap: var(--s2); max-height: 16rem; padding: var(--s3) var(--s4); overflow-y: auto; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); user-select: text; -webkit-user-select: text; }
+.propose-reading h3 { font-size: var(--t-base); font-weight: 650; overflow-wrap: anywhere; }
+.propose-waits { flex: 1 1 100%; text-align: end; color: var(--muted); font-size: var(--t-small); text-wrap: pretty; }
+.propose-sent { outline: none; }
+.page-buttons { display: flex; flex-wrap: wrap; gap: var(--s2); }
