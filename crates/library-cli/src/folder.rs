@@ -219,7 +219,7 @@ mod tests {
             "README.md",
             ".github/workflows/check.yml",
             "notes/a.txt",
-            "prompts/A.en.md",
+            "prompts/B.en.md",
             "prompts/.DS_Store",
             "skills/s/run.sh",
             "skills/s/a/b/c/d.md",
@@ -242,7 +242,7 @@ mod tests {
             [
                 ("notes".into(), "not_in_format"),
                 ("prompts/.DS_Store".into(), "not_in_format"),
-                ("prompts/A.en.md".into(), "not_in_format"),
+                ("prompts/B.en.md".into(), "not_in_format"),
                 ("skills/s/a/b".into(), "too_deep"),
                 ("skills/s/run.sh".into(), "not_in_format"),
             ]
@@ -251,7 +251,7 @@ mod tests {
         assert_eq!(
             codes(dir.path(), false),
             [
-                ("prompts/A.en.md".into(), "not_in_format"),
+                ("prompts/B.en.md".into(), "not_in_format"),
                 ("skills/s/a/b".into(), "too_deep"),
                 ("skills/s/run.sh".into(), "not_in_format"),
             ]

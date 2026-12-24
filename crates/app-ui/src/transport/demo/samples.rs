@@ -11,48 +11,56 @@ pub struct Sample {
     pub days: i64,
 }
 
+/// `library` has the ones that Larla shares. `samples` has the kinds and the subjects that are not there yet, with short
+/// texts that are only for the demo.
 macro_rules! community {
-    ($($path:literal $favorite:literal $used:literal $days:literal;)+) => {
+    ($($from:ident $path:literal $favorite:literal $used:literal $days:literal;)+) => {
         &[$(Sample {
             library: "community",
             path: $path,
-            text: include_str!(concat!("../../../../../library/", $path)),
+            text: community!(@text $from $path),
             favorite: $favorite,
             used: $used,
             days: $days,
         }),+]
     };
+    (@text library $path:literal) => {
+        include_str!(concat!("../../../../../library/", $path))
+    };
+    (@text samples $path:literal) => {
+        include_str!(concat!("samples/", $path))
+    };
 }
 
 pub const COMMUNITY: &[Sample] = community! {
-    "prompts/invitacion-evento.es.md" true 9 2;
-    "prompts/invitacion-evento.en.md" true 9 2;
-    "prompts/acta-reunion.es.md" true 14 5;
-    "prompts/acta-reunion.en.md" true 14 5;
-    "prompts/negociar-aumento.es.md" false 3 8;
-    "prompts/negociar-aumento.en.md" false 3 8;
-    "prompts/entender-nomina-es.es.md" false 0 12;
-    "prompts/entender-nomina-es.en.md" false 0 12;
-    "prompts/cuento-infantil.es.md" false 2 20;
-    "prompts/cuento-infantil.en.md" false 2 20;
-    "prompts/email-decir-no.es.md" false 6 21;
-    "prompts/email-decir-no.en.md" false 6 21;
-    "prompts/menu-semanal-saludable.es.md" false 1 30;
-    "prompts/menu-semanal-saludable.en.md" false 1 30;
-    "prompts/explicar-error.es.md" false 0 33;
-    "prompts/explicar-error.en.md" false 0 33;
-    "prompts/entender-clausulas-contrato-mx.es.md" false 0 40;
-    "prompts/entender-clausulas-contrato-mx.en.md" false 0 40;
-    "agents/agente-depurador.es.md" false 0 41;
-    "agents/agente-depurador.en.md" false 0 41;
-    "agents/tutor-personal.es.md" false 4 44;
-    "agents/tutor-personal.en.md" false 4 44;
-    "guides/privacidad-datos-ia.es.md" false 1 50;
-    "guides/privacidad-datos-ia.en.md" false 1 50;
-    "guides/ia-local-ollama-primeros-pasos.es.md" false 0 61;
-    "guides/ia-local-ollama-primeros-pasos.en.md" false 0 61;
-    "skills/escribir-con-tu-voz/SKILL.md" true 5 3;
-    "skills/escribir-con-tu-voz/SKILL.en.md" true 5 3;
+    library "prompts/invitacion-evento.es.md" true 9 2;
+    library "prompts/invitacion-evento.en.md" true 9 2;
+    library "prompts/acta-reunion.es.md" true 14 5;
+    library "prompts/acta-reunion.en.md" true 14 5;
+    library "prompts/negociar-aumento.es.md" false 3 8;
+    library "prompts/negociar-aumento.en.md" false 3 8;
+    samples "prompts/entender-nomina-es.es.md" false 0 12;
+    samples "prompts/entender-nomina-es.en.md" false 0 12;
+    library "prompts/cuento-infantil.es.md" false 2 20;
+    library "prompts/cuento-infantil.en.md" false 2 20;
+    library "prompts/email-decir-no.es.md" false 6 21;
+    library "prompts/email-decir-no.en.md" false 6 21;
+    samples "prompts/menu-semanal-saludable.es.md" false 1 30;
+    samples "prompts/menu-semanal-saludable.en.md" false 1 30;
+    library "prompts/explicar-error.es.md" false 0 33;
+    library "prompts/explicar-error.en.md" false 0 33;
+    samples "prompts/entender-clausulas-contrato-mx.es.md" false 0 40;
+    samples "prompts/entender-clausulas-contrato-mx.en.md" false 0 40;
+    samples "agents/agente-depurador.es.md" false 0 41;
+    samples "agents/agente-depurador.en.md" false 0 41;
+    samples "agents/tutor-personal.es.md" false 4 44;
+    samples "agents/tutor-personal.en.md" false 4 44;
+    samples "guides/privacidad-datos-ia.es.md" false 1 50;
+    samples "guides/privacidad-datos-ia.en.md" false 1 50;
+    samples "guides/ia-local-ollama-primeros-pasos.es.md" false 0 61;
+    samples "guides/ia-local-ollama-primeros-pasos.en.md" false 0 61;
+    samples "skills/escribir-con-tu-voz/SKILL.md" true 5 3;
+    samples "skills/escribir-con-tu-voz/SKILL.en.md" true 5 3;
 };
 
 pub const OWN: &[Sample] = &[

@@ -1,7 +1,9 @@
 //! What the person finds after the versions of a library were damaged, or when it seemed so.
 
 use std::fs;
-use std::path::{Path, PathBuf};
+#[cfg(unix)]
+use std::path::Path;
+use std::path::PathBuf;
 
 use app_shared::*;
 use library_core::ItemKind;
