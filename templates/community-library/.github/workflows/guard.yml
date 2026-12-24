@@ -1,10 +1,11 @@
 # Says when a proposal changes `.github`, where the checks are: then the green mark of the others says nothing. GitHub
-# takes this file from the main branch, so a proposal cannot change it. For the same reason it must never bring or run
-# anything of the proposal: it only asks which files it changes.
+# takes this file from the proposal itself, so one made with bad intentions can also change this: before accepting, look
+# in **Files changed** for anything in `.github`. (`pull_request_target` would take it from the main branch, but GitHub
+# blocks it in public repositories since December 2026.) It never brings nor runs anything of the proposal.
 name: Guard
 
 on:
-  pull_request_target: # zizmor: ignore[dangerous-triggers]
+  pull_request:
 
 permissions: {}
 

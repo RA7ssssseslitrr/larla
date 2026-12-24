@@ -12,6 +12,13 @@ updates:
       default-days: 7
       semver-major-days: 30
     open-pull-requests-limit: 5
+    ignore:
+      # The libraries of the window and of the passwords use these too. A bigger version only here would put each one
+      # twice in the program: they go up when those do.
+      - dependency-name: zbus
+        update-types: ["version-update:semver-major"]
+      - dependency-name: x11rb
+        update-types: ["version-update:semver-minor"]
     groups:
       # What goes in each commit of the program has to be tried by a person: big changes come one by one.
       small:

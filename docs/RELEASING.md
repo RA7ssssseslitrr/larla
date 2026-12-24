@@ -55,9 +55,10 @@ see them in **Actions**.
 wait until `all checks` is green and press **Merge pull request** and **Confirm merge**. It has to say **Merged**. If you
 do not understand a line, ask before pressing.
 
-**A proposal that changes something in `.github` can change its own checks**, so a green mark says nothing there. Then
-`guard` is red, and that one a proposal cannot change. Have every line read by somebody who understands them, or decline
-it. It is also red in what Dependabot and you change there, so do not ask for it in the ruleset.
+**A proposal that changes something in `.github` can change its own checks**, so a green mark says nothing there. `guard`
+turns red to tell you, but a proposal made with bad intentions can change that one too: look in **Files changed** for
+names that start with `.github`. If there are any, have every line read by somebody who understands them, or decline it.
+It is also red in what Dependabot and you change there, so do not ask for it in the ruleset.
 
 ### 3. The community library
 

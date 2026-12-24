@@ -1,6 +1,6 @@
 # Checks each proposal. What it reads was written by strangers, so this workflow has no secrets and cannot write
 # anything: the most that a bad proposal gets is a wrong result here, which a person sees before accepting. GitHub takes
-# this file from the proposal itself: guard.yml says when one changes it.
+# this file from the proposal itself: before accepting, look whether it changes anything in `.github`.
 name: Check
 
 on:

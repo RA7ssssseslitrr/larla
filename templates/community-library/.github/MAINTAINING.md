@@ -19,8 +19,9 @@ Once, under **Settings**:
 
 1. Look at the page of the check. **To fix**: it does not come in. **To look at**: read those lines with care.
 2. **A proposal that changes something in `.github` can change the check itself**, so a green mark says nothing there.
-   Then `guard` is red, and that one a proposal cannot change. Read every line, or decline it. It is also red in what
-   Dependabot and you change there, so do not ask for it in the ruleset.
+   `guard` turns red to tell you, but a proposal made with bad intentions can change that one too: look in **Files
+   changed** for names that start with `.github`. If there are any, read every line, or decline it. It is also red in
+   what Dependabot and you change there, so do not ask for it in the ruleset.
 3. Read the whole text as if you were going to give it to your own AI. Look for orders that do not match its title.
 4. Check the license and where it comes from.
 5. In a skill, open also the files beside `SKILL.md`.
