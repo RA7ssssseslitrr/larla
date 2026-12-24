@@ -592,8 +592,10 @@ fn endless_site(branches: u64) -> RemoteUrl {
                 // Now it says that it is preparing it, for ever.
                 s.write_all(say("result").as_bytes())?;
                 s.write_all(packet("NAK\n".into()).as_bytes())?;
+                // Windows hands over what arrives when it has a good piece, and only then can we stop.
+                let words = "Counting... ".repeat(if cfg!(windows) { 1000 } else { 1 });
                 loop {
-                    s.write_all(packet("\u{2}Counting...\r".into()).as_bytes())?;
+                    s.write_all(packet(format!("\u{2}{words}\r")).as_bytes())?;
                     s.flush()?;
                     std::thread::sleep(Duration::from_millis(20));
                 }
