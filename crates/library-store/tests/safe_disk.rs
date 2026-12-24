@@ -657,9 +657,10 @@ fn a_file_that_could_not_be_replaced_and_then_changes_does_not_undo_what_others_
 
 #[test]
 fn a_path_as_long_as_the_format_allows_is_written() {
-    // Windows stops at 260 letters unless it is asked in a special way.
+    // Windows stops at 260 letters unless it is asked in a special way. The folder of the library alone has to be much
+    // shorter: Git also writes in it, and it does not ask.
     let home = TempDir::new().unwrap();
-    let dir = home.path().join("d".repeat(60)).join("e".repeat(60));
+    let dir = home.path().join("d".repeat(60));
     let ana = Computer::new("Ana");
     let a = Library::create(&dir, &manifest("Team"), &ana.who).unwrap();
     let long = format!("{}/{}.md", "f".repeat(80), "g".repeat(107));

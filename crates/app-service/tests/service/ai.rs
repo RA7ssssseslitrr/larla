@@ -85,9 +85,11 @@ fn connecting_only_touches_what_is_ours() {
         })),
         ErrorCode::Unsupported
     );
+    // The one that the terminals of each system understand.
+    let quote = if cfg!(windows) { '"' } else { '\'' };
     assert_eq!(
         tool(&ana, "claude_code").snippet,
-        format!("claude mcp add --scope user {APP_COMMAND} -- '{PROGRAM}' mcp")
+        format!("claude mcp add --scope user {APP_COMMAND} -- {quote}{PROGRAM}{quote} mcp")
     );
 }
 
@@ -152,7 +154,8 @@ fn a_skill_is_installed_updated_and_taken_away() {
         })
     };
     let done = put(&skill, "claude_code", false).unwrap();
-    let file = ana.desk.home.join(".claude/skills/voice/SKILL.md");
+    let skills = ana.desk.home.join(".claude").join("skills");
+    let file = skills.join("voice").join("SKILL.md");
     assert_eq!(done.path, file.parent().unwrap().display().to_string());
     let folder = tool(&ana, "claude_code").skills_folder.unwrap();
     assert!(

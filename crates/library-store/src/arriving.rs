@@ -249,14 +249,19 @@ mod tests {
         }
         for name in ["arriving-old", "objects"] {
             let old = std::time::SystemTime::now() - Duration::from_secs(100_000);
-            let folder = File::open(dir.path().join(name)).unwrap();
-            // Windows does not let a folder be opened like this.
-            if cfg!(unix) {
-                folder.set_modified(old).unwrap();
+            let mut options = File::options();
+            options.read(true);
+            #[cfg(windows)]
+            {
+                use std::os::windows::fs::OpenOptionsExt;
+                // FILE_FLAG_BACKUP_SEMANTICS: without it, Windows does not open a folder.
+                options.write(true).custom_flags(0x0200_0000);
             }
+            let folder = options.open(dir.path().join(name)).unwrap();
+            folder.set_modified(old).unwrap();
         }
         remove_old(dir.path(), APART);
-        assert_eq!(dir.path().join("arriving-old").exists(), !cfg!(unix));
+        assert!(!dir.path().join("arriving-old").exists());
         assert!(dir.path().join("arriving-new").exists());
         assert!(dir.path().join("objects").exists());
     }

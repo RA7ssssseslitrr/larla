@@ -270,9 +270,9 @@ fn fill(mut file: File, to: &Path, bytes: &[u8]) -> io::Result<()> {
     file.sync_all()
 }
 
-/// In Windows an antivirus or a search program can have the file open for an instant: like npm and VS Code, it is tried
+/// In Windows an antivirus or a search program can have the file, or one of a folder, open for an instant: like npm and VS Code, it is tried
 /// again for a while.
-fn put_in_place(beside: &Path, to: &Path) -> io::Result<()> {
+pub(crate) fn put_in_place(beside: &Path, to: &Path) -> io::Result<()> {
     let mut wait = Duration::from_millis(10);
     loop {
         match fs::rename(beside, to) {

@@ -181,9 +181,9 @@ fn start_again(dir: &Path) -> Result<Library> {
         drop(turn.take());
     }
     if let Some(aside) = aside.as_deref().filter(|_| was_here) {
-        fs::rename(&here, aside)?;
+        disk::put_in_place(&here, aside)?;
     }
-    let opened = fs::rename(&new, &here)
+    let opened = disk::put_in_place(&new, &here)
         .map_err(StoreError::from)
         .and_then(|()| Library::open(dir));
     match opened {
@@ -193,9 +193,9 @@ fn start_again(dir: &Path) -> Result<Library> {
         }
         // Whatever closes it is not the damage. It stays as it was: if not, each try would leave one more copy.
         Err(e) => {
-            let _ = fs::rename(&here, &new);
+            let _ = disk::put_in_place(&here, &new);
             if let Some(aside) = aside.filter(|_| was_here) {
-                fs::rename(aside, &here)?;
+                disk::put_in_place(&aside, &here)?;
             }
             Err(e)
         }

@@ -262,9 +262,9 @@ mod tests {
     fn a_huge_file_is_not_read() {
         let dir = tempfile::tempdir().unwrap();
         fs::create_dir(dir.path().join("prompts")).unwrap();
-        // It says that it is 1 TB and takes nothing on the disk.
+        // It says that it is 1 GB. Outside Windows it takes nothing on the disk.
         let huge = File::create(dir.path().join("prompts/a.en.md")).unwrap();
-        huge.set_len(1 << 40).unwrap();
+        huge.set_len(1 << 30).unwrap();
         assert_eq!(
             codes(dir.path(), false),
             [("prompts/a.en.md".into(), "too_big")]

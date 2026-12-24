@@ -26,6 +26,15 @@ fn write(file: &Path, text: &str) {
     fs::write(file, text).unwrap();
 }
 
+/// A folder as JSON, TOML and a command line write it: the bars of Windows can be doubled.
+fn doubled(folder: &str) -> String {
+    folder.replace('\\', "\\\\")
+}
+
+fn says(text: &str, folder: &str) -> bool {
+    text.contains(folder) || text.contains(&doubled(folder))
+}
+
 fn names(dir: &Path) -> Vec<String> {
     let mut names: Vec<String> = fs::read_dir(dir)
         .unwrap()
@@ -248,17 +257,17 @@ fn the_connector_looks_in_the_same_folder_as_the_program() {
         now["mcpServers"][APP_COMMAND]["env"]["LIBRARY_DATA_DIR"],
         folder.as_str()
     );
-    assert!(on.snippet.contains(&folder));
+    assert!(says(&on.snippet, &folder));
     let codex = ana.desk.home.join(".codex/config.toml");
     write(&codex, "");
     connect(&ana, "codex", true).unwrap();
     let now = fs::read_to_string(&codex).unwrap();
     assert!(
-        now.contains("LIBRARY_DATA_DIR") && now.contains(&folder),
+        now.contains("LIBRARY_DATA_DIR") && says(&now, &folder),
         "{now}"
     );
     let tools = ana.ask(ListAiTools {}).unwrap();
-    assert!(tools.iter().all(|t| t.snippet.contains(&folder)));
+    assert!(tools.iter().all(|t| says(&t.snippet, &folder)));
 }
 
 #[test]
@@ -296,13 +305,16 @@ fn an_entry_of_another_folder_does_not_look_connected() {
         // The same folder, although it does not have to say it.
         assert_eq!(looks(tool), (true, None), "{tool}");
         let mine = with.replace("LIBRARY_DATA_DIR", "TOKEN");
+        let elsewhere = with
+            .replace(&doubled(&here), &doubled(&other))
+            .replace(&here, &other);
         for (said, after) in [
-            (with.replace(&here, &other), usual.as_str()),
+            (elsewhere.clone(), usual.as_str()),
             (mine.clone(), mine.as_str()),
             (with.clone(), with.as_str()),
         ] {
             fs::write(&file, &said).unwrap();
-            let is_other = said.contains(&other);
+            let is_other = says(&said, &other);
             let folder = is_other.then(|| other.clone());
             assert_eq!(looks(tool), (!is_other, folder), "{tool}");
             let again = connect(&ana, tool, true).unwrap();
@@ -310,7 +322,7 @@ fn an_entry_of_another_folder_does_not_look_connected() {
             assert_eq!(fs::read_to_string(&file).unwrap(), after, "{tool}");
         }
         // One that is turned off, or taken away, reads nothing.
-        fs::write(&file, with.replace(&here, &other)).unwrap();
+        fs::write(&file, &elsewhere).unwrap();
         connect(&ana, tool, false).unwrap();
         assert_eq!(looks(tool), (false, None), "{tool}");
     }

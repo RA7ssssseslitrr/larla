@@ -641,10 +641,15 @@ fn what_a_crash_left_half_downloaded_goes_away_when_it_is_old() {
         fs::write(dir.join("prompts/a.en.md"), "a text of others").unwrap();
     }
     let long_ago = SystemTime::now() - Duration::from_secs(3 * 24 * 3600);
-    fs::File::open(&old)
-        .unwrap()
-        .set_modified(long_ago)
-        .unwrap();
+    let mut options = fs::File::options();
+    options.read(true);
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::OpenOptionsExt;
+        // FILE_FLAG_BACKUP_SEMANTICS: without it, Windows does not open a folder.
+        options.write(true).custom_flags(0x0200_0000);
+    }
+    options.open(&old).unwrap().set_modified(long_ago).unwrap();
     world.again(&mut ana);
     assert!(!old.exists());
     assert!(new.exists(), "another window can be joining a library now");

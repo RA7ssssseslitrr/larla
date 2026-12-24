@@ -5,6 +5,7 @@ mod common;
 use std::fs;
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::Duration;
 
 use common::*;
 use git2::Repository;
@@ -283,6 +284,9 @@ fn who_writes_during_a_repair_waits_and_is_not_forgotten() {
         ana.put(&a, "one", "One", &n.to_string());
     }
     empty_piece(&ana.dir(), &old);
+    // Windows does not move a folder while somebody writes in it. There the repair looks for a moment when nobody does,
+    // and in the middle of it who writes can be told to try again.
+    let pause = Duration::from_millis(if cfg!(windows) { 100 } else { 0 });
     let is_done = AtomicBool::new(false);
     let written = std::thread::scope(|s| {
         // An AI that writes through the connector, which is another program.
@@ -290,23 +294,36 @@ fn who_writes_during_a_repair_waits_and_is_not_forgotten() {
             let mut n = 0;
             while !is_done.load(Ordering::Relaxed) {
                 n += 1;
+                std::thread::sleep(pause);
                 let text = prompt("Note", &n.to_string());
                 let done = a.edit(&ana.who, Reason::Ai, |d| {
                     d.put(&path(&format!("note-{n}")), &text)
                 });
-                done.unwrap();
+                match done {
+                    Err(_) if cfg!(windows) => n -= 1,
+                    done => done.unwrap(),
+                }
             }
             n
         });
-        Library::repair(&ana.dir()).unwrap().repair_is_told();
+        let repaired = Library::repair(&ana.dir());
+        // Also if it failed: the other one would go on for ever.
         is_done.store(true, Ordering::Relaxed);
+        repaired.unwrap().repair_is_told();
         ai.join().unwrap()
     });
     let a = Library::open(&ana.dir()).unwrap();
     for n in 1..=written {
         let versions = a.versions(&path(&format!("note-{n}")), Lang::En).unwrap();
-        assert_eq!(versions.len(), 1, "{n} of {written}");
-        assert_eq!(versions[0].reason, Reason::Ai, "{n} of {written}");
+        assert!(
+            versions.len() == 1 || (cfg!(windows) && !versions.is_empty()),
+            "{n} of {written}"
+        );
+        // In that moment, what arrives is found in the folder by the repair.
+        assert!(
+            versions[0].reason == Reason::Ai || cfg!(windows),
+            "{n} of {written}"
+        );
     }
     assert!(Library::repair(&ana.dir()).unwrap().repaired().is_none());
 }

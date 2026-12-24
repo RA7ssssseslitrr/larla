@@ -259,6 +259,8 @@ fn the_credit_of_somebody_else_is_not_lost_without_saying_it() {
     assert_eq!(told_of(&ana, &ours), []);
 }
 
+// The pretend site is a folder called `https:`, a name that Windows does not allow.
+#[cfg(unix)]
 #[test]
 fn what_is_public_at_another_known_site_is_still_named() {
     let world = World::new();
