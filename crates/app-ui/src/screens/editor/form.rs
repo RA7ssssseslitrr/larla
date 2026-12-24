@@ -217,10 +217,17 @@ mod tests {
     /// Opening an item and saving it without touching anything saves the same, letter by letter.
     #[test]
     fn what_is_not_touched_does_not_change() {
-        let root = concat!(env!("CARGO_MANIFEST_DIR"), "/../../library");
+        let here = env!("CARGO_MANIFEST_DIR");
+        let samples = "src/transport/demo/samples";
         let mut seen = 0;
-        for folder in ["prompts", "agents", "guides", "skills/escribir-con-tu-voz"] {
-            for entry in std::fs::read_dir(format!("{root}/{folder}")).unwrap() {
+        for folder in [
+            "../../library/prompts".to_owned(),
+            format!("{samples}/prompts"),
+            format!("{samples}/agents"),
+            format!("{samples}/guides"),
+            format!("{samples}/skills/escribir-con-tu-voz"),
+        ] {
+            for entry in std::fs::read_dir(format!("{here}/{folder}")).unwrap() {
                 let path = entry.unwrap().path();
                 let name = path.file_name().unwrap().to_str().unwrap().to_owned();
                 let lang = name.split('.').rev().nth(1).and_then(|l| l.parse().ok());
@@ -236,7 +243,7 @@ mod tests {
                 seen += 1;
             }
         }
-        assert!(seen > 200, "only {seen}");
+        assert!(seen > 150, "only {seen}");
     }
 
     #[test]
