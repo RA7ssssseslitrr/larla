@@ -81,7 +81,7 @@ tauri-plugin-window-state = "2.5"
 trash = "5.4"
 sys-locale = "0.3"
 # Linux: whether the desktop has a place for the icon beside the clock.
-x11rb = "0.13"
+x11rb = "0.14"
 zbus = "5"
 
 # The bridge of development.
