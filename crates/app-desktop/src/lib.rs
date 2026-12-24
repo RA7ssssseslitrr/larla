@@ -42,7 +42,12 @@ pub fn start() -> ExitCode {
         Mode::Windows { background, quick } => {
             #[cfg(target_os = "linux")]
             clean_environment(&arguments);
-            run(background, quick)
+            let done = run(background, quick);
+            #[cfg(target_os = "linux")]
+            if done.is_err() {
+                start_once_more(&arguments);
+            }
+            done
         }
     };
     match done {
@@ -92,6 +97,28 @@ fn clean_environment(arguments: &[std::ffi::OsString]) {
         let why = again.args(arguments).exec();
         eprintln!("cannot put the environment in order: {why}");
     }
+}
+
+/// The one that was open can be closing right now: it still has the name of the program, and does not answer to it any
+/// more. So the whole start is tried once more.
+#[cfg(target_os = "linux")]
+fn start_once_more(arguments: &[std::ffi::OsString]) {
+    use std::os::unix::process::CommandExt;
+
+    const TRIED: &str = "LARLA_STARTED_ONCE_MORE";
+
+    if std::env::var_os(TRIED).is_some() {
+        return;
+    }
+    let Ok(program) = std::env::current_exe() else {
+        return;
+    };
+    std::thread::sleep(std::time::Duration::from_millis(500));
+    // It only comes back if it could not be done, and then the first failure is told.
+    let _ = std::process::Command::new(program)
+        .args(arguments)
+        .env(TRIED, "1")
+        .exec();
 }
 
 /// An AI program started this one to read the libraries: no windows, only the standard input and output.
