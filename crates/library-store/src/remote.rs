@@ -350,7 +350,10 @@ pub(crate) fn push(
     watch.check()?;
     // A real site attends the senders one by one. A folder, in the tests, has nobody who does it.
     let turn = match url.host.is_empty() {
-        true => std::fs::File::open(&url.url).ok(),
+        // A file of its own: Windows does not open a folder, and would not let the others read one that is taken.
+        true => (std::fs::File::options().create(true).append(true))
+            .open(std::path::Path::new(&url.url).join("one-by-one"))
+            .ok(),
         false => None,
     };
     if let Some(turn) = &turn {
