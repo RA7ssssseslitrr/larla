@@ -1,6 +1,6 @@
 /* src/screens/settings: the frame, the search and what several sections share. The look has its own part below. */
 
-.settings { container: settings / inline-size; height: 100%; border-top: 1px solid var(--line); }
+.settings { container: settings / inline-size; height: 100%; }
 .settings-frame { display: grid; grid-template: minmax(0, 1fr) / 15rem minmax(0, 1fr); height: 100%; }
 .settings-sections { display: grid; align-content: start; gap: var(--s3); padding: var(--s4) 0.6rem; overflow-y: auto; border-inline-end: 1px solid var(--line); background: var(--panel); }
 .settings-sections h1 { padding-inline: 0.55rem; font-size: 1.25rem; font-weight: 700; }

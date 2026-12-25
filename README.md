@@ -15,7 +15,7 @@ programs load when they need them.
 > **First version in preparation.** There is nothing to download yet: until then you can
 > [build it from the source](#build-it-from-the-source). So far it has been tried only on Linux.
 
-![The main window, with the list of texts and one open](docs/images/main.png)
+![The main window: what you want to do, and your texts in cards that show how they begin](docs/images/main.png)
 
 - **Fill in and copy.** A text has blanks. Write in them, press one button and paste it in your AI.
 - **From anywhere.** While the program is open, <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Space</kbd> opens a small

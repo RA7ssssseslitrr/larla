@@ -504,6 +504,7 @@ mod tests {
                 used: 0,
                 updated_at: 0,
                 variables: 0,
+                preview: String::new(),
                 has_warnings: false,
                 written_by_ai: false,
                 found_in: None,

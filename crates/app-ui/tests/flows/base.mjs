@@ -162,6 +162,20 @@ export default {
     assert.equal(page.context().pages().length, 1);
     return { page, said };
   },
+  async "a card shows how the text begins, and copies it if there is nothing to fill in"({ open }) {
+    const { page, said } = await open({ hash: "#/browse", settings: { language: "es" } });
+    const card = (title) => page.locator(".item-tile", { hasText: title });
+    // With gaps they are drawn, and the page of the text is the one that copies it.
+    const letter = card("Responder a un cliente que se queja");
+    assert.equal(await letter.locator(".item-beginning mark").first().textContent(), "nombre del negocio");
+    assert.equal(await letter.getByRole("button", { name: "Copiar texto" }).count(), 0);
+    await card("Agente que busca y arregla fallos").getByRole("button", { name: "Copiar texto" }).click();
+    await page.locator(".toast", { hasText: "Copiado" }).waitFor();
+    assert.ok(await page.evaluate(() => globalThis.demoCopied?.includes("Reproduce el fallo")));
+    // It did not open anything.
+    assert.ok(!page.url().includes("item="));
+    return { page, said };
+  },
   async "the look, the language and the filters change at once"({ open }) {
     const { page, said } = await open({ hash: "#/settings/look" });
     const colour = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--accent"));
@@ -169,12 +183,12 @@ export default {
     await page.locator(".theme-card").nth(1).click();
     await page.waitForFunction((b) => getComputedStyle(document.documentElement).getPropertyValue("--accent") !== b, before);
     await page.goto(`${page.url().split("#")[0]}#/browse?kind=prompt`);
-    await page.locator(".item-line").first().waitFor();
-    const all = await page.locator(".item-line").count();
+    await page.locator(".item-tile").first().waitFor();
+    const all = await page.locator(".item-tile").count();
     await page.locator(".list-tools .icon-btn").last().click();
     await page.locator(".filter-group").first().waitFor();
     await page.locator(".filter-group .chip:not([aria-pressed=true])", { hasText: /\d/ }).last().click();
-    await page.waitForFunction((n) => document.querySelectorAll(".item-line").length < n, all);
+    await page.waitForFunction((n) => document.querySelectorAll(".item-tile").length < n, all);
     await page.keyboard.press("Escape");
     return { page, said };
   },

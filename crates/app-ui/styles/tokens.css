@@ -1,7 +1,26 @@
 /* Sizes, letters and corners. The colours come from src/theme.rs, already checked for contrast. */
 
+/* The letter of the program (fonts/LICENSE.txt). It travels inside, so that it looks the same in the three systems. What
+   it does not have, such as Japanese, is of the system. */
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-weight: 100 900;
+  font-display: block;
+  src: url("./hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-weight: 100 900;
+  font-display: block;
+  src: url("./hanken-grotesk-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 :root {
-  --font-system: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Noto Sans", "Hiragino Sans",
+  --font-system: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Noto Sans", "Hiragino Sans",
     "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Noto Sans Mono", "DejaVu Sans Mono", "BIZ UDGothic",
     "Noto Sans Mono CJK JP", monospace;
@@ -9,10 +28,10 @@
 
   /* Small, base, reading, headings and the title of a page. */
   --t-small: 0.8125rem;
-  --t-base: 0.875rem;
+  --t-base: 0.90625rem;
   --t-read: 1.0625rem;
   --t-head: 1.0625rem;
-  --t-title: 1.625rem;
+  --t-title: 1.75rem;
 
   /* `--d` is how close things are; everything that breathes is multiplied by it. */
   --d: 1;
@@ -24,12 +43,12 @@
   --s6: calc(2.25rem * var(--d));
   --control: calc(1.6rem + 0.4rem * var(--d));
 
-  --r-s: 6px;
-  --r-m: 9px;
+  --r-s: 7px;
+  --r-m: 10px;
   --r-l: 14px;
 
-  --shadow-low: 0 1px 2px rgb(0 0 0 / 0.05);
-  --shadow-high: 0 12px 40px rgb(0 0 0 / 0.18), 0 2px 8px rgb(0 0 0 / 0.08);
+  --shadow-low: 0 1px 1px rgb(0 0 0 / 0.04);
+  --shadow-high: 0 16px 48px -8px rgb(0 0 0 / 0.2), 0 2px 6px rgb(0 0 0 / 0.06);
   --quick: 0.14s;
 
   color-scheme: light;

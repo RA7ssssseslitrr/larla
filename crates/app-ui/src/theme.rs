@@ -104,73 +104,73 @@ const BUILT_IN: &[(&str, Row, Row)] = &[
     (
         "default",
         [
-            "#eceef2", "#ffffff", "#f4f5f8", "#d9dce3", "#1c1e22", "#5a606b", "#2a5fc4", "#ffffff",
+            "#f6f7f9", "#ffffff", "#f3f4f6", "#e3e5ea", "#15171c", "#5a606b", "#2456c0", "#ffffff",
             "#1f7444", "#805300", "#b3261e",
         ],
         [
-            "#141518", "#1c1e22", "#282b31", "#383c44", "#eceef1", "#a5abb6", "#79a5f5", "#0b1220",
+            "#0d0e11", "#141519", "#22242a", "#2b2e35", "#eceef1", "#a0a6b1", "#79a5f5", "#0b1220",
             "#6cc48d", "#e0b05a", "#f4968e",
         ],
     ),
     (
         "forest",
         [
-            "#e2ebe4", "#fbfdfb", "#eef4ef", "#cbd8ce", "#17231c", "#4b5d52", "#2f6f5e", "#ffffff",
+            "#f3f7f4", "#ffffff", "#eff4f0", "#dbe4dd", "#111a15", "#4f5f55", "#226652", "#ffffff",
             "#2a6e36", "#7a5000", "#a8322a",
         ],
         [
-            "#0f1713", "#16201b", "#212e27", "#33443b", "#e6efe9", "#9fb3a7", "#7cc4ab", "#0a1a14",
+            "#0b110e", "#121a16", "#1f2a24", "#2a3830", "#e6efe9", "#9fb3a7", "#7cc4ab", "#0a1a14",
             "#86cc8f", "#dcb566", "#f09a90",
         ],
     ),
     (
         "sea",
         [
-            "#dbeaee", "#f9fdfe", "#e9f3f6", "#bcd4da", "#0d262d", "#435e67", "#0a6780", "#ffffff",
+            "#f0f7f9", "#ffffff", "#ebf4f6", "#d2e2e6", "#0d262d", "#435e67", "#0a6780", "#ffffff",
             "#1b6e4d", "#745100", "#ac2f33",
         ],
         [
-            "#0a161c", "#102029", "#1b313c", "#2c4754", "#e0eff3", "#96b3bd", "#5fc3dc", "#03181f",
+            "#081116", "#0e1a21", "#1a2c36", "#263c47", "#e0eff3", "#96b3bd", "#5fc3dc", "#03181f",
             "#6fcba2", "#e2b865", "#f59a98",
         ],
     ),
     (
         "dusk",
         [
-            "#e6e4f4", "#fcfbff", "#f1eff9", "#d0ccea", "#1d1936", "#585374", "#5a45b8", "#ffffff",
+            "#f5f4fb", "#ffffff", "#f1eff9", "#dedbef", "#1d1936", "#585374", "#5a45b8", "#ffffff",
             "#27704a", "#7b5000", "#ad2a49",
         ],
         [
-            "#121126", "#1a1931", "#282646", "#3f3c64", "#ebe9fb", "#aeaad0", "#b0a2ff", "#160f36",
+            "#0e0d1d", "#151427", "#25233f", "#343153", "#ebe9fb", "#aeaad0", "#b0a2ff", "#160f36",
             "#7dcba0", "#e4b769", "#f797ab",
         ],
     ),
     (
         "plum",
         [
-            "#efe6ec", "#fffafd", "#f7eff4", "#dccbd6", "#2a1824", "#67515f", "#8c2f69", "#ffffff",
+            "#f9f4f7", "#ffffff", "#f6eff3", "#e8dbe3", "#2a1824", "#67515f", "#8c2f69", "#ffffff",
             "#2f6d3d", "#7d4f00", "#b0231f",
         ],
         [
-            "#1a1119", "#241922", "#332531", "#4a3744", "#f4e9f0", "#bba5b4", "#eb9ac9", "#2a0c1d",
+            "#140d13", "#1d141b", "#2f222d", "#3f2f3a", "#f4e9f0", "#bba5b4", "#eb9ac9", "#2a0c1d",
             "#8fcb95", "#e5b565", "#f79a8f",
         ],
     ),
     (
         "sand",
         [
-            "#eae4d6", "#fffdf8", "#f5f0e4", "#d8cfba", "#2a2417", "#635942", "#35508f", "#ffffff",
+            "#f7f4ec", "#fffefb", "#f4f0e5", "#e4dccb", "#2a2417", "#635942", "#35508f", "#ffffff",
             "#3c6b2c", "#7c4f00", "#a5321f",
         ],
         [
-            "#19160f", "#231f16", "#322d20", "#4b4431", "#f3ecdb", "#baae94", "#9db4ee", "#10182e",
+            "#13110b", "#1c1911", "#2f2a1e", "#3f3929", "#f3ecdb", "#baae94", "#9db4ee", "#10182e",
             "#a5c97f", "#e6b45f", "#f29c84",
         ],
     ),
     (
         "ink",
         [
-            "#efefef", "#ffffff", "#f5f5f5", "#d2d2d2", "#0a0a0a", "#525252", "#1a1a1a", "#ffffff",
+            "#f7f7f7", "#ffffff", "#f3f3f3", "#e0e0e0", "#0a0a0a", "#525252", "#1a1a1a", "#ffffff",
             "#1c6b38", "#745000", "#a81e1e",
         ],
         [
@@ -367,13 +367,11 @@ pub fn colors(look: &Look, now: Conditions) -> Colors {
 
 impl Colors {
     pub fn css(&self) -> Vec<(&'static str, String)> {
-        // Where the detail rests: between the ground and the panels.
-        let desk = self.surface.mix(self.ground, 0.55);
         vec![
             ("--ground", self.ground.hex()),
             ("--surface", self.surface.hex()),
             ("--raised", self.raised.hex()),
-            ("--desk", desk.with_alpha(1.0 - self.panel_through)),
+            ("--desk", self.surface.with_alpha(1.0 - self.panel_through)),
             ("--panel", self.surface.with_alpha(1.0 - self.panel_through)),
             ("--side", self.ground.with_alpha(1.0 - self.side_through)),
             ("--line", self.line.hex()),

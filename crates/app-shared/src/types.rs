@@ -275,6 +275,9 @@ pub struct ItemCard {
     pub updated_at: i64,
     /// Blanks to fill in.
     pub variables: u32,
+    /// How the text begins, to recognise it without opening it.
+    #[serde(default)]
+    pub preview: String,
     /// There is something to look at before using it (hidden letters, dangerous orders…).
     pub has_warnings: bool,
     /// An AI wrote the text of today, in this language, and the person has not said yet that it is fine.
@@ -284,6 +287,9 @@ pub struct ItemCard {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub found_in: Option<String>,
 }
+
+/// How many letters of a text go in [`ItemCard::preview`].
+pub const PREVIEW: usize = 280;
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Facet {

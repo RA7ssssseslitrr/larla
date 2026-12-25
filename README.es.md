@@ -15,7 +15,7 @@ programas de IA cargan cuando las necesitan.
 > **Primera versión en preparación.** Todavía no hay nada que descargar: mientras tanto puedes
 > [fabricarlo desde el código](#fabricarlo-desde-el-código). Por ahora solo se ha probado en Linux.
 
-![La ventana principal, con la lista de textos y uno abierto](docs/images/main.png)
+![La ventana principal: qué quieres hacer, y tus textos en fichas que enseñan cómo empiezan](docs/images/main.png)
 
 - **Rellena y copia.** Un texto tiene huecos. Escribe en ellos, pulsa un botón y pégalo en tu IA.
 - **Desde cualquier sitio.** Con el programa abierto, <kbd>Ctrl</kbd> + <kbd>Mayús</kbd> + <kbd>Espacio</kbd> abre una

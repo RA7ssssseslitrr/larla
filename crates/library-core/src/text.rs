@@ -191,6 +191,38 @@ pub fn blanks(text: &str) -> Vec<String> {
     names
 }
 
+/// The first lines of a text, for a list: without its help, without empty lines, without the marks of a heading or
+/// a quote and without letters that are not seen. It is never cut inside a blank. For looking at, not for copying.
+pub fn beginning(body: &str, letters: usize) -> String {
+    let mut out = String::new();
+    let mut left = letters;
+    for line in split_help(body).0.lines() {
+        let line = crate::safety::for_a_list(line);
+        let line = line.trim_start_matches(['#', '>']).trim();
+        // Only signs: a ruler, or what opens and closes a quote.
+        if !line.chars().any(char::is_alphanumeric) {
+            continue;
+        }
+        if !out.is_empty() {
+            out.push('\n');
+        }
+        let Some((cut, _)) = line.char_indices().nth(left) else {
+            out.push_str(line);
+            left -= line.chars().count();
+            if left == 0 {
+                break;
+            }
+            continue;
+        };
+        let inside = blank_places(line).find(|(place, _)| place.contains(&cut));
+        let cut = inside.map_or(cut, |(place, _)| place.start);
+        out.push_str(line[..cut].trim_end());
+        out.push('…');
+        break;
+    }
+    out
+}
+
 /// How people read the name of a blank: `client_name` → `client name`. It is also what tells one from another.
 pub fn blank_label(name: &str) -> String {
     let words = name.split(|c: char| c == '_' || c.is_whitespace());
@@ -539,5 +571,20 @@ mod tests {
             assert_eq!(super::guess_lang(short, Lang::Es), Lang::Es, "{short:?}");
         }
         assert_eq!(super::guess_lang("Fix the bug", Lang::Es), Lang::En);
+    }
+
+    #[test]
+    fn the_beginning_is_for_a_list() {
+        let body = "# Reply\n\n---\nYou work for {{name}}.\u{200b}\n> {{message}}\n\"\"\"\n\n## How to use it\nNever here";
+        assert_eq!(
+            beginning(body, 100),
+            "Reply\nYou work for {{name}}.\n{{message}}"
+        );
+        // Never half a blank, and never half a letter.
+        assert_eq!(beginning("Hi {{name}} and more", 7), "Hi…");
+        assert_eq!(beginning("Hi {{name}} and more", 13), "Hi {{name}} a…");
+        assert_eq!(beginning("こんにちは", 2), "こん…");
+        assert_eq!(beginning("Hi", 2), "Hi");
+        assert_eq!(beginning("", 5), "");
     }
 }

@@ -1,7 +1,7 @@
 // What a person should know about a text before using it, installing it or taking it out, and what others did to it.
 
 import assert from "node:assert/strict";
-import { LETTER, QUICK, SMALL, dark, es, item } from "../common.mjs";
+import { LETTER, QUICK, SMALL, dark, es, item, inLines } from "../common.mjs";
 
 const VOICE = "community/skills/escribir-con-tu-voz";
 const STRANGER = "team/skills/publicar-ofertas";
@@ -70,7 +70,7 @@ export default {
   },
   async "texts: a text is found by what is inside it, and the line says where"({ open }) {
     const inside = /En el texto: .*firma de quien preside/;
-    const first = await open({ hash: "#/browse?q=firma%20preside", settings: es });
+    const first = await open({ hash: "#/browse?q=firma%20preside", settings: inLines });
     await first.page.locator(".item-line", { hasText: inside }).first().waitFor();
     // With words of its title it is described as always.
     await first.page.evaluate(() => { location.hash = "#/browse?q=acta%20reunión"; });
@@ -146,7 +146,7 @@ export default {
   // ── Not read by anybody ───────────────────────────────────────────────────────────────────────────────────
 
   async "texts: what an AI wrote is known from the list, the quick window and the versions"({ open }) {
-    const list = await open({ hash: "#/browse?library=personal", settings: es, extra: "by_ai=1" });
+    const list = await open({ hash: "#/browse?library=personal", settings: inLines, extra: "by_ai=1" });
     const line = list.page.locator(".item-line, .item-card", { hasText: "Responder a un cliente" }).first();
     assert.match(await line.textContent(), /De una IA, falta tu visto bueno/);
     // Whoever goes from link to link hears it with the title.

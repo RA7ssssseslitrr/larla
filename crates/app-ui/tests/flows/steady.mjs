@@ -1,7 +1,7 @@
 // What the window does while it waits, when somebody leaves in the middle, and when it breaks.
 
 import assert from "node:assert/strict";
-import { LETTER, SMALL, button, dialog, es, item, more, toast } from "../common.mjs";
+import { LETTER, SMALL, button, dialog, es, item, more, toast, inLines } from "../common.mjs";
 
 const field = (page, name) => page.locator(`[data-field="${name}"] :is(input, textarea)`).first();
 const go = (page, hash) => page.evaluate((hash) => (location.hash = hash), hash);
@@ -137,7 +137,7 @@ export default {
     return { page, said };
   },
   async "while it loads, nothing is said to be missing"({ open }) {
-    const { page, said } = await open({ settings: es, extra: "slow=300" });
+    const { page, said } = await open({ settings: inLines, extra: "slow=300" });
     await readAll(page);
     await page.locator(".side-link", { hasText: "Cierre de mes" }).waitFor();
     await page.locator(".home-block").first().waitFor();
@@ -161,10 +161,10 @@ export default {
     const { page, said } = await open({ settings: es });
     // The star of a favorite, which leaves the list: the next one.
     const favorites = page.locator(".home-block", { hasText: "Favoritos" });
-    const lines = await favorites.locator(".item-line").count();
+    const lines = await favorites.locator(".item-tile").count();
     await favorites.getByRole("button", { name: "Favorito" }).first().focus();
     await page.keyboard.press("Enter");
-    await favorites.locator(".item-line").nth(lines - 1).waitFor({ state: "detached" });
+    await favorites.locator(".item-tile").nth(lines - 1).waitFor({ state: "detached" });
     assert.equal(await keyboard(page), "Favorito");
     // A filter that is taken off: the one beside it.
     await go(page, "#/browse?kind=prompt&category=work&tag=correo");

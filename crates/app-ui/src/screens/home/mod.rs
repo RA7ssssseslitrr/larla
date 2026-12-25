@@ -13,7 +13,7 @@ use crate::dom;
 use crate::i18n::{self, t, tf, tn};
 use crate::icons::{Glyph, Icon, of_category};
 use crate::nav::{Filter, Route};
-use crate::parts::ItemLine;
+use crate::parts::{ItemLine, ItemTile};
 use crate::state::{app, ask};
 use crate::ui::{Button, EmptyState, Go, Tone, when_ready};
 
@@ -182,6 +182,15 @@ fn Lines(items: Vec<ItemCard>) -> impl IntoView {
     }
 }
 
+#[component]
+fn Tiles(items: Vec<ItemCard>) -> impl IntoView {
+    view! {
+        <div class="item-tiles">
+            {items.into_iter().map(|card| view! { <ItemTile card show_library=true /> }).collect_view()}
+        </div>
+    }
+}
+
 /// A block of home. With nothing to show it does not take room.
 #[component]
 fn Block(
@@ -218,7 +227,7 @@ fn Favorites() -> impl IntoView {
         (!items.is_empty()).then(|| {
             view! {
                 <Block title=t("common.favorites") see_all=Route::browse(Filter::favorites())>
-                    <Lines items />
+                    <Tiles items />
                 </Block>
             }
         })
@@ -232,7 +241,7 @@ fn Recent() -> impl IntoView {
         app()
             .settings
             .with(|s| s.privacy.remember_recent)
-            .then_some(RecentItems { limit: 5 })
+            .then_some(RecentItems { limit: 6 })
     });
     move || {
         let items = found.with(|f| f.ready().cloned().unwrap_or_default());
@@ -330,7 +339,7 @@ fn NewItems() -> impl IntoView {
         let only = !app().settings.with(|s| s.layout.other_languages);
         Some(ListItems {
             query: ItemsQuery {
-                limit: 5,
+                limit: 6,
                 ..newest().query(app().lang(), only)
             },
         })
@@ -340,7 +349,7 @@ fn NewItems() -> impl IntoView {
         (!items.is_empty()).then(|| {
             view! {
                 <Block title=t("home.new_items") see_all=Route::browse(newest())>
-                    <Lines items />
+                    <Tiles items />
                 </Block>
             }
         })

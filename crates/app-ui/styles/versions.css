@@ -1,6 +1,6 @@
 /* src/screens/versions.rs: the list of versions and, beside it, the one that is open. */
 
-.versions { display: grid; grid-template-columns: 17rem minmax(0, 1fr); height: 100%; min-width: 0; border-top: 1px solid var(--line); }
+.versions { display: grid; grid-template-columns: 17rem minmax(0, 1fr); height: 100%; min-width: 0; }
 .versions-side { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-inline-end: 1px solid var(--line); background: var(--panel); }
 .versions-head { display: grid; justify-items: start; gap: var(--s1); padding: var(--s3) var(--s4); }
 .versions-back { margin-inline-start: -0.55rem; }

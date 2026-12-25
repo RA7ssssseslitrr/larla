@@ -170,8 +170,8 @@ pub struct Palette {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ListView {
-    #[default]
     List,
+    #[default]
     Cards,
     Table,
 }
@@ -226,7 +226,7 @@ impl Default for Layout {
     fn default() -> Self {
         let show = |what| Placed { what, shown: true };
         Layout {
-            view: ListView::List,
+            view: ListView::Cards,
             sidebar: vec![
                 show(SidebarBlock::Home),
                 show(SidebarBlock::Favorites),

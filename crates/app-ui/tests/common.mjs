@@ -5,6 +5,8 @@ export const SMALL = { width: 900, height: 600 };
 export const WIDE = { width: 1600, height: 1000 };
 export const QUICK = { width: 720, height: 460 };
 export const es = { language: "es" };
+/** With the list beside the text that is open. */
+export const inLines = { ...es, layout: { view: "list" } };
 export const ja = { language: "ja" };
 export const dark = { mode: "dark" };
 export const item = (id) => `#/browse?item=${encodeURIComponent(id)}`;

@@ -1,10 +1,10 @@
 /* src/screens/home/ */
 
-.home .page-column { gap: var(--s6); padding-top: clamp(1rem, 7vh, 4.5rem); }
+.home .page-column { max-width: 74rem; gap: var(--s6); padding-top: clamp(1.25rem, 6vh, 3.5rem); }
 .home-title { font-size: var(--t-title); font-weight: 700; }
 
-.wish { display: grid; gap: var(--s3); }
-.wish h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; }
+.wish { display: grid; gap: var(--s4); max-width: 46rem; }
+.wish h1 { font-size: 2.375rem; font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; }
 .wish-field { position: relative; }
 .wish-field .icon { position: absolute; inset-inline-start: 1rem; top: 50%; translate: 0 -50%; color: var(--muted); }
 .wish-field input {
@@ -12,7 +12,7 @@
   height: 3.25rem;
   padding-inline: 2.85rem 1rem;
   border: 1px solid var(--field-line);
-  border-radius: var(--r-l);
+  border-radius: var(--r-m);
   background: var(--surface);
   font-size: 1.0625rem;
   user-select: text;
@@ -27,7 +27,9 @@
 .category-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: var(--s2); }
 .category { height: 100%; display: flex; align-items: center; gap: 0.65rem; min-height: calc(var(--control) + 0.6rem); padding: 0.3rem 0.85rem; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); }
 .category:hover { background: linear-gradient(var(--hover), var(--hover)), var(--surface); }
-.category .icon { color: var(--accent-text); }
+.category .icon { color: var(--muted); }
+/* In a wide window, two by two. */
+@media (min-width: 70rem) { .home-block > .item-lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s3); } }
 .category-name { flex: 1; min-width: 0; }
 
 .tip { display: flex; gap: 0.7rem; color: var(--muted); }

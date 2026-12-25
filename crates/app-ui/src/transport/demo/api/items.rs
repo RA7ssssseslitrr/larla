@@ -562,6 +562,7 @@ pub fn card(stored: &Stored, item: &ItemText) -> ItemCard {
         used: stored.used,
         updated_at: stored.updated,
         variables: text::blanks(text::split_help(&item.body).0).len() as u32,
+        preview: text::beginning(&item.body, app_shared::PREVIEW),
         has_warnings: (library_core::checks::check(item).safety.iter())
             .chain(&texts::in_files(&stored.item, item))
             .any(|f| f.severity >= Severity::Warning),

@@ -39,7 +39,7 @@ export async function site() {
 
   /** Opens a screen and waits until it is drawn. `said` fills up with what the console says and what is asked outside. */
   async function open({ hash = "", size = { width: 1280, height: 800 }, settings = { language: "en" }, extra = "" } = {}) {
-    const page = await browser.newPage({ viewport: size });
+    const page = await browser.newPage({ viewport: size, deviceScaleFactor: Number(process.env.SCALE ?? 1) });
     const said = [];
     page.on("console", (m) => ["error", "warning"].includes(m.type()) && said.push(m.text().trim().split("\n")[0]));
     page.on("pageerror", (e) => said.push(String(e)));

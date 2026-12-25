@@ -45,3 +45,6 @@ if ! echo "$LOADER  $loader" | sha256sum --check --status; then
   exit 1
 fi
 add "Microsoft.Web.WebView2, only in the program for Windows" .github/licenses/webview2-loader.txt
+
+# The letter of the interface.
+add "Hanken Grotesk" crates/app-ui/fonts/LICENSE.txt

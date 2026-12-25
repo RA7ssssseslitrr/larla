@@ -1,7 +1,10 @@
 //! An item inside a list, in its three shapes: line, card and row of a table.
 
-use app_shared::ItemCard as Card;
+use app_shared::{CopyText, GetItem, ItemCard as Card, MarkUsed};
 use leptos::prelude::*;
+use leptos::task::spawn_local;
+use library_core::ItemKind;
+use library_core::text::{blank_label, blank_places};
 
 use super::library::LibraryDot;
 use crate::dom;
@@ -9,7 +12,8 @@ use crate::i18n::{self, t, tf};
 use crate::icons::{Glyph, Icon, of_kind};
 use crate::nav::{Browse, Route};
 use crate::state::app;
-use crate::ui::{FavoriteButton, Mood};
+use crate::transport::call;
+use crate::ui::{FavoriteButton, IconButton, Mood};
 
 /// Where the title leads: the item, beside the list that is open.
 fn place(card: &Card) -> Route {
@@ -169,15 +173,76 @@ pub fn ItemLine(
     }
 }
 
+/// How the text begins, with its blanks drawn as the gaps that they are. Whoever listens has the title and what it is for.
+fn beginning(card: &Card) -> impl IntoView + use<> {
+    let text = card.preview.clone();
+    let mut pieces = Vec::new();
+    let mut done = 0;
+    for (place, name) in blank_places(&text) {
+        pieces.push(text[done..place.start].to_owned().into_any());
+        pieces.push(view! { <mark>{blank_label(name)}</mark> }.into_any());
+        done = place.end;
+    }
+    pieces.push(text[done..].to_owned().into_any());
+    view! {
+        <p class="item-beginning" lang=card.lang.as_str() aria-hidden="true">
+            {pieces}
+        </p>
+    }
+}
+
+/// Copies without opening it. Only what can go as it is: with gaps to fill in, or with something to know before using it,
+/// the page of the text is the one that says it.
+fn quick_copy(card: &Card) -> impl IntoView + use<> {
+    let (item, lang) = (card.item.clone(), card.lang);
+    let as_it_is = card.variables == 0
+        && before_using(card).is_empty()
+        && !matches!(item.path.kind, ItemKind::Plugin | ItemKind::Flow);
+    move || {
+        let trusted = app().library(&item.library).is_some_and(|l| l.trusted);
+        (as_it_is && trusted).then(|| {
+            let item = item.clone();
+            view! {
+                <IconButton
+                    icon=Icon::Copy
+                    label=t("item.copy")
+                    class="tile-copy"
+                    on_press=move || {
+                        let item = item.clone();
+                        spawn_local(async move {
+                            let app = app();
+                            let detail = match call(GetItem { item: item.clone(), lang: Some(lang) }).await {
+                                Ok(detail) => detail,
+                                Err(error) => return app.toasts.error(&error),
+                            };
+                            // It may have changed since the list was drawn.
+                            if detail.written_by_ai || !detail.blanks.is_empty() || !detail.checks.safety.is_empty() {
+                                return app.nav.go(place(&detail.card));
+                            }
+                            if let Err(error) = call(CopyText { text: detail.text }).await {
+                                return app.toasts.error(&error);
+                            }
+                            app.toasts.done(t("item.copied_ready"));
+                            let _ = call(MarkUsed { item, blanks: Vec::new() }).await;
+                        });
+                    }
+                />
+            }
+        })
+    }
+}
+
 #[component]
 pub fn ItemTile(card: Card, #[prop(optional, into)] show_library: Signal<bool>) -> impl IntoView {
     let category = card.category.as_deref().map(i18n::category);
     let careful = careful_id(&card);
+    let copy = quick_copy(&card);
     view! {
         <div class="item-tile">
             <div class="item-tile-head">
-                <span class="item-icon">
+                <span class="item-kind">
                     <Glyph icon=of_kind(card.item.path.kind) />
+                    {i18n::kind(card.item.path.kind)}
                 </span>
                 {star(&card)}
             </div>
@@ -187,12 +252,15 @@ pub fn ItemTile(card: Card, #[prop(optional, into)] show_library: Signal<bool>) 
             <p class="item-description" lang=card.lang.as_str()>
                 {about(&card)}
             </p>
-            <p class="item-meta">
-                {in_words(&card, careful)}
-                <span>{i18n::kind(card.item.path.kind)}</span>
-                {category.map(|c| view! { <span>{c}</span> })}
-                {move || show_library.get().then(|| library_of(&card))}
-            </p>
+            {(!card.preview.is_empty()).then(|| beginning(&card))}
+            <div class="item-tile-foot">
+                <p class="item-meta">
+                    {in_words(&card, careful)}
+                    {move || show_library.get().then(|| library_of(&card))}
+                    {category.map(|c| view! { <span>{c}</span> })}
+                </p>
+                {copy}
+            </div>
         </div>
     }
 }

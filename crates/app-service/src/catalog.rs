@@ -287,6 +287,7 @@ impl Catalog {
             used: activity.used.get(&key).map_or(0, |u| u.times),
             updated_at: t.updated_at,
             variables: text::blanks(text::split_help(&t.item.body).0).len() as u32,
+            preview: text::beginning(&t.item.body, app_shared::PREVIEW),
             has_warnings: self.has_warnings(t),
             // Only the history knows it: see `Service::say_who_wrote`.
             written_by_ai: false,

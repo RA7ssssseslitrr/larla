@@ -352,7 +352,7 @@ export default {
     assert.equal(await page.locator(".sortable, .page-actions .btn-primary").count(), 0);
     await button(page, "Ver como lista").click();
     await page.waitForFunction(() => location.hash.includes("collection="));
-    await page.locator(".item-line").first().waitFor();
+    await page.locator(".item-tile").first().waitFor();
     return { page, said: wrong };
   },
   async "in-out: what fails to be saved stays on the screen until it is saved"({ open }) {

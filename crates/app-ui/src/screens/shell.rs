@@ -179,7 +179,7 @@ fn Toolbar(hidden: RwSignal<bool>) -> impl IntoView {
                 label=t("common.new")
                 icon=Icon::Plus
                 align=Align::End
-                class="btn-new"
+                class="btn-new btn-primary"
                 items=|| {
                     let app = app();
                     let new = move |kind| app.nav.go(Route::NewItem { kind, library: open_library() });
@@ -297,6 +297,15 @@ fn Sidebar() -> impl IntoView {
 
     view! {
         <nav class="sidebar" aria-label=t("common.sidebar")>
+            <p class="brand">
+                // The mark of the program: a text with a gap to fill in.
+                <svg class="brand-mark" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                    <rect class="brand-tile" width="16" height="16" rx="3.6" />
+                    <path d="M3.4 4.2h9.2M3.4 8h.6M3.4 11.8h6.2" />
+                    <rect class="brand-gap" x="6.3" y="6.5" width="6.2" height="3" rx=".7" />
+                </svg>
+                "Larla"
+            </p>
             <div class="sidebar-scroll">
                 {move || {
                     blocks

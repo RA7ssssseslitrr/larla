@@ -16,6 +16,7 @@ src/ui/               pieces that know nothing of the program: buttons, fields, 
 src/parts/            pieces that know about items and libraries: the letter with blanks, permissions, notices…
 src/screens/          one file for each screen
 styles/               one file for each part; `tokens.css` has the sizes
+fonts/                the letter of the program, with its license
 ```
 
 ## See it without the program

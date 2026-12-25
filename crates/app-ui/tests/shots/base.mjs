@@ -1,6 +1,6 @@
 // The frame of the program, home, the list, the item, the palette, the quick window and the look.
 
-import { BIG, LETTER, QUICK, SMALL, WIDE, copy, dark, es, item, ja, write } from "../common.mjs";
+import { BIG, LETTER, QUICK, SMALL, WIDE, copy, dark, es, inLines, item, ja, write } from "../common.mjs";
 
 export default [
   ["home-es-light", "", BIG, es],
@@ -11,17 +11,19 @@ export default [
   ["home-es-small", "", SMALL, es],
   ["home-search", "", BIG, es, (page) => page.locator(".wish input").fill("contestar a un cliente enfadado")],
   ["home-search-nothing", "", BIG, es, (page) => page.locator(".wish input").fill("zzzz qqqq")],
-  ["list-es-light", "#/browse", BIG, es],
+  ["list-es-light", "#/browse", BIG, inLines],
   ["list-es-dark", "#/browse", BIG, { ...es, look: dark }],
-  ["list-ja-light", "#/browse", BIG, ja],
-  ["list-es-small", "#/browse", SMALL, es],
-  ["list-cards", "#/browse", BIG, { ...es, layout: { view: "cards" } }],
+  ["list-ja-light", "#/browse", BIG, { ...inLines, ...ja }],
+  ["list-es-small", "#/browse", SMALL, inLines],
+  ["list-cards", "#/browse", BIG, es],
+  ["list-cards-ja-dark", "#/browse", BIG, { ...ja, look: dark }],
+  ["list-cards-small", "#/browse", SMALL, { language: "pt-BR" }],
   ["list-table", "#/browse", BIG, { ...es, layout: { view: "table" } }],
   ["list-table-small", "#/browse", SMALL, { ...es, layout: { view: "table" } }],
   ["list-filters", "#/browse?kind=prompt", BIG, es, (page) => page.locator(".list-tools .btn, .list-tools .icon-btn").last().click()],
   ["list-nothing", "#/browse?q=zzzzqqq&kind=agent", BIG, es],
   ["list-empty-library", "#/browse?library=personal", BIG, es, null, "start=empty"],
-  ["item-es-light", item(LETTER), BIG, es],
+  ["item-es-light", item(LETTER), BIG, inLines],
   ["item-es-dark", item(LETTER), BIG, { ...es, look: dark }],
   ["item-es-wide", item(LETTER), WIDE, es],
   ["item-es-small", item(LETTER), SMALL, es],
