@@ -373,7 +373,7 @@ try {
       window.__heard = [];
       const handler = window.__TAURI_INTERNALS__.transformCallback((e) => window.__heard.push(e.payload));
       await window.__TAURI_INTERNALS__.invoke("plugin:event|listen", { event: "changed", target: { kind: "Any" }, handler });`));
-    const save = { library: "personal", path: null, expected: null, draft: { lang: "en", meta, body: "Summarize {{notes}} in five lines." } };
+    const save = { library: "personal", path: null, expected: null, draft: { lang: "en", meta, body: "Summarize in five lines what is in {{notes}}." } };
     item = (await good(order(main, "save_item", { save }))).card.item;
     await until("the notice", async () => (await good(inside(main, "return window.__heard"))).length > 0);
   });
@@ -527,7 +527,7 @@ try {
     // It says what is left to fill in, and stays almost two seconds to be read.
     await until("copied", async () => good(inside(quick, "return !!document.querySelector('.quick-done')")));
     x("keydown", "ctrl", "sleep", "0.08", "key", "v", "sleep", "0.04", "keyup", "ctrl");
-    await until("the text where the person was", async () => (await good(inside(main, `return ${field("body")}.value`))) === "Summarize {{notes}} in five lines.", 1500);
+    await until("the text where the person was", async () => (await good(inside(main, `return ${field("body")}.value`))) === "Summarize in five lines what is in {{notes}}.", 1500);
     assert.equal(visible("quick"), undefined);
   });
 
