@@ -12,8 +12,8 @@ everybody.
 A *prompt* is what you write to an AI such as ChatGPT or Claude. A *skill* is a set of instructions that some AI
 programs load when they need them.
 
-> **First version in preparation.** There is nothing to download yet: until then you can
-> [build it from the source](#build-it-from-the-source). So far it has been tried only on Linux.
+> **This is the first version.** Its tests pass on Windows, macOS and Linux, but few people have used it yet, and nobody
+> on a Mac. It does not update itself. If something fails, [tell us](https://github.com/RA7ssssseslitrr/larla/issues).
 
 ![The main window: what you want to do, and your texts in cards that show how they begin](docs/images/main.png)
 
